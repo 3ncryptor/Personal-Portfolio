@@ -10,78 +10,164 @@ if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger);
 }
 
-const WORDS = [
-  "Self-taught,", "two", "years", "of", "professional", "experience,",
-  "and", "a", "longer", "interest", "in", "cybersecurity.", "Along",
-  "the", "way,", "I've", "helped", "run", "two", "developer",
-  "communities,", "built", "DevStack,", "AlgoLedger,", "and",
-  "MailSender,", "and", "started", "a", "small", "studio", "called",
-  "BellCurve."
+type Token = { text: string; color?: string; bold?: boolean };
+
+const COLOR = {
+  key: "#0f0f0f",
+  str: "#333333",
+  punct: "#8a8a8a",
+  keyword: "#e84d2b",
+  base: "#222222",
+};
+
+const INDENT = "    ";
+const FIELD_WIDTH = 10;
+const STACK_KEY_WIDTH = 9;
+
+function padKey(key: string): string {
+  return " ".repeat(Math.max(0, FIELD_WIDTH - key.length));
+}
+
+function padStackKey(key: string): string {
+  return " ".repeat(Math.max(0, STACK_KEY_WIDTH - key.length));
+}
+
+function field(key: string, value: string): Token[] {
+  return [
+    { text: INDENT },
+    { text: key, color: COLOR.key, bold: true },
+    { text: `${padKey(key)} = `, color: COLOR.punct },
+    { text: `"${value}"`, color: COLOR.str },
+  ];
+}
+
+function openCollection(key: string, bracket: "[" | "{"): Token[] {
+  return [
+    { text: INDENT },
+    { text: key, color: COLOR.key, bold: true },
+    { text: `${padKey(key)} = `, color: COLOR.punct },
+    { text: bracket, color: COLOR.punct },
+  ];
+}
+
+function closeCollection(bracket: "]" | "}"): Token[] {
+  return [{ text: INDENT }, { text: bracket, color: COLOR.punct }];
+}
+
+function listItem(value: string): Token[] {
+  return [
+    { text: INDENT + INDENT },
+    { text: `"${value}"`, color: COLOR.str },
+    { text: ",", color: COLOR.punct },
+  ];
+}
+
+function inlineList(items: string[]): Token[] {
+  const tokens: Token[] = [{ text: "[", color: COLOR.punct }];
+  items.forEach((item, i) => {
+    tokens.push({ text: `"${item}"`, color: COLOR.str });
+    if (i < items.length - 1) tokens.push({ text: ", ", color: COLOR.punct });
+  });
+  tokens.push({ text: "]", color: COLOR.punct });
+  return tokens;
+}
+
+function dictEntry(key: string, items: string[]): Token[] {
+  return [
+    { text: INDENT + INDENT },
+    { text: `"${key}"`, color: COLOR.str },
+    { text: `${padStackKey(key)}: `, color: COLOR.punct },
+    ...inlineList(items),
+    { text: ",", color: COLOR.punct },
+  ];
+}
+
+function openOneLineList(key: string, items: string[]): Token[] {
+  return [
+    { text: INDENT },
+    { text: key, color: COLOR.key, bold: true },
+    { text: `${padKey(key)} = `, color: COLOR.punct },
+    ...inlineList(items),
+  ];
+}
+
+const CODE_LINES: Token[][] = [
+  [
+    { text: "class ", color: COLOR.keyword, bold: true },
+    { text: "Aryan", color: COLOR.keyword, bold: true },
+    { text: ":", color: COLOR.punct },
+  ],
+  field("name", "Aryan Vibhuti"),
+  field("location", "New Delhi, India"),
+  field("role", "Full-Stack Developer & AI Engineer"),
+  field("philosophy", "Don't just ship code. Build systems that hold up."),
+  openCollection("currently", "["),
+  listItem("Running BellCurve Studio"),
+  listItem("Building production-grade full-stack & AI systems"),
+  listItem("Going deeper on security and applied ML"),
+  closeCollection("]"),
+  openCollection("stack", "{"),
+  dictEntry("web", ["Next.js", "NestJS", "Express.js", "React", "TypeScript", "Node.js"]),
+  dictEntry("ai", ["Python", "TensorFlow", "Pandas", "FastAPI"]),
+  dictEntry("data", ["PostgreSQL", "Redis"]),
+  dictEntry("infra", ["Docker", "Kubernetes", "Terraform", "Nginx", "AWS", "Cloudflare"]),
+  dictEntry("security", ["Linux", "Bash"]),
+  dictEntry("exploring", ["Go", "HDL", "AssemblyScript"]),
+  closeCollection("}"),
+  openOneLineList("open_to", [
+    "Open Source",
+    "Collaborations",
+    "Shipping Cool Ideas",
+    "Building Systems That Matter",
+  ]),
+  field("vibe", "Curious first. Careful always. Ships anyway."),
 ];
+
+const TOTAL_TOKENS = CODE_LINES.flat().filter((t) => t.text).length;
 
 export default function IntroSection() {
   const sectionRef = useRef<HTMLElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
-  const wordsRef = useRef<HTMLSpanElement[]>([]);
+  const cardRef = useRef<HTMLDivElement>(null);
+  const codeRef = useRef<HTMLDivElement>(null);
+  const cursorRef = useRef<HTMLSpanElement>(null);
+  const tokenRefs = useRef<HTMLSpanElement[]>([]);
   const ctaRef = useRef<HTMLDivElement>(null);
-  const colsRef = useRef<HTMLDivElement>(null);
   const reducedMotion = useReducedMotion();
 
+  // Card + CTA entrance — same fade/rise convention as every other section.
   useEffect(() => {
     const ctx = gsap.context(() => {
-      if (!sectionRef.current || !wordsRef.current.length) return;
-
-      // Scroll-driven word reveal WITHOUT pinning (no scroll freezing)
-      const tl = gsap.timeline({
-        scrollTrigger: {
-          trigger: containerRef.current,
-          start: "top 75%",
-          end: "bottom 50%",
-          scrub: 0.5,
-        },
-      });
-
-      // Word-by-word reveal from opacity 0.15 to 1
-      tl.to(wordsRef.current, {
-        opacity: 1,
-        color: "#111111",
-        stagger: 0.05,
-        ease: "none",
-      });
-
-      // Reveal CTA & columns as user scrolls
-      if (ctaRef.current) {
+      if (cardRef.current) {
         gsap.fromTo(
-          ctaRef.current,
-          { opacity: 0, y: reducedMotion ? 0 : 30 },
+          cardRef.current,
+          { opacity: 0, y: reducedMotion ? 0 : 24 },
           {
             opacity: 1,
             y: 0,
-            duration: 0.8,
+            duration: 0.7,
             ease: "power2.out",
             scrollTrigger: {
-              trigger: ctaRef.current,
-              start: "top 85%",
+              trigger: cardRef.current,
+              start: "top 88%",
               toggleActions: "play none none reverse",
             },
           }
         );
       }
 
-      if (colsRef.current) {
-        const cols = colsRef.current.children;
+      if (ctaRef.current) {
         gsap.fromTo(
-          cols,
-          { opacity: 0, y: reducedMotion ? 0 : 30 },
+          ctaRef.current,
+          { opacity: 0, y: reducedMotion ? 0 : 20 },
           {
             opacity: 1,
             y: 0,
-            duration: 0.8,
-            stagger: 0.15,
+            duration: 0.7,
             ease: "power2.out",
             scrollTrigger: {
-              trigger: colsRef.current,
-              start: "top 85%",
+              trigger: ctaRef.current,
+              start: "top 90%",
               toggleActions: "play none none reverse",
             },
           }
@@ -91,6 +177,52 @@ export default function IntroSection() {
 
     return () => ctx.revert();
   }, [reducedMotion]);
+
+  // Scroll-scrubbed typewriter reveal of the code card — tied 1:1 to scroll
+  // position (not a timer), so it can never be "waited out" or scrolled past
+  // mid-type. Token opacity is mutated directly on the DOM (matching the
+  // per-frame style-write pattern already used in SpecialtiesSection) rather
+  // than through React state, since this runs on every scrub tick.
+  useEffect(() => {
+    if (reducedMotion) return;
+
+    const ctx = gsap.context(() => {
+      if (!containerRef.current) return;
+      const state = { progress: 0 };
+
+      gsap.to(state, {
+        progress: 1,
+        ease: "none",
+        scrollTrigger: {
+          trigger: containerRef.current,
+          start: "top 65%",
+          end: "bottom 45%",
+          scrub: 0.4,
+        },
+        onUpdate: () => {
+          const revealCount = Math.round(state.progress * TOTAL_TOKENS);
+          const tokens = tokenRefs.current;
+          for (let i = 0; i < tokens.length; i++) {
+            if (tokens[i]) tokens[i].style.opacity = i < revealCount ? "1" : "0";
+          }
+
+          const cursor = cursorRef.current;
+          if (!cursor) return;
+          if (revealCount === 0) {
+            const firstLine = codeRef.current?.firstElementChild;
+            if (firstLine) firstLine.insertBefore(cursor, firstLine.firstChild);
+          } else {
+            const boundary = tokens[revealCount - 1];
+            if (boundary) boundary.after(cursor);
+          }
+        },
+      });
+    }, sectionRef);
+
+    return () => ctx.revert();
+  }, [reducedMotion]);
+
+  let tokenCounter = 0;
 
   return (
     <section
@@ -150,40 +282,58 @@ export default function IntroSection() {
           <div className="flex-1 h-px" style={{ background: "#d8d5d1" }} />
         </div>
 
-        {/* Main Smooth Word Reveal Heading */}
+        {/* Code block — plain text on the section's own background, no
+            editor-window chrome. */}
         <div className="py-6 mb-12">
-          <h2
-            className="font-serif font-bold leading-[1.28] tracking-tight text-center select-none"
-            style={{
-              fontSize: "clamp(2rem, 4.5vw, 3.6rem)",
-              maxWidth: "960px",
-              margin: "0 auto",
-            }}
-          >
-            {WORDS.map((word, idx) => (
-              <span
-                key={idx}
-                ref={(el) => {
-                  if (el) wordsRef.current[idx] = el;
-                }}
-                className="inline-block mr-[0.28em] transition-colors duration-150"
-                style={{
-                  opacity: 0.15,
-                  color: "#999999",
-                  willChange: "opacity, color",
-                }}
-              >
-                {word}
-              </span>
-            ))}
-            <sup style={{ color: "#111", fontSize: "0.4em", verticalAlign: "super" }}>
-              ®
-            </sup>
-          </h2>
+          <div ref={cardRef} className="w-full">
+            <div
+              ref={codeRef}
+              className="font-mono font-medium text-[13px] sm:text-sm leading-relaxed overflow-x-auto"
+              style={{ whiteSpace: "pre" }}
+              aria-label="A short bio, written as code"
+            >
+              {CODE_LINES.map((line, lineIdx) => (
+                <div key={lineIdx}>
+                  {lineIdx === 0 && !reducedMotion && (
+                    <span
+                      ref={cursorRef}
+                      className="inline-block animate-pulse"
+                      style={{
+                        width: "0.5em",
+                        height: "1.1em",
+                        background: "#e84d2b",
+                        verticalAlign: "text-bottom",
+                      }}
+                      aria-hidden="true"
+                    />
+                  )}
+                  {line.map((token, tokenIdx) => {
+                    if (!token.text) return null;
+                    const idx = tokenCounter++;
+                    return (
+                      <span
+                        key={tokenIdx}
+                        ref={(el) => {
+                          if (el) tokenRefs.current[idx] = el;
+                        }}
+                        style={{
+                          color: token.color ?? COLOR.base,
+                          fontWeight: token.bold ? 700 : undefined,
+                          opacity: reducedMotion ? 1 : 0,
+                        }}
+                      >
+                        {token.text}
+                      </span>
+                    );
+                  })}
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
 
         {/* CTA Button */}
-        <div ref={ctaRef} className="flex justify-center mb-16">
+        <div ref={ctaRef} className="flex justify-center mb-4">
           <a
             href="#contact"
             className="flex items-center gap-0 rounded-full transition-transform duration-300 hover:scale-105 active:scale-[0.97]"
@@ -213,29 +363,6 @@ export default function IntroSection() {
               Get in touch
             </span>
           </a>
-        </div>
-
-        {/* Divider */}
-        <div className="h-px mb-14" style={{ background: "#d8d5d1" }} />
-
-        {/* Two-column text */}
-        <div ref={colsRef} className="grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-16">
-          <div>
-            <h3 className="font-bold mb-3 text-base" style={{ color: "#111" }}>
-              What I&apos;ve Built
-            </h3>
-            <p className="leading-relaxed text-sm" style={{ color: "#777", lineHeight: 1.7 }}>
-              DevStack, AlgoLedger, and MailSender started as tools I needed myself. Somewhere in there I also interned in cybersecurity at Corizo and in AI/ML at Study2Win — two different disciplines that still shape how I build.
-            </p>
-          </div>
-          <div>
-            <h3 className="font-bold mb-3 text-base" style={{ color: "#111" }}>
-              Where I Am Now
-            </h3>
-            <p className="leading-relaxed text-sm" style={{ color: "#777", lineHeight: 1.7 }}>
-              I run BellCurve Studio from New Delhi and I&apos;m open to full-time roles, freelance work, or automation projects, remote. Before that, I was President of DevClub and Vice President of SOCS, helping organize Neutron 2.0 and Damru 2.0.
-            </p>
-          </div>
         </div>
       </div>
     </section>
