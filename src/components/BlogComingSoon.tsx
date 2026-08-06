@@ -4,48 +4,39 @@
 import { useEffect, useRef } from "react";
 import Link from "next/link";
 import gsap from "gsap";
+import { useReducedMotion } from "framer-motion";
+import SiteHeader from "@/components/SiteHeader";
+import { RetracingSvg, ARROW_ELEMENTS } from "@/components/RetracingSvg";
 
 export default function BlogComingSoon() {
   const contentRef = useRef<HTMLDivElement>(null);
+  const reducedMotion = useReducedMotion();
 
   useEffect(() => {
     const ctx = gsap.context(() => {
       if (!contentRef.current) return;
       gsap.fromTo(
         contentRef.current.children,
-        { opacity: 0, y: 30 },
+        { opacity: 0, y: reducedMotion ? 0 : 30 },
         { opacity: 1, y: 0, duration: 0.9, stagger: 0.12, ease: "power3.out" }
       );
     });
     return () => ctx.revert();
-  }, []);
+  }, [reducedMotion]);
 
   return (
     <div className="relative w-full min-h-screen bg-black text-white flex flex-col">
-      {/* Top bar */}
-      <nav className="relative z-10 flex w-full items-center justify-between px-8 py-6 md:px-12 md:py-7">
-        <Link
-          href="/"
-          className="text-white font-black tracking-tight select-none"
-          style={{ fontSize: "clamp(1.25rem, 2.2vw, 1.6rem)", letterSpacing: "-0.01em" }}
-        >
-          AV
-          <sup
-            className="ml-0.5 inline-block"
-            style={{ color: "#e84d2b", fontSize: "0.6em", verticalAlign: "super" }}
-          >
-            *
-          </sup>
-        </Link>
-
-        <Link href="/" className="text-sm text-white/60 transition-colors hover:text-white">
-          &larr; Back to Home
-        </Link>
-      </nav>
+      <SiteHeader />
 
       {/* Centered content */}
       <div className="flex flex-1 items-center justify-center px-6 py-20">
         <div ref={contentRef} className="max-w-2xl text-center">
+          <Link
+            href="/"
+            className="mb-5 flex items-center justify-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-white/60 transition-colors hover:text-white"
+          >
+            ← Back to Home
+          </Link>
           <span
             className="mb-5 inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-widest"
             style={{ color: "#e05a2b" }}
@@ -69,7 +60,7 @@ export default function BlogComingSoon() {
 
           <Link
             href="/#contact"
-            className="inline-flex items-center gap-0 rounded-full transition-all duration-300 hover:scale-105"
+            className="inline-flex items-center gap-0 rounded-full transition-transform duration-300 hover:scale-105 active:scale-[0.97]"
             style={{
               background: "#1c1c1e",
               paddingLeft: "5px",
@@ -82,15 +73,15 @@ export default function BlogComingSoon() {
               className="mr-3 flex shrink-0 items-center justify-center rounded-full"
               style={{ background: "#e84d2b", width: "38px", height: "38px" }}
             >
-              <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
-                <path
-                  d="M2 12L12 2M12 2H5M12 2V9"
-                  stroke="white"
-                  strokeWidth="1.8"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
+              <RetracingSvg
+                elements={ARROW_ELEMENTS}
+                viewBox="0 0 14 14"
+                width={14}
+                height={14}
+                stroke="white"
+                strokeWidth={1.8}
+                trigger="hover"
+              />
             </span>
             <span className="text-sm font-semibold text-white">Get in touch</span>
           </Link>

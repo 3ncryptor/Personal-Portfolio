@@ -184,3 +184,105 @@
 .viper-card:hover {
   transform: translateY(-4px);
 }
+
+/* Hero section — static, always-present (not styled-jsx) so the rules
+   survive client-side navigation/remounts, not just hard reloads. */
+.hero {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: #04060c;
+}
+.hero-grid {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background-image: repeating-linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0.05) 0,
+      rgba(255, 255, 255, 0.05) 1px,
+      transparent 1px,
+      transparent 48px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.05) 0,
+      rgba(255, 255, 255, 0.05) 1px,
+      transparent 1px,
+      transparent 48px
+    );
+}
+.hero-index-tag {
+  position: absolute;
+  top: 28px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 20;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 13px;
+  font-family: var(--font-geist-mono), monospace;
+  pointer-events: none;
+}
+.hero-rail {
+  position: absolute;
+  top: 32%;
+  bottom: 32%;
+  z-index: 15;
+  display: flex;
+  align-items: center;
+  pointer-events: none;
+}
+.hero-rail::before {
+  content: "";
+  display: block;
+  width: 1px;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.25);
+}
+.hero-rail span {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  writing-mode: vertical-rl;
+}
+.hero-rail-left {
+  left: 28px;
+}
+.hero-rail-left span {
+  margin-top: 12px;
+  transform: rotate(180deg);
+}
+.hero-rail-right {
+  right: 28px;
+  flex-direction: row-reverse;
+}
+.hero-rail-right span {
+  margin-top: 12px;
+}
+@media (max-width: 768px) {
+  .hero-rail {
+    display: none;
+  }
+}
+@keyframes scrollLine {
+  0% {
+    transform: translateY(-100%);
+    opacity: 1;
+  }
+  60% {
+    transform: translateY(250%);
+    opacity: 1;
+  }
+  61% {
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+}

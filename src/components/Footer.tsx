@@ -2,10 +2,14 @@
 
 import React from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useLenis } from "lenis/react";
+import { RetracingSvg } from "@/components/RetracingSvg";
 
 const QUICK_LINKS = [
   { label: "Home", href: "#hero" },
   { label: "Selected Works", href: "#work" },
+  { label: "All Projects", href: "/projects" },
   { label: "Skills", href: "#skills" },
   { label: "Experience", href: "#experience" },
   { label: "Blog", href: "/blog" },
@@ -31,19 +35,26 @@ const SOCIAL_LINKS = [
 ];
 
 export default function Footer() {
+  const lenis = useLenis();
+  const pathname = usePathname();
+  const isHome = pathname === "/";
+
   const handleAnchorClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
     if (href.startsWith("#")) {
       e.preventDefault();
       const target = document.querySelector(href);
-      if (target) {
-        target.scrollIntoView({ behavior: "smooth" });
+      if (target instanceof HTMLElement) {
+        if (lenis) {
+          lenis.scrollTo(target);
+        } else {
+          target.scrollIntoView({ behavior: "smooth" });
+        }
       }
     }
   };
 
   return (
     <footer
-      id="contact"
       className="relative w-full bg-black text-white pt-16 pb-8 px-6 md:px-12 z-30 overflow-hidden border-t border-white/10"
       style={{ background: "#000000" }}
     >
@@ -74,26 +85,46 @@ export default function Footer() {
               Quick Links
             </h4>
             <ul className="flex flex-col gap-2.5">
-              {QUICK_LINKS.map((link) => (
-                <li key={link.label}>
-                  {link.href.startsWith("#") ? (
-                    <a
-                      href={link.href}
-                      onClick={(e) => handleAnchorClick(e, link.href)}
-                      className="text-sm text-white/70 hover:text-white transition-colors"
-                    >
-                      {link.label}
-                    </a>
-                  ) : (
+              {QUICK_LINKS.map((link) => {
+                const isHash = link.href.startsWith("#");
+                if (isHash && !isHome) {
+                  // Not on the homepage — the target id doesn't exist here,
+                  // so navigate home and land on the section directly.
+                  return (
+                    <li key={link.label}>
+                      <Link
+                        href={`/${link.href}`}
+                        className="text-sm text-white/70 hover:text-white transition-colors"
+                      >
+                        {link.label}
+                      </Link>
+                    </li>
+                  );
+                }
+                if (isHash) {
+                  return (
+                    <li key={link.label}>
+                      <a
+                        href={link.href}
+                        onClick={(e) => handleAnchorClick(e, link.href)}
+                        className="text-sm text-white/70 hover:text-white transition-colors"
+                      >
+                        {link.label}
+                      </a>
+                    </li>
+                  );
+                }
+                return (
+                  <li key={link.label}>
                     <Link
                       href={link.href}
                       className="text-sm text-white/70 hover:text-white transition-colors"
                     >
                       {link.label}
                     </Link>
-                  )}
-                </li>
-              ))}
+                  </li>
+                );
+              })}
             </ul>
           </div>
 
@@ -118,11 +149,28 @@ export default function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={social.name}
-                  className="flex items-center justify-center w-9 h-9 rounded-full border border-white/15 bg-white/5 text-white/70 transition-all duration-200 hover:border-white/30 hover:bg-white/10 hover:text-white"
+                  className="flex items-center justify-center w-9 h-9 rounded-full border border-white/15 bg-white/5 text-white/70 transition-[color,border-color,background-color] duration-200 hover:border-white/30 hover:bg-white/10 hover:text-white"
                 >
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
-                    <path fillRule="evenodd" clipRule="evenodd" d={social.path} />
-                  </svg>
+                  <RetracingSvg
+                    elements={[
+                      [
+                        "path",
+                        {
+                          d: social.path,
+                          fillRule: "evenodd",
+                          clipRule: "evenodd",
+                          fill: "currentColor",
+                          key: "glyph",
+                        },
+                      ],
+                    ]}
+                    viewBox="0 0 24 24"
+                    width={15}
+                    height={15}
+                    stroke="currentColor"
+                    strokeWidth={0.75}
+                    trigger="hover"
+                  />
                 </a>
               ))}
             </div>
@@ -149,7 +197,11 @@ export default function Footer() {
           <span>© Aryan Vibhuti {new Date().getFullYear()}. All rights reserved</span>
           <button
             type="button"
-            onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+            onClick={() =>
+              lenis
+                ? lenis.scrollTo(0)
+                : window.scrollTo({ top: 0, behavior: "smooth" })
+            }
             className="hover:text-white transition-colors"
           >
             Back to top

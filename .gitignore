@@ -45,3 +45,11 @@ next-env.d.ts
 
 # unused large media (not referenced anywhere in src/) — kept locally only
 /public/videos/
+
+# third-party Claude Code skills fetched via `npx skills add` — regenerable
+# tool cache, not project source (analogous to node_modules)
+/.agents/
+/skills-lock.json
+
+# editor-specific config
+/.cursor/

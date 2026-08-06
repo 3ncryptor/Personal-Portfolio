@@ -3,6 +3,8 @@
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useReducedMotion } from "framer-motion";
+import { RetracingSvg, ARROW_ELEMENTS } from "@/components/RetracingSvg";
 
 if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger);
@@ -57,6 +59,7 @@ export default function ProcessSection() {
   const sectionRef = useRef<HTMLElement>(null);
   const cardsRef = useRef<HTMLDivElement>(null);
   const bottomRef = useRef<HTMLDivElement>(null);
+  const reducedMotion = useReducedMotion();
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -64,7 +67,7 @@ export default function ProcessSection() {
       if (header) {
         gsap.fromTo(
           header,
-          { opacity: 0, y: -10 },
+          { opacity: 0, y: reducedMotion ? 0 : -10 },
           {
             opacity: 1,
             y: 0,
@@ -83,7 +86,7 @@ export default function ProcessSection() {
         const cards = cardsRef.current.querySelectorAll(".step-card");
         gsap.fromTo(
           cards,
-          { opacity: 0, y: 50 },
+          { opacity: 0, y: reducedMotion ? 0 : 50 },
           {
             opacity: 1,
             y: 0,
@@ -102,7 +105,7 @@ export default function ProcessSection() {
       if (bottomRef.current) {
         gsap.fromTo(
           bottomRef.current,
-          { opacity: 0, y: 20 },
+          { opacity: 0, y: reducedMotion ? 0 : 20 },
           {
             opacity: 1,
             y: 0,
@@ -119,12 +122,13 @@ export default function ProcessSection() {
     }, sectionRef);
 
     return () => ctx.revert();
-  }, []);
+  }, [reducedMotion]);
 
   return (
     <section
       id="process"
       ref={sectionRef}
+      data-nav-theme="light"
       className="w-full relative overflow-hidden"
       style={{ background: "#f0efed" }}
     >
@@ -227,7 +231,7 @@ export default function ProcessSection() {
         {/* CTA Button — hover without shadow */}
         <a
           href="#contact"
-          className="flex items-center gap-0 rounded-full transition-all duration-300 hover:scale-105"
+          className="flex items-center gap-0 rounded-full transition-transform duration-300 hover:scale-105 active:scale-[0.97]"
           style={{
             background: "#e8e5e1",
             paddingLeft: "5px",
@@ -240,15 +244,15 @@ export default function ProcessSection() {
             className="flex items-center justify-center rounded-full mr-3 flex-shrink-0"
             style={{ background: "#e84d2b", width: "38px", height: "38px" }}
           >
-            <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
-              <path
-                d="M2 12L12 2M12 2H5M12 2V9"
-                stroke="white"
-                strokeWidth="1.8"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
+            <RetracingSvg
+              elements={ARROW_ELEMENTS}
+              viewBox="0 0 14 14"
+              width={14}
+              height={14}
+              stroke="white"
+              strokeWidth={1.8}
+              trigger="hover"
+            />
           </span>
           <span className="text-sm font-semibold" style={{ color: "#111" }}>
             Contact now

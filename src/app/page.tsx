@@ -9,7 +9,7 @@ import ProcessSection from "@/components/ProcessSection";
 import SpecialtiesSection from "@/components/SpecialtiesSection";
 import SkillsSection from "@/components/SkillsSection";
 import ExperienceSection from "@/components/ExperienceSection";
-import TestimonialsSection from "@/components/TestimonialsSection";
+import ContactSection from "@/components/ContactSection";
 import Footer from "@/components/Footer";
 import SmoothScroll from "@/components/SmoothScroll";
 
@@ -38,11 +38,11 @@ export default function Home() {
         {/* Section 3: Portfolio cards + client logos (same off-white) */}
         <WorksSection />
 
-        {/* Section 4: Approach Style cards (same off-white) */}
-        <ProcessSection />
-
-        {/* Section 5: Specialties (dark) */}
+        {/* Section 4: Specialties (dark) */}
         <SpecialtiesSection />
+
+        {/* Section 5: Approach Style cards (off-white) */}
+        <ProcessSection />
 
         {/* Section 6: Skills (dark) */}
         <SkillsSection />
@@ -50,8 +50,11 @@ export default function Home() {
         {/* Section 7: Experience (dark) */}
         <ExperienceSection />
 
-        {/* Section 8: Testimonials */}
-        <TestimonialsSection />
+        {/* Section 8: Testimonials — temporarily removed until real
+            testimonials are added via the v2 admin panel. */}
+
+        {/* Section 9: Contact */}
+        <ContactSection />
 
         {/* Footer */}
         <Footer />

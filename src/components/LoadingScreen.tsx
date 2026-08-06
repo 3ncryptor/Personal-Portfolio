@@ -1,126 +1,156 @@
 "use client";
 
-import { useEffect, useState, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
+import { motion, useReducedMotion } from "framer-motion";
+import LogoTraceIcon from "@/components/LogoTraceIcon";
+import { DRAW_IN_EASE } from "@/components/RetracingSvg";
 
-type Phase = "counting" | "subtitle" | "exit";
+type Phase = "tracing" | "booting" | "exit";
+
+// Authentic systemd-style boot log — real unit/target names, personalized
+// only in the final couple of lines. Cumulative "at" fractions (0-1) become
+// literal Framer Motion delays, giving each line an irregular, boot-log-like
+// cadence rather than a steady beat.
+const BOOT_LINES: { text: string; at: number }[] = [
+  { text: "[  OK  ] Started Load Kernel Modules", at: 0.06 },
+  { text: "[  OK  ] Mounted /boot", at: 0.11 },
+  { text: "[  OK  ] Reached target Local File Systems", at: 0.19 },
+  { text: "[  OK  ] Started Network Manager", at: 0.25 },
+  { text: "[  OK  ] Reached target Network", at: 0.3 },
+  { text: "[  OK  ] Started OpenSSH Server", at: 0.39 },
+  { text: "[  OK  ] Reached target Multi-User System", at: 0.56 },
+  { text: "[  OK  ] Started aryanvibhuti.dev", at: 0.7 },
+  { text: "Welcome.", at: 1.0 },
+];
+
+const TRACE_DURATION_S = 1.4;
+const TRACE_HOLD_MS = 200;
+const BOOT_DURATION_S = 1.5;
+const BOOT_HOLD_MS = 350;
+const EXIT_DURATION_MS = 900;
 
 export default function LoadingScreen({
   onComplete,
 }: {
   onComplete?: () => void;
 }) {
-  const [progress, setProgress] = useState(0);
-  const [phase, setPhase] = useState<Phase>("counting");
+  const [phase, setPhase] = useState<Phase>("tracing");
   const [isVisible, setIsVisible] = useState(true);
-  const rafRef = useRef<number | null>(null);
-  const startTimeRef = useRef<number | null>(null);
-
-  const COUNT_DURATION = 2400;
-  const SUBTITLE_HOLD = 1000;
-  const EXIT_DURATION = 900;
+  const reducedMotion = useReducedMotion();
+  const timeoutsRef = useRef<ReturnType<typeof setTimeout>[]>([]);
 
   useEffect(() => {
-    const animate = (timestamp: number) => {
-      if (!startTimeRef.current) startTimeRef.current = timestamp;
-      const elapsed = timestamp - startTimeRef.current;
-      const raw = elapsed / COUNT_DURATION;
-      const eased = 1 - Math.pow(1 - Math.min(raw, 1), 2.8);
-      setProgress(Math.floor(eased * 100));
-
-      if (raw < 1) {
-        rafRef.current = requestAnimationFrame(animate);
-      } else {
-        setProgress(100);
-        // Brief pause, then show subtitle
-        setTimeout(() => {
-          setPhase("subtitle");
-          // Hold subtitle, then exit
-          setTimeout(() => {
-            setPhase("exit");
-            setTimeout(() => {
-              setIsVisible(false);
-              onComplete?.();
-            }, EXIT_DURATION);
-          }, SUBTITLE_HOLD);
-        }, 150);
-      }
-    };
-
-    rafRef.current = requestAnimationFrame(animate);
+    const timeouts = timeoutsRef.current;
     return () => {
-      if (rafRef.current) cancelAnimationFrame(rafRef.current);
+      timeouts.forEach(clearTimeout);
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  const bootDuration = reducedMotion ? 0 : BOOT_DURATION_S;
+
+  function handleTraceComplete() {
+    const t = setTimeout(() => setPhase("booting"), TRACE_HOLD_MS);
+    timeoutsRef.current.push(t);
+  }
+
+  function handleBootComplete() {
+    const t1 = setTimeout(() => {
+      setPhase("exit");
+      const t2 = setTimeout(() => {
+        setIsVisible(false);
+        onComplete?.();
+      }, EXIT_DURATION_MS);
+      timeoutsRef.current.push(t2);
+    }, BOOT_HOLD_MS);
+    timeoutsRef.current.push(t1);
+  }
 
   if (!isVisible) return null;
 
-  const isCounting = phase === "counting";
-  const isSubtitle = phase === "subtitle";
+  const isTracing = phase === "tracing";
+  const isBootingOrLater = phase !== "tracing";
   const isExiting = phase === "exit";
 
   return (
     <div
       className={[
-        "fixed inset-0 z-9999 flex items-center justify-center overflow-hidden",
-        "bg-black",
+        "fixed inset-0 z-9999 flex flex-col items-center justify-center overflow-hidden",
         isExiting ? "animate-curtain-up" : "",
       ]
         .filter(Boolean)
         .join(" ")}
+      style={{ background: "#04060c" }}
     >
-      {/* ── Centered brand name ── */}
-      <div className="relative flex items-center justify-center">
-        {/* "Aryan Vibhuti" – fades out when subtitle appears */}
-        <span
-          className={[
-            "select-none text-[clamp(28px,5vw,52px)] font-light tracking-[-0.03em] text-white",
-            "transition-all duration-700 ease-in-out",
-            isSubtitle || isExiting
-              ? "opacity-0 -translate-y-3"
-              : "opacity-100 translate-y-0",
-            isCounting ? "animate-fade-in" : "",
-          ]
-            .filter(Boolean)
-            .join(" ")}
-        >
-          Aryan Vibhuti
-        </span>
+      <div className="hero-grid" aria-hidden="true" />
 
-        {/* Subtitle – fades in when phase = subtitle */}
-        <span
-          className={[
-            "absolute select-none text-2xl font-light tracking-[-0.02em] text-white/80",
-            "transition-all duration-700 ease-in-out",
-            isSubtitle
-              ? "opacity-100 translate-y-0"
-              : isExiting
-                ? "opacity-0 -translate-y-3"
-                : "opacity-0 translate-y-3",
-          ]
-            .filter(Boolean)
-            .join(" ")}
-        >
-          Blending Creativity &amp; Code
-        </span>
-      </div>
-
-      {/* ── Progress counter – bottom right ── */}
       <div
         className={[
-          "absolute bottom-8 right-10",
-          "font-mono text-[clamp(36px,6vw,72px)] font-light leading-none tracking-tight text-white/40",
-          "transition-all duration-500 ease-in-out",
-          isSubtitle || isExiting
-            ? "opacity-0 translate-y-4"
-            : "opacity-100 translate-y-0",
-        ]
-          .filter(Boolean)
-          .join(" ")}
-        aria-live="polite"
-        aria-label={`Loading ${progress}%`}
+          "relative flex flex-col items-center gap-6",
+          "transition-opacity duration-500 ease-in-out",
+          isExiting ? "opacity-0" : "opacity-100",
+        ].join(" ")}
       >
-        {progress}%
+        <LogoTraceIcon
+          duration={TRACE_DURATION_S}
+          onComplete={handleTraceComplete}
+          className="h-16 w-auto"
+        />
+
+        <div
+          className={[
+            "h-[2px] w-[220px] overflow-hidden rounded-full bg-white/10 transition-opacity duration-300",
+            isTracing ? "opacity-100" : "opacity-0",
+          ].join(" ")}
+          aria-hidden="true"
+        >
+          <motion.div
+            className="h-full w-full rounded-full"
+            style={{ background: "#e84d2b", transformOrigin: "left" }}
+            initial={{ scaleX: 0 }}
+            animate={{ scaleX: 1 }}
+            transition={
+              reducedMotion
+                ? { duration: 0 }
+                : { duration: TRACE_DURATION_S, ease: DRAW_IN_EASE }
+            }
+          />
+        </div>
+
+        <div
+          className="w-[300px] font-mono text-[13px] leading-relaxed sm:w-[360px]"
+          aria-live="polite"
+          aria-label="Loading"
+        >
+          {BOOT_LINES.map((line, i) => {
+            const isLast = i === BOOT_LINES.length - 1;
+            const isOk = line.text.startsWith("[  OK  ]");
+            return (
+              <motion.div
+                key={line.text}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: isBootingOrLater ? 1 : 0 }}
+                transition={{
+                  duration: reducedMotion ? 0 : 0.15,
+                  delay: reducedMotion ? 0 : line.at * bootDuration,
+                }}
+                onAnimationComplete={
+                  isLast && isBootingOrLater ? handleBootComplete : undefined
+                }
+              >
+                {isOk ? (
+                  <>
+                    <span style={{ color: "#4ade80" }}>[  OK  ]</span>
+                    <span className="text-white/70">
+                      {line.text.slice("[  OK  ]".length)}
+                    </span>
+                  </>
+                ) : (
+                  <span className="text-white/90">{line.text}</span>
+                )}
+              </motion.div>
+            );
+          })}
+        </div>
       </div>
     </div>
   );

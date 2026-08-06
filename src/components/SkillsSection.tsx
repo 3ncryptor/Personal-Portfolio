@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useReducedMotion } from "framer-motion";
 
 if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger);
@@ -47,13 +48,14 @@ export default function SkillsSection() {
   const sectionRef = useRef<HTMLElement>(null);
   const titleRef = useRef<HTMLDivElement>(null);
   const gridRef = useRef<HTMLDivElement>(null);
+  const reducedMotion = useReducedMotion();
 
   useEffect(() => {
     const ctx = gsap.context(() => {
       if (titleRef.current) {
         gsap.fromTo(
           titleRef.current,
-          { opacity: 0, y: 30 },
+          { opacity: 0, y: reducedMotion ? 0 : 30 },
           {
             opacity: 1,
             y: 0,
@@ -73,7 +75,7 @@ export default function SkillsSection() {
         groups.forEach((group) => {
           gsap.fromTo(
             group,
-            { opacity: 0, y: 24 },
+            { opacity: 0, y: reducedMotion ? 0 : 24 },
             {
               opacity: 1,
               y: 0,
@@ -90,7 +92,7 @@ export default function SkillsSection() {
           const chips = group.querySelectorAll("[data-skill-chip]");
           gsap.fromTo(
             chips,
-            { opacity: 0, scale: 0.9 },
+            { opacity: 0, scale: reducedMotion ? 1 : 0.9 },
             {
               opacity: 1,
               scale: 1,
@@ -109,33 +111,34 @@ export default function SkillsSection() {
     }, sectionRef);
 
     return () => ctx.revert();
-  }, []);
+  }, [reducedMotion]);
 
   return (
     <section
       id="skills"
       ref={sectionRef}
-      className="relative w-full overflow-hidden z-30 bg-black text-white"
-      style={{ background: "#000000", padding: "7rem 0" }}
+      data-nav-theme="light"
+      className="relative w-full overflow-hidden z-30 text-black"
+      style={{ background: "#f0efed", padding: "7rem 0" }}
     >
       <div className="mx-auto px-6 md:px-16 lg:px-24" style={{ maxWidth: 1200 }}>
         <div ref={titleRef} className="text-center mb-4">
           <span
             className="inline-flex items-center gap-2 text-[11px] font-semibold tracking-widest uppercase mb-4"
-            style={{ color: "#e05a2b" }}
+            style={{ color: "#e84d2b" }}
           >
-            <span className="inline-block w-2 h-2 rounded-full" style={{ background: "#e05a2b" }} />
+            <span className="inline-block w-2 h-2 rounded-full" style={{ background: "#e84d2b" }} />
             Skills
           </span>
           <h2
-            className="font-serif font-bold text-white leading-tight tracking-tight select-none"
-            style={{ fontSize: "clamp(2.5rem, 5vw, 4.5rem)" }}
+            className="font-serif font-bold leading-tight tracking-tight select-none"
+            style={{ fontSize: "clamp(2.5rem, 5vw, 4.5rem)", color: "#111" }}
           >
             What I work with
           </h2>
         </div>
 
-        <p className="text-center text-sm text-white/40 mb-16 font-mono">
+        <p className="text-center text-sm mb-16 font-mono" style={{ color: "#888" }}>
           {TOTAL_TOOLS} tools across {SKILL_GROUPS.length} domains
         </p>
 
@@ -145,12 +148,16 @@ export default function SkillsSection() {
               key={group.title}
               data-skill-group
               className={[
-                "rounded-2xl border border-white/10 bg-white/[0.02] p-6",
-                "transition-colors duration-300 hover:border-white/20",
+                "rounded-2xl border p-6",
+                "transition-colors duration-300",
                 group.span ? "sm:col-span-2 lg:col-span-2" : "",
               ].join(" ")}
+              style={{ background: "#e8e5e1", borderColor: "#d5d2cd" }}
             >
-              <p className="text-[11px] font-semibold tracking-[0.14em] uppercase text-white/40 mb-4">
+              <p
+                className="font-bold text-sm tracking-[0.02em] mb-4"
+                style={{ color: "#111" }}
+              >
                 {group.title}
               </p>
               <div className="flex flex-wrap gap-2">
@@ -158,7 +165,8 @@ export default function SkillsSection() {
                   <span
                     key={item}
                     data-skill-chip
-                    className="text-xs font-mono rounded-full border border-white/15 px-3 py-1.5 text-white/70 transition-all duration-200 hover:border-[#e05a2b] hover:text-white hover:scale-105"
+                    className="text-[11px] font-mono uppercase tracking-wide rounded-full border px-3 py-1 transition-[color,border-color,transform] duration-200 hover:border-[#e84d2b] hover:text-[#111] hover:scale-105"
+                    style={{ borderColor: "#ccc", color: "#555" }}
                   >
                     {item}
                   </span>

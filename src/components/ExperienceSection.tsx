@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useReducedMotion } from "framer-motion";
 
 if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger);
@@ -53,13 +54,14 @@ export default function ExperienceSection() {
   const sectionRef = useRef<HTMLElement>(null);
   const titleRef = useRef<HTMLDivElement>(null);
   const listRef = useRef<HTMLDivElement>(null);
+  const reducedMotion = useReducedMotion();
 
   useEffect(() => {
     const ctx = gsap.context(() => {
       if (titleRef.current) {
         gsap.fromTo(
           titleRef.current,
-          { opacity: 0, y: 30 },
+          { opacity: 0, y: reducedMotion ? 0 : 30 },
           {
             opacity: 1,
             y: 0,
@@ -79,7 +81,7 @@ export default function ExperienceSection() {
         rows.forEach((row) => {
           gsap.fromTo(
             row,
-            { opacity: 0, y: 20 },
+            { opacity: 0, y: reducedMotion ? 0 : 20 },
             {
               opacity: 1,
               y: 0,
@@ -97,7 +99,7 @@ export default function ExperienceSection() {
     }, sectionRef);
 
     return () => ctx.revert();
-  }, []);
+  }, [reducedMotion]);
 
   return (
     <section

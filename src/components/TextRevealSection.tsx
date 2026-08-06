@@ -3,16 +3,20 @@
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useReducedMotion } from "framer-motion";
+import { RetracingSvg, ARROW_ELEMENTS } from "@/components/RetracingSvg";
 
 if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger);
 }
 
 const WORDS = [
-  "A", "self-taught", "full-stack", "developer", "and", "AI", "engineer",
-  "based", "in", "New", "Delhi,", "working", "across", "web", "systems,",
-  "security,", "and", "automation.", "I", "take", "products", "from",
-  "architecture", "to", "production,", "then", "keep", "building."
+  "Self-taught,", "two", "years", "of", "professional", "experience,",
+  "and", "a", "longer", "interest", "in", "cybersecurity.", "Along",
+  "the", "way,", "I've", "helped", "run", "two", "developer",
+  "communities,", "built", "DevStack,", "AlgoLedger,", "and",
+  "MailSender,", "and", "started", "a", "small", "studio", "called",
+  "BellCurve."
 ];
 
 export default function IntroSection() {
@@ -21,6 +25,7 @@ export default function IntroSection() {
   const wordsRef = useRef<HTMLSpanElement[]>([]);
   const ctaRef = useRef<HTMLDivElement>(null);
   const colsRef = useRef<HTMLDivElement>(null);
+  const reducedMotion = useReducedMotion();
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -48,7 +53,7 @@ export default function IntroSection() {
       if (ctaRef.current) {
         gsap.fromTo(
           ctaRef.current,
-          { opacity: 0, y: 30 },
+          { opacity: 0, y: reducedMotion ? 0 : 30 },
           {
             opacity: 1,
             y: 0,
@@ -67,7 +72,7 @@ export default function IntroSection() {
         const cols = colsRef.current.children;
         gsap.fromTo(
           cols,
-          { opacity: 0, y: 30 },
+          { opacity: 0, y: reducedMotion ? 0 : 30 },
           {
             opacity: 1,
             y: 0,
@@ -85,12 +90,13 @@ export default function IntroSection() {
     }, sectionRef);
 
     return () => ctx.revert();
-  }, []);
+  }, [reducedMotion]);
 
   return (
     <section
       id="about"
       ref={sectionRef}
+      data-nav-theme="light"
       className="relative w-full overflow-hidden"
       style={{ background: "#f0efed" }}
     >
@@ -180,7 +186,7 @@ export default function IntroSection() {
         <div ref={ctaRef} className="flex justify-center mb-16">
           <a
             href="#contact"
-            className="flex items-center gap-0 rounded-full transition-all duration-300 hover:scale-105"
+            className="flex items-center gap-0 rounded-full transition-transform duration-300 hover:scale-105 active:scale-[0.97]"
             style={{
               background: "#e8e5e1",
               paddingLeft: "5px",
@@ -193,15 +199,15 @@ export default function IntroSection() {
               className="flex items-center justify-center rounded-full mr-3 flex-shrink-0"
               style={{ background: "#e84d2b", width: "38px", height: "38px" }}
             >
-              <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
-                <path
-                  d="M2 12L12 2M12 2H5M12 2V9"
-                  stroke="white"
-                  strokeWidth="1.8"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
+              <RetracingSvg
+                elements={ARROW_ELEMENTS}
+                viewBox="0 0 14 14"
+                width={14}
+                height={14}
+                stroke="white"
+                strokeWidth={1.8}
+                trigger="hover"
+              />
             </span>
             <span className="text-sm font-semibold" style={{ color: "#111" }}>
               Get in touch
@@ -216,18 +222,18 @@ export default function IntroSection() {
         <div ref={colsRef} className="grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-16">
           <div>
             <h3 className="font-bold mb-3 text-base" style={{ color: "#111" }}>
-              Bringing Ideas to Life
+              What I&apos;ve Built
             </h3>
             <p className="leading-relaxed text-sm" style={{ color: "#777", lineHeight: 1.7 }}>
-              I care about production-grade architecture as much as the interface on top of it — systems that scale, hold up under real traffic, and don&apos;t cut corners on security.
+              DevStack, AlgoLedger, and MailSender started as tools I needed myself. Somewhere in there I also interned in cybersecurity at Corizo and in AI/ML at Study2Win — two different disciplines that still shape how I build.
             </p>
           </div>
           <div>
             <h3 className="font-bold mb-3 text-base" style={{ color: "#111" }}>
-              Collaborate with Me
+              Where I Am Now
             </h3>
             <p className="leading-relaxed text-sm" style={{ color: "#777", lineHeight: 1.7 }}>
-              Open to full-time roles, freelance builds, and automation work — remote, from New Delhi. If you need someone who owns a product end-to-end, let&apos;s talk.
+              I run BellCurve Studio from New Delhi and I&apos;m open to full-time roles, freelance work, or automation projects, remote. Before that, I was President of DevClub and Vice President of SOCS, helping organize Neutron 2.0 and Damru 2.0.
             </p>
           </div>
         </div>
