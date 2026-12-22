@@ -180,3 +180,286 @@
     aspect-ratio: 4 / 3;
   }
 }
+
+/* :::metrics, key numbers in a write-up */
+.prose .metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 18px 24px;
+  margin: 1.8em 0;
+  padding: 20px 0;
+  border-block: 1px solid var(--line);
+  list-style: none;
+}
+.prose .metrics li {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+}
+.metric-value {
+  font-size: 34px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+.metric-value strong {
+  font-weight: inherit;
+}
+.metric-label {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+/* ---------- hover peek (Netflix-style): the card grows into a live look at the project ---------- */
+.peek-wrap {
+  position: relative;
+}
+.peek {
+  position: absolute;
+  z-index: 30;
+  top: -6%;
+  left: -5%;
+  width: 110%;
+  display: grid;
+  overflow: hidden;
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  color: var(--text);
+  text-decoration: none;
+  box-shadow:
+    0 0 0 1px var(--line),
+    0 24px 60px rgb(0 0 0 / 0.22),
+    0 6px 16px rgb(0 0 0 / 0.1);
+  opacity: 0;
+  scale: var(--enter-scale);
+  filter: blur(4px);
+  pointer-events: none;
+  transform-origin: 50% 30%;
+  transition:
+    opacity 140ms var(--ease-out),
+    scale 140ms var(--ease-out),
+    filter 140ms var(--ease-out);
+}
+.peek-wrap[data-open] .peek {
+  opacity: 1;
+  scale: 1;
+  filter: none;
+  pointer-events: auto;
+  transition-duration: 280ms;
+}
+@media (hover: none), (pointer: coarse) {
+  .peek {
+    display: none;
+  }
+}
+
+/* browser frame with the full-page screenshot scrolling inside */
+.peek-browser,
+.peek-term {
+  border-bottom: 1px solid var(--line);
+}
+.peek-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 30px;
+  padding: 0 12px;
+  background: color-mix(in srgb, var(--text) 5%, var(--surface));
+}
+.peek-dots {
+  display: inline-flex;
+  gap: 5px;
+}
+.peek-dots span {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--text) 22%, transparent);
+}
+.peek-url {
+  flex: 1;
+  overflow: hidden;
+  padding: 3px 10px;
+  border-radius: var(--r-pill);
+  background: var(--surface);
+  color: var(--muted);
+  font: 500 11.5px var(--font-mono);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.peek-shot {
+  container-type: size;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: #0c0c0c;
+}
+.peek-shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.peek-wrap[data-open] .peek-shot img {
+  animation: peek-scroll 16s cubic-bezier(0.45, 0, 0.55, 1) 700ms infinite alternate both;
+}
+@keyframes peek-scroll {
+  to {
+    transform: translateY(calc(-100% + 100cqh));
+  }
+}
+
+/* terminal: the README's commands appear one by one */
+.peek-term {
+  background: #15120f;
+}
+.peek-term .peek-bar {
+  background: #1f1b17;
+}
+.peek-term .peek-dots span {
+  background: #3a342e;
+}
+.peek-lines {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  min-height: 150px;
+  margin: 0;
+  padding: 16px 18px 20px;
+  list-style: none;
+  color: #e8e1d6;
+  font: 500 13px/1.5 var(--font-mono);
+}
+.peek-lines li {
+  overflow-wrap: anywhere;
+  opacity: 0;
+}
+.peek-lines li[data-command]::before {
+  content: '$ ';
+  color: #d9774a;
+}
+.peek-lines li:not([data-command]) {
+  color: #9ccba9;
+}
+.peek-lines li:last-child::after {
+  content: '▍';
+  margin-left: 4px;
+  color: #d9774a;
+  animation: peek-caret 1s steps(1) infinite;
+}
+.peek-wrap[data-open] .peek-lines li {
+  animation: peek-line 260ms var(--ease-out) both;
+}
+@keyframes peek-line {
+  from {
+    opacity: 0;
+    translate: 0 4px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+@keyframes peek-caret {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* details under the peek */
+.peek-info {
+  display: grid;
+  gap: 6px;
+  padding: 14px 16px 16px;
+}
+.peek-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.peek-name {
+  font-size: 18px;
+  font-weight: 600;
+}
+.peek-line {
+  font-size: 14.5px;
+  line-height: 1.45;
+}
+.peek-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--muted);
+  font: 500 12px var(--font-mono);
+}
+.peek-go {
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .peek {
+    scale: 1;
+    filter: none;
+  }
+  .peek-wrap[data-open] .peek-shot img {
+    animation: none;
+  }
+  .peek-wrap[data-open] .peek-lines li {
+    animation: none;
+    opacity: 1;
+  }
+}
+
+/* brand reel inside the hover peek */
+.peek-video {
+  aspect-ratio: 16 / 9;
+  border-bottom: 1px solid var(--line);
+  background: #f3f1ec;
+}
+.peek-video video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* brand reel at the top of a project page */
+.proj-reel {
+  position: relative;
+  margin: 32px 0 8px;
+  overflow: hidden;
+  border-radius: var(--r-lg);
+  background: #f3f1ec;
+  box-shadow: 0 0 0 1px var(--line);
+}
+.proj-reel video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+}
+.proj-reel-toggle {
+  position: absolute;
+  right: 12px;
+  bottom: 14px;
+  padding: 5px 12px;
+  border: 0;
+  border-radius: var(--r-pill);
+  background: rgb(31 29 26 / 0.72);
+  color: #faf9f6;
+  font: 500 12px var(--font-mono);
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 160ms var(--ease-out);
+}
+.proj-reel:hover .proj-reel-toggle,
+.proj-reel-toggle:focus-visible,
+.proj-reel-toggle[data-paused] {
+  opacity: 1;
+}
+@media (hover: none) {
+  .proj-reel-toggle {
+    opacity: 1;
+  }
+}

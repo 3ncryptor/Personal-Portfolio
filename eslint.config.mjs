@@ -13,6 +13,8 @@ export default tseslint.config(
       '**/.turbo',
       '**/src/generated',
       '**/next-env.d.ts',
+      // the brand reels are a separate Remotion package with its own checks
+      'video/**',
       // agent tooling and local reference files, not site code
       '.claude/**',
       '.agents/**',

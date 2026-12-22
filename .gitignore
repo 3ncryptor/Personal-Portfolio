@@ -43,8 +43,9 @@ next-env.d.ts
 # graphify
 /graphify-out/
 
-# unused large media (not referenced anywhere in src/) — kept locally only
-/public/videos/
+# large media stays local, except the project reels that video/ renders
+/public/videos/*
+!/public/videos/projects/
 
 # third-party Claude Code skills fetched via `npx skills add` — regenerable
 # tool cache, not project source (analogous to node_modules)
@@ -77,3 +78,5 @@ coverage
 /test-results/
 /playwright-report/
 /blob-report/
+/.peek-raw/
+/content/projects/QUESTIONS.md

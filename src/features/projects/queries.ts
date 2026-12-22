@@ -1,12 +1,30 @@
+import { existsSync } from 'node:fs'
+import path from 'node:path'
+
 import { projects } from '@content/projects'
 
+import { loadProjectBody, type ProjectBody } from './body'
 import { type Project, projectSchema, type ProjectStage } from './schema'
 
-const all = (): Project[] =>
-  projectSchema
+/** The project's brand reel when both the video and its poster have been rendered. */
+function reelFor(slug: string): Project['video'] {
+  const dir = path.join(process.cwd(), 'public', 'videos', 'projects')
+  const ok = existsSync(path.join(dir, `${slug}.mp4`)) && existsSync(path.join(dir, `${slug}.jpg`))
+  return ok
+    ? { src: `/videos/projects/${slug}.mp4`, poster: `/videos/projects/${slug}.jpg` }
+    : undefined
+}
+
+let cache: Project[] | null = null
+
+const all = (): Project[] => {
+  cache ??= projectSchema
     .array()
     .parse(projects)
+    .map((p) => ({ ...p, video: reelFor(p.slug) }))
     .toSorted((a, b) => a.order - b.order)
+  return cache
+}
 
 export interface ProjectFilter {
   featured?: boolean
@@ -39,4 +57,9 @@ export async function getAdjacentProjects(
       ? { previous: null, next: null }
       : { previous: list[i - 1] ?? null, next: list[i + 1] ?? null }
   )
+}
+
+/** A project's write-up, or null while it is still to come. */
+export async function getProjectBody(slug: string): Promise<ProjectBody | null> {
+  return Promise.resolve(loadProjectBody(slug))
 }

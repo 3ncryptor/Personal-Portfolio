@@ -1,0 +1,5 @@
+# Its own root: the reels' dependencies stay out of the site's install.
+allowBuilds:
+  'esbuild': true
+onlyBuiltDependencies:
+  - 'esbuild'

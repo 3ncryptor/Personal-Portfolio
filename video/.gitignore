@@ -1,0 +1,5 @@
+node_modules
+out
+# written by scripts/build-data.ts on every render
+src/data.json
+public/*.webp

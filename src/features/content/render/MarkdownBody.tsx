@@ -220,6 +220,27 @@ function container(n: ContainerDirective, key: number): ReactNode {
           {blocks(n.children)}
         </div>
       )
+    case 'metrics': {
+      // Key numbers: each list item is "**77** screens, every one connected".
+      const list = n.children.find((c): c is List => c.type === 'list')
+      if (!list) return null
+      return (
+        <ul key={key} className="metrics">
+          {list.children.map((item, i) => {
+            const para = item.children[0]
+            const kids = para && para.type === 'paragraph' ? para.children : []
+            const [first, ...rest] = kids
+            const number = first?.type === 'strong' ? first : null
+            return (
+              <li key={i}>
+                {number && <span className="metric-value">{inline(number.children)}</span>}
+                <span className="metric-label">{inline(number ? rest : kids)}</span>
+              </li>
+            )
+          })}
+        </ul>
+      )
+    }
     case 'pullquote':
       return (
         <blockquote key={key} className="pullquote">

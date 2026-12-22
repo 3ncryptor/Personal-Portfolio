@@ -1,0 +1,27 @@
+{
+  "name": "portfolio-reels",
+  "private": true,
+  "description": "Short brand reels for the portfolio's projects, rendered with Remotion to public/videos/projects.",
+  "type": "module",
+  "scripts": {
+    "data": "node --experimental-strip-types scripts/build-data.ts",
+    "studio": "pnpm run data && remotion studio src/index.ts",
+    "render": "pnpm run data && node --experimental-strip-types scripts/render.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@remotion/bundler": "4.0.551",
+    "@remotion/cli": "4.0.551",
+    "@remotion/google-fonts": "4.0.551",
+    "@remotion/renderer": "4.0.551",
+    "@remotion/transitions": "4.0.551",
+    "react": "^19.2.8",
+    "react-dom": "^19.2.8",
+    "remotion": "4.0.551"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.2.0",
+    "typescript": "~6.0.3"
+  }
+}

@@ -24,6 +24,22 @@ export const projectSchema = z.object({
     github: z.url().optional(),
     npm: z.url().optional()
   }),
+  /**
+   * What the card's hover peek shows: a full-page screenshot of the live site (scrolls slowly),
+   * or terminal lines taken from the project's README ("$ " marks a command).
+   */
+  peek: z
+    .discriminatedUnion('kind', [
+      z.object({
+        kind: z.literal('site'),
+        image: z.string().regex(/^\/images\/projects\/[a-z0-9-]+\.webp$/),
+        url: z.string().min(1)
+      }),
+      z.object({ kind: z.literal('terminal'), lines: z.array(z.string().min(1)).min(1).max(8) })
+    ])
+    .optional(),
+  /** The brand reel (video/ renders it). Filled in by queries.ts when the files exist; never set by hand. */
+  video: z.object({ src: z.string(), poster: z.string() }).optional(),
   featured: z.boolean(),
   order: z.number().int()
 })

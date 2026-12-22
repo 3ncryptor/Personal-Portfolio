@@ -22,6 +22,11 @@ export const projects: Project[] = [
     stack: ['TypeScript', 'Next.js', 'Express', 'Prisma', 'PostgreSQL'],
     openSource: false,
     links: { live: 'https://exam-admin.rishihood.edu.in' },
+    peek: {
+      kind: 'site',
+      image: '/images/projects/rishi-pariksha-peek.webp',
+      url: 'exam-admin.rishihood.edu.in'
+    },
     featured: true,
     order: 1
   },
@@ -44,6 +49,11 @@ export const projects: Project[] = [
       github: 'https://github.com/3ncryptor/DevStack',
       npm: 'https://www.npmjs.com/package/create-devstack-app'
     },
+    peek: {
+      kind: 'site',
+      image: '/images/projects/devstack-peek.webp',
+      url: 'devstack-app-delta.vercel.app'
+    },
     featured: true,
     order: 2
   },
@@ -65,6 +75,7 @@ export const projects: Project[] = [
       github: 'https://github.com/3ncryptor/kestrel',
       npm: 'https://www.npmjs.com/package/kestrel-tui'
     },
+    peek: { kind: 'terminal', lines: ['$ npm install -g kestrel-tui', '$ kestrel'] },
     featured: true,
     order: 3
   },
@@ -83,6 +94,11 @@ export const projects: Project[] = [
     stack: ['TypeScript', 'Next.js'],
     openSource: false,
     links: { live: 'https://rishihood-web-update.vercel.app' },
+    peek: {
+      kind: 'site',
+      image: '/images/projects/rishihood-website-peek.webp',
+      url: 'rishihood-web-update.vercel.app'
+    },
     featured: true,
     order: 4
   },
@@ -101,6 +117,11 @@ export const projects: Project[] = [
     stack: ['TypeScript', 'Next.js', 'Express', 'PostgreSQL', 'Redis'],
     openSource: false,
     links: { live: 'https://blackbox.devclubxnst.com' },
+    peek: {
+      kind: 'site',
+      image: '/images/projects/blackbox-peek.webp',
+      url: 'blackbox.devclubxnst.com'
+    },
     featured: false,
     order: 5
   },
@@ -122,6 +143,11 @@ export const projects: Project[] = [
       live: 'https://algoledger-rouge.vercel.app',
       github: 'https://github.com/3ncryptor/AlgoLedger'
     },
+    peek: {
+      kind: 'site',
+      image: '/images/projects/algoledger-peek.webp',
+      url: 'algoledger-rouge.vercel.app'
+    },
     featured: false,
     order: 6
   },
@@ -139,6 +165,15 @@ export const projects: Project[] = [
     stack: ['Python', 'Gmail API', 'OAuth2'],
     openSource: true,
     links: { github: 'https://github.com/3ncryptor/MailSender' },
+    peek: {
+      kind: 'terminal',
+      lines: [
+        '$ python -m venv mail-sender-env',
+        '$ pip install -r requirements.txt',
+        '$ python -c "import googleapiclient.discovery; print(\'✅ Gmail API ready\')"',
+        '✅ Gmail API ready'
+      ]
+    },
     featured: false,
     order: 7
   },
