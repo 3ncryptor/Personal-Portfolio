@@ -63,3 +63,18 @@ export async function getTags(): Promise<{ types: Tag[]; topics: Tag[] }> {
   const sorted = (m: Map<string, Tag>) => [...m.values()].toSorted((a, b) => b.count - a.count)
   return Promise.resolve({ types: sorted(types), topics: sorted(topics) })
 }
+
+/** Previous (older) and next (newer) public post, for the post footer. */
+export async function getAdjacentPosts(
+  slug: string
+): Promise<{ newer: PostSummary | null; older: PostSummary | null }> {
+  const list = all().filter((p) => p.visibility === 'public' && !p.archived)
+  const i = list.findIndex((p) => p.slug === slug)
+  const at = (j: number) => {
+    const p = list[j]
+    return p ? summary(p) : null
+  }
+  return Promise.resolve(
+    i === -1 ? { newer: null, older: null } : { newer: at(i - 1), older: at(i + 1) }
+  )
+}

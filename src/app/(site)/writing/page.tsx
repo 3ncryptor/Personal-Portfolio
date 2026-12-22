@@ -1,0 +1,71 @@
+import type { Metadata } from 'next'
+import Link from 'next/link'
+import { Suspense } from 'react'
+
+import { WritingList } from '@/features/home/components/WritingList'
+import { getPosts, getTags } from '@/features/posts/queries'
+
+export const metadata: Metadata = {
+  title: 'Writing',
+  description: 'Long-form notes on security, systems and the things I build.',
+  alternates: { canonical: '/writing', types: { 'application/rss+xml': '/rss.xml' } }
+}
+
+interface PageProps {
+  readonly searchParams: Promise<{ type?: string; topic?: string; archive?: string }>
+}
+
+/** S4 Writing (buildPlan §8.0.7). Filters live in the URL and work without JS. */
+export default function WritingPage({ searchParams }: PageProps) {
+  return (
+    <section className="col page" aria-labelledby="writing-title">
+      <p className="label">Writing</p>
+      <h1 id="writing-title" className="page-title">
+        Notes on security, systems and the things I build.
+      </h1>
+      <Suspense fallback={<p className="muted">Loading…</p>}>
+        <Filtered searchParams={searchParams} />
+      </Suspense>
+      <p className="rss-line">
+        <a href="/rss.xml">RSS feed</a>
+      </p>
+    </section>
+  )
+}
+
+async function Filtered({ searchParams }: PageProps) {
+  const { type, topic, archive } = await searchParams
+  const [posts, tags] = await Promise.all([
+    getPosts({ type, topic, includeArchived: archive === '1' }),
+    getTags()
+  ])
+  const chip = (label: string, href: string, on: boolean) => (
+    <Link key={href} href={href} className="chip-link" aria-current={on ? 'page' : undefined}>
+      {label}
+    </Link>
+  )
+  return (
+    <>
+      <nav className="filters" aria-label="Filter writing">
+        <div className="filter-row">
+          {chip('All', '/writing', !type && !topic)}
+          {tags.types.map((t) => chip(t.name, `/writing?type=${t.slug}`, type === t.slug))}
+        </div>
+        {tags.topics.length > 0 && (
+          <div className="filter-row">
+            {tags.topics.map((t) =>
+              chip(`#${t.name}`, `/writing?topic=${t.slug}`, topic === t.slug)
+            )}
+          </div>
+        )}
+      </nav>
+      {posts.length > 0 ? (
+        <WritingList posts={posts} />
+      ) : (
+        <p className="empty">
+          Nothing here yet. <Link href="/writing">See all writing</Link>
+        </p>
+      )}
+    </>
+  )
+}

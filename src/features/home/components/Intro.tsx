@@ -37,7 +37,7 @@ export function Intro({ settings }: { readonly settings: Settings }) {
           href={settings.links.linkedin}
           target="_blank"
           rel="noopener noreferrer"
-          data-cursor="Open ↗"
+          data-cursor="LinkedIn ↗"
         >
           LinkedIn
         </a>
@@ -46,12 +46,12 @@ export function Intro({ settings }: { readonly settings: Settings }) {
           href={settings.links.github}
           target="_blank"
           rel="noopener noreferrer"
-          data-cursor="Open ↗"
+          data-cursor="GitHub ↗"
         >
           GitHub
         </a>
         <span aria-hidden="true">·</span>
-        <a href={settings.links.x} target="_blank" rel="noopener noreferrer" data-cursor="Open ↗">
+        <a href={settings.links.x} target="_blank" rel="noopener noreferrer" data-cursor="X ↗">
           X
         </a>
         <span aria-hidden="true">·</span>

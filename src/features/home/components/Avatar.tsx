@@ -30,6 +30,7 @@ export function Avatar({ name, facts, image }: AvatarProps) {
         aria-expanded={open}
         aria-controls="avatar-card"
         aria-label={`About ${name}`}
+        data-cursor="About me"
         onClick={() => setOpen((v) => !v)}
         onMouseEnter={() => window.matchMedia('(hover: hover)').matches && setOpen(true)}
       >
@@ -52,13 +53,13 @@ export function Avatar({ name, facts, image }: AvatarProps) {
             className="avatar-card-art"
             src={image.cardSrc}
             srcSet={image.cardSrcSet}
-            sizes="240px"
+            sizes="244px"
             alt={image.alt}
-            width={240}
-            height={240}
-            loading="lazy"
+            width={244}
+            height={244}
           />
         )}
+        <p className="avatar-card-name">{name}</p>
         <ul>
           {facts.map((f) => (
             <li key={f}>{f}</li>

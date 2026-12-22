@@ -14,7 +14,7 @@ export function CopyEmailButton({ email, className, label = 'Copy email' }: Copy
     <button
       type="button"
       className={className}
-      data-cursor="Copy"
+      data-cursor="Copy email"
       onClick={() => void copyEmail(email)}
     >
       {label}

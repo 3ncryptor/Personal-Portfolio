@@ -6,7 +6,11 @@ const nextConfig: NextConfig = {
   partialPrefetching: true,
   reactCompiler: true,
   // footer paintings: AVIF first, then WebP (buildPlan §8.8)
-  images: { formats: ['image/avif', 'image/webp'] }
+  images: { formats: ['image/avif', 'image/webp'] },
+  // /writing/<slug>.md serves the post's public Markdown (buildPlan §9.4)
+  rewrites() {
+    return Promise.resolve([{ source: '/writing/:slug.md', destination: '/api/md/:slug' }])
+  }
 }
 
 export default nextConfig

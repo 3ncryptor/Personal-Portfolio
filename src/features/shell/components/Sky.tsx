@@ -15,7 +15,8 @@ export function Sky({ pictures }: { readonly pictures: Record<Phase, ScenePictur
   return (
     <div className="sky" aria-hidden="true">
       <div className="sky-layer sky-day" data-on={isWalk}>
-        {isWalk && <img src={picture.src} srcSet={picture.desktopSrcSet} sizes="100vw" alt="" />}
+        {/* a faded, masked wash behind the text: a smaller file looks the same */}
+        {isWalk && <img src={picture.src} srcSet={picture.desktopSrcSet} sizes="55vw" alt="" />}
       </div>
       <div className="sky-layer sky-night" data-on={!isWalk}>
         {!isWalk && (

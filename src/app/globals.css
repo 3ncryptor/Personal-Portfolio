@@ -3,6 +3,7 @@
 @import '../styles/motion.css';
 @import '../styles/shell.css';
 @import '../styles/home.css';
+@import '../styles/post.css';
 
 @theme inline {
   --color-bg: var(--bg);

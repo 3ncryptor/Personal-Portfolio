@@ -31,12 +31,7 @@ export const settings: SettingsInput = {
     ]
   ],
   now: 'Currently exploring Go, Kubernetes and distributed systems.',
-  facts: [
-    'New Delhi, IST',
-    'President, DevClub',
-    'Reading Business Sutra',
-    'Eleven years of tabla'
-  ],
+  facts: ['New Delhi, India · IST', 'Founder, BellCurve Studio', 'President, DevClub'],
   tools: [
     'TypeScript',
     'Node.js',

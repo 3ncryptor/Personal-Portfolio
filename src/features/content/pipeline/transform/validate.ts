@@ -5,6 +5,8 @@ import { DIRECTIVES } from '../../dialect/directives'
 import type { Issue } from '../types'
 
 const UNSAFE_URL = /^\s*(javascript|data|vbscript):/i
+/** Images live in public/images/ for now (WebP preferred); Cloudinary arrives with the admin panel. */
+const IMAGE_SRC = /^(\/images\/[\w./-]+\.(webp|avif|jpe?g|png)|cloudinary:[\w/-]+)$/i
 
 /**
  * Safety and dialect checks (buildPlan §9.2, §9.5). Raw HTML is removed from the tree, unknown
@@ -51,6 +53,13 @@ export function validate(tree: Root): Issue[] {
     }
     if (node.type === 'image' && !node.alt?.trim())
       issues.push({ level: 'error', message: 'Image without alt text.', line })
+    if (node.type === 'image' && !UNSAFE_URL.test(node.url) && !IMAGE_SRC.test(node.url)) {
+      issues.push({
+        level: 'error',
+        message: `Image "${node.url}" must be a local /images/ file (webp, avif, jpg, png) or a cloudinary: reference.`,
+        line
+      })
+    }
     if ((node.type === 'link' || node.type === 'image') && UNSAFE_URL.test(node.url)) {
       issues.push({ level: 'error', message: `Unsafe URL "${node.url}".`, line })
     }

@@ -12,7 +12,7 @@ const STAGE_LABEL: Record<Project['stage'], string> = {
 /** A project card (S1.2, S2): a quiet cover (kind and stack) until real covers arrive, then name, context, one sentence. */
 export function ProjectCard({ project }: { readonly project: Project }) {
   return (
-    <Link href={`/projects/${project.slug}`} className="proj pressable" data-cursor="View">
+    <Link href={`/projects/${project.slug}`} className="proj pressable" data-cursor="View project">
       <div className="proj-cover" aria-hidden="true">
         <span className="proj-cover-kind">{project.kind}</span>
         <span className="proj-cover-stack">{project.stack.join(' · ')}</span>

@@ -119,3 +119,13 @@ test('times like 3:14 stay plain text instead of becoming directives', () => {
   expect(d.plainText).toContain('3:14 and 19:40')
   expect(d.issues).toEqual([expect.objectContaining({ message: 'Unknown directive "sparkle".' })])
 })
+
+test('images must be local /images/ files or cloudinary references, with alt text', () => {
+  const base = '---\ntitle: T\ntype: Note\ndek: D\ndate: 2026-12-01\n---\n\n'
+  const ok = derive(
+    `${base}![A desk](/images/posts/t/desk.webp "My desk")\n\n![Remote](cloudinary:portfolio/x)`
+  )
+  expect(ok.issues).toEqual([])
+  const bad = derive(`${base}![Hotlinked](https://example.com/a.webp)\n\n![Script](/images/a.svg)`)
+  expect(bad.issues.filter((i) => i.level === 'error')).toHaveLength(2)
+})

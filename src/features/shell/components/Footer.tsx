@@ -12,8 +12,6 @@ interface FooterProps {
   readonly pictures: Record<Phase, ScenePicture>
 }
 
-const BUILD = process.env.VERCEL_GIT_COMMIT_SHA?.slice(0, 7) ?? 'local'
-
 /** S0-F: the time-of-day painting full width, with the closing lines over its sky. */
 export function Footer({ settings, pictures }: FooterProps) {
   return (
@@ -23,8 +21,7 @@ export function Footer({ settings, pictures }: FooterProps) {
         <p>Thanks for stopping by.</p>
         <Clocks ownerTimeZone={settings.timeZone} />
         <p className="foot-muted foot-small">
-          Built in public with Next.js · <CursorToggle /> · build {BUILD} · © <Year />{' '}
-          {settings.name}
+          © <Year /> {settings.name} · <CursorToggle />
         </p>
       </div>
     </footer>

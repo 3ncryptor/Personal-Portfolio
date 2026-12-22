@@ -6,6 +6,7 @@ import { Cursor } from '@/features/shell/components/Cursor'
 import { Reveal } from '@/features/shell/components/Reveal'
 import { Toaster } from '@/features/shell/components/Toaster'
 import { THEME_SCRIPT } from '@/features/shell/theme-script'
+import { siteUrl } from '@/lib/site'
 
 import './globals.css'
 
@@ -23,6 +24,7 @@ const plexMono = IBM_Plex_Mono({
 })
 
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl()),
   title: { default: 'Aryan Vibhuti', template: '%s · Aryan Vibhuti' },
   description: 'Full-stack developer and AI engineer in New Delhi. Founder at BellCurve Studio.'
 }

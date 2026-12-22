@@ -73,6 +73,7 @@ export function PillNav() {
                 data-key={section}
                 href={isHome ? `#${section}` : href}
                 className="nav-item"
+                data-cursor={label}
                 data-active={isActive}
                 aria-current={isActive ? (isHome ? 'location' : 'page') : undefined}
               >

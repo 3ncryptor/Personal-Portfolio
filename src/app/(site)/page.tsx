@@ -80,7 +80,7 @@ export default async function Home() {
           <h2 className="label" id="shelf-label">
             Reading now
           </h2>
-          <Link href="/shelf" className="row hover-tint" data-cursor="Open">
+          <Link href="/shelf" className="row hover-tint" data-cursor="The Shelf">
             <span className="row-title">
               {reading.map((b) => `${b.title} · ${b.author}`).join(', ')}
             </span>

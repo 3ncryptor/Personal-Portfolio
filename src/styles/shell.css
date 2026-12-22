@@ -371,7 +371,8 @@ footer {
   animation: reveal-fallback 0s 2.5s forwards;
 }
 .js .reveal[data-in] {
-  animation: settle 900ms var(--ease-settle) both;
+  /* backwards: the start state covers the delay; once finished nothing lingers (no stacking layer) */
+  animation: settle 900ms var(--ease-settle) backwards;
   animation-delay: calc(var(--i, 0) * 80ms);
 }
 @keyframes settle {
@@ -413,10 +414,13 @@ footer {
     transform 400ms ease;
 }
 
-/* ---------- labelled cursor (§8.6) ---------- */
+/* ---------- cursor (§8.6, D41): arrow + name tag ---------- */
 [data-custom-cursor],
 [data-custom-cursor] a,
-[data-custom-cursor] button {
+[data-custom-cursor] button,
+[data-custom-cursor] [role='button'],
+[data-custom-cursor] summary,
+[data-custom-cursor] label {
   cursor: none;
 }
 [data-custom-cursor] :is(input, textarea, select, [contenteditable='true']) {
@@ -426,49 +430,74 @@ footer {
   position: fixed;
   left: 0;
   top: 0;
-  z-index: 90;
+  z-index: 2147483000;
   pointer-events: none;
   opacity: 0;
-  transition: opacity var(--dur-1) ease;
+  transition: opacity 200ms ease;
+  will-change: transform;
 }
 .cursor[data-visible='true'] {
   opacity: 1;
 }
-.cursor[data-variant='hidden'] {
-  opacity: 0;
+.cursor-arrow {
+  display: block;
+  margin: -2px 0 0 -2px;
+  fill: var(--accent);
+  stroke: #fff;
+  stroke-width: 1.4;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 2px 3px rgb(0 0 0 / 0.22)) drop-shadow(0 0 1px rgb(0 0 0 / 0.2));
+  transform-origin: 2px 2px;
+  transition: transform 160ms var(--ease-out);
 }
-.cursor-body {
+.cursor[data-pressed='true'] .cursor-arrow {
+  transform: scale(0.86);
+}
+.cursor-tag {
   position: absolute;
-  left: 0;
-  top: 0;
-  translate: -50% -50%;
-  display: grid;
-  place-items: center;
-  width: 8px;
-  height: 8px;
+  left: 19px;
+  top: 21px;
+  display: block;
+  box-sizing: border-box;
+  padding: 4px 10px 5px;
   border-radius: var(--r-pill);
-  background: var(--accent);
-  color: var(--bg);
-  font: 500 12px var(--font-sans);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 88%, #fff), var(--accent));
+  color: #fff;
+  font: 500 12.5px/1.25 var(--font-sans);
+  letter-spacing: 0.005em;
   white-space: nowrap;
   overflow: hidden;
+  box-shadow:
+    inset 0 0 0 1px rgb(255 255 255 / 0.18),
+    0 1px 2px rgb(0 0 0 / 0.14),
+    0 6px 16px color-mix(in srgb, var(--accent) 32%, transparent);
+  transform-origin: top left;
   transition:
-    width var(--dur-1) var(--ease-out),
-    height var(--dur-1) var(--ease-out),
-    background-color var(--dur-1) ease,
-    border-color var(--dur-1) ease;
+    width 380ms var(--ease-settle),
+    transform 380ms var(--ease-settle);
 }
-.cursor[data-variant='ring'] .cursor-body {
-  width: 30px;
-  height: 30px;
-  background: transparent;
-  border: 1.5px solid var(--accent);
+.cursor[data-action='true'] .cursor-tag {
+  transform: scale(1.05);
 }
-.cursor[data-variant='pill'] .cursor-body {
+.cursor[data-pressed='true'] .cursor-tag {
+  transform: scale(0.95);
+  transition-duration: 120ms;
+}
+.cursor-text {
+  display: inline-block;
+  animation: cursor-label 280ms var(--ease-settle);
+}
+@keyframes cursor-label {
+  from {
+    opacity: 0;
+    filter: blur(2px);
+    transform: translateY(3px);
+  }
+}
+.cursor-measure {
+  visibility: hidden;
   width: auto;
-  height: 26px;
-  padding: 0 11px;
-  translate: 12px 12px;
+  transition: none;
 }
 
 /* ---------- mode switch: circular reveal from the click point (500 ms) ---------- */
@@ -605,6 +634,12 @@ footer {
   }
   .dock {
     animation: none;
+  }
+  .cursor-text {
+    animation: none;
+  }
+  .cursor-tag {
+    transition-duration: 0ms;
   }
   .nav-indicator,
   .nav-item,
