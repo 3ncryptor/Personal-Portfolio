@@ -1,0 +1,465 @@
+/* Diagrams (buildPlan §9.6): seven kinds in the site's tokens. Tone: ok = the green chip,
+   danger = the accent. Each figure is a container, so layouts respond to its own width. */
+
+.diagram-body {
+  container-type: inline-size;
+  padding: 22px 22px 24px;
+  border: 1px solid var(--line);
+  border-style: solid;
+  background: var(--surface);
+}
+.diagram-title {
+  margin-bottom: 18px !important;
+}
+.diagram-outline ol {
+  margin: 0;
+  padding-left: 1.3em;
+}
+.diagram [data-tone='danger'] {
+  --tone-bg: color-mix(in srgb, var(--accent) 12%, var(--surface));
+  --tone-line: var(--accent);
+  --tone-text: var(--accent);
+}
+.diagram [data-tone='ok'] {
+  --tone-bg: var(--chip-1);
+  --tone-line: color-mix(in srgb, var(--chip-1-text) 45%, transparent);
+  --tone-text: var(--chip-1-text);
+}
+.diagram ol,
+.diagram ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+/* the post's list spacing would push every item but the first out of line */
+.prose .diagram li + li {
+  margin-top: 0;
+}
+.diagram p {
+  margin: 0;
+}
+.dg-note,
+.dg-field-label {
+  color: var(--muted);
+  font-size: 13.5px;
+  line-height: 1.4;
+}
+.dg-label {
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+/* ---------- flow: numbered steps joined by arrows ---------- */
+.dg-flow {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 28px;
+}
+.dg-node {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  padding: 14px;
+  border: 1px solid var(--tone-line, var(--line));
+  border-radius: var(--r-sm);
+  background: var(--tone-bg, var(--bg));
+}
+.dg-node:not(:last-child)::after {
+  content: '→';
+  position: absolute;
+  top: 50%;
+  right: -22px;
+  translate: 0 -50%;
+  color: var(--muted);
+}
+.dg-step {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--text);
+  color: var(--bg);
+  font: 600 12px var(--font-mono);
+}
+.dg-node[data-tone='danger'] .dg-step {
+  background: var(--accent);
+}
+.dg-node[data-tone='danger'] .dg-label {
+  color: var(--tone-text);
+}
+@container (max-width: 560px) {
+  .dg-flow {
+    grid-auto-flow: row;
+    gap: 22px;
+  }
+  .dg-node:not(:last-child)::after {
+    content: '↓';
+    top: auto;
+    right: auto;
+    bottom: -20px;
+    left: 24px;
+    translate: 0 0;
+  }
+}
+
+/* ---------- anatomy: one line split into its fields ---------- */
+.dg-fields {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 0;
+  font-size: 15px;
+}
+.dg-fields {
+  align-items: flex-start;
+}
+.dg-fields li {
+  display: grid;
+  grid-template-columns: auto auto;
+  align-items: center;
+}
+.diagram .dg-value {
+  display: block;
+  min-width: 2.6em;
+  line-height: 1.3;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--bg);
+  font: 500 17px var(--font-mono);
+  text-align: center;
+}
+.diagram .dg-fields li[data-highlight] .dg-value {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 12%, var(--surface));
+  color: var(--accent);
+  font-weight: 700;
+}
+.dg-colon {
+  padding: 0 6px;
+  font: 500 17px var(--font-mono);
+  color: var(--muted);
+}
+.dg-field-label {
+  grid-column: 1;
+  margin-top: 6px;
+  text-align: center;
+}
+.dg-fields li[data-highlight] .dg-field-label {
+  color: var(--accent);
+  font-weight: 600;
+}
+.dg-callout {
+  margin-top: 16px !important;
+  padding-left: 12px;
+  border-left: 2px solid var(--accent);
+  font-size: 15px;
+}
+.diagram .dg-callout code {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+/* ---------- compare: one input, side-by-side outcomes ---------- */
+.dg-input {
+  margin-bottom: 18px !important;
+  text-align: center;
+}
+.diagram .dg-input code {
+  display: inline-block;
+  padding: 6px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-pill);
+  background: var(--bg);
+  font-size: 14px;
+}
+.dg-sides {
+  display: grid;
+  gap: 16px;
+}
+.dg-side {
+  display: grid;
+  align-content: start;
+  gap: 10px;
+  padding: 14px;
+  border: 1px solid var(--tone-line, var(--line));
+  border-radius: var(--r-sm);
+}
+.dg-side-label {
+  font: 600 14px var(--font-mono);
+  letter-spacing: 0.04em;
+}
+.dg-side-steps {
+  display: grid;
+  gap: 4px;
+}
+.dg-side-steps li {
+  font-size: 15px;
+}
+.dg-side-steps li::before {
+  content: '↓ ';
+  color: var(--muted);
+}
+.dg-side-steps li:first-child::before {
+  content: '';
+}
+.dg-result {
+  padding: 8px 10px;
+  border-radius: 6px;
+  background: var(--tone-bg, var(--bg));
+  color: var(--tone-text, var(--text));
+  font-weight: 600;
+  font-size: 14.5px;
+}
+@container (max-width: 480px) {
+  .dg-sides {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* ---------- layers: slices of cheese, holes lined up, the threat falls through ---------- */
+.dg-layers {
+  position: relative;
+  display: grid;
+  gap: 12px;
+}
+.dg-layers::before {
+  /* the path of the threat, straight through every hole */
+  content: '';
+  position: absolute;
+  top: 26px;
+  bottom: 26px;
+  left: 40px;
+  z-index: 1;
+  border-left: 2px dashed var(--accent);
+}
+.dg-threat,
+.dg-outcome {
+  position: relative;
+  z-index: 2;
+  align-self: start;
+  justify-self: start;
+  padding: 6px 12px;
+  border-radius: var(--r-pill);
+  font-size: 14px;
+  font-weight: 600;
+}
+.dg-threat {
+  border: 1px solid var(--accent);
+  background: var(--surface);
+  color: var(--accent);
+}
+.dg-outcome {
+  background: var(--accent);
+  color: #fff;
+}
+.dg-slabs {
+  display: grid;
+  gap: 10px;
+}
+.dg-slab {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2px;
+  padding: 12px 14px 12px 64px;
+  border-radius: var(--r-sm);
+  background: color-mix(in srgb, #e2b75a 26%, var(--surface));
+  border: 1px solid color-mix(in srgb, #c99a3a 40%, transparent);
+}
+.dg-hole {
+  position: absolute;
+  left: 28px;
+  top: 50%;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  translate: 0 -50%;
+  background: var(--surface);
+  box-shadow: inset 0 1px 3px rgb(0 0 0 / 0.25);
+}
+.dg-slab-label {
+  font: 600 14.5px var(--font-mono);
+}
+.dg-slab-hole {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* ---------- timeline: a line with dated stops ---------- */
+.dg-timeline {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 12px;
+  border-top: 2px solid var(--line);
+  padding-top: 0;
+}
+.dg-timeline li {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: 4px;
+  padding-top: 18px;
+}
+.dg-timeline .dg-dot {
+  position: absolute;
+  top: -7px;
+  left: 0;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--text);
+  box-shadow: 0 0 0 3px var(--surface);
+}
+.dg-timeline li[data-last] .dg-dot {
+  background: var(--accent);
+}
+.dg-date {
+  font: 600 13px var(--font-mono);
+  color: var(--muted);
+}
+.dg-timeline li[data-last] .dg-date,
+.dg-timeline li[data-last] .dg-label {
+  color: var(--accent);
+}
+@container (max-width: 560px) {
+  .dg-timeline {
+    grid-auto-flow: row;
+    gap: 18px;
+    border-top: 0;
+    border-left: 2px solid var(--line);
+    padding-left: 18px;
+  }
+  .dg-timeline li {
+    padding-top: 0;
+  }
+  .dg-timeline .dg-dot {
+    top: 3px;
+    left: -25px;
+  }
+}
+
+/* ---------- radius: nested rings around one centre ---------- */
+.dg-radius {
+  display: grid;
+}
+.dg-ring {
+  display: grid;
+  gap: 8px;
+  padding: 14px 16px 16px;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: color-mix(in srgb, var(--accent) calc(4% + var(--d, 0) * 4%), var(--surface));
+}
+.dg-ring[data-depth='1'] {
+  --d: 1;
+}
+.dg-ring[data-depth='2'] {
+  --d: 2;
+}
+.dg-ring[data-depth='3'] {
+  --d: 3;
+}
+.dg-ring-label {
+  font: 600 12.5px var(--font-mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.dg-ring-items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.dg-ring-items li {
+  padding: 3px 10px;
+  border-radius: var(--r-pill);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  font-size: 14px;
+}
+.dg-center {
+  justify-self: center;
+  margin-top: 6px !important;
+  padding: 10px 18px;
+  border-radius: var(--r-pill);
+  background: var(--accent);
+  color: #fff;
+  font: 600 15px var(--font-mono);
+}
+
+/* ---------- decision: answer top to bottom; every "no" is an exit ---------- */
+.dg-questions {
+  display: grid;
+  gap: 30px;
+}
+.dg-questions li {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 14px;
+  align-items: center;
+}
+.dg-question {
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--bg);
+  font-weight: 600;
+  font-size: 15px;
+}
+.dg-exit {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: var(--r-pill);
+  background: var(--tone-bg, var(--bg));
+  color: var(--tone-text, var(--text));
+  font-size: 14px;
+  white-space: nowrap;
+}
+.dg-answer {
+  font: 600 11px var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  opacity: 0.8;
+}
+.dg-answer::after {
+  content: ' →';
+}
+.dg-yes {
+  position: absolute;
+  left: 18px;
+  bottom: -26px;
+  font: 600 11px var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+.dg-yes::before {
+  content: '↓ ';
+}
+.dg-end {
+  justify-self: start;
+  margin-top: 34px !important;
+  padding: 10px 16px;
+  border-radius: var(--r-sm);
+  background: var(--tone-bg, var(--bg));
+  border: 1px solid var(--tone-line, var(--line));
+  color: var(--tone-text, var(--text));
+  font-weight: 700;
+}
+@container (max-width: 520px) {
+  .dg-questions li {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .dg-exit {
+    justify-self: start;
+    white-space: normal;
+  }
+}

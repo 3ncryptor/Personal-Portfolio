@@ -1,13 +1,7 @@
 import Link from 'next/link'
 
 import type { Project } from '@/features/projects/schema'
-
-const STAGE_LABEL: Record<Project['stage'], string> = {
-  live: 'Live',
-  beta: 'Beta',
-  building: 'Building',
-  archived: 'Archived'
-}
+import { STAGE_LABEL } from '@/features/projects/stage'
 
 /** A project card (S1.2, S2): a quiet cover (kind and stack) until real covers arrive, then name, context, one sentence. */
 export function ProjectCard({ project }: { readonly project: Project }) {

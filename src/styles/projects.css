@@ -1,0 +1,182 @@
+/* Projects (S2, S3; buildPlan §8.0.5–6): index grid and the project page. */
+
+.proj-grid-page {
+  margin-top: 8px;
+}
+@media (min-width: 720px) {
+  .proj-grid-page {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .proj-grid-page .proj-cover {
+    height: 108px;
+  }
+}
+.proj-grid-page[data-single] {
+  grid-template-columns: 1fr;
+}
+
+/* ---------- project page ---------- */
+.proj-page-head .label a {
+  color: inherit;
+  text-decoration: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .proj-page-head .label a:hover {
+    color: var(--text);
+  }
+}
+.proj-title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 12px;
+}
+.proj-title {
+  margin: 0;
+  font-size: clamp(32px, 5vw, 44px);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+.proj-badge {
+  padding: 3px 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-pill);
+  color: var(--muted);
+  font: 500 12.5px var(--font-mono);
+}
+.proj-page-context {
+  margin: 10px 0 0;
+  color: var(--muted);
+  font-size: 15px;
+}
+.proj-lead {
+  margin: 18px 0 0;
+  font-size: 21px;
+  line-height: 1.5;
+  color: var(--text);
+}
+.proj-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 22px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.proj-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-pill);
+  color: var(--text);
+  font-weight: 500;
+  font-size: 14.5px;
+  text-decoration: none;
+  transition: background-color var(--dur-1) ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .proj-links a:hover {
+    background: color-mix(in srgb, var(--text) 6%, transparent);
+  }
+}
+.proj-stars {
+  margin-left: 4px;
+  padding-left: 8px;
+  border-left: 1px solid var(--line);
+  color: var(--muted);
+  font: 500 13px var(--font-mono);
+}
+.proj-meta {
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  justify-content: start;
+  gap: 8px 40px;
+  margin: 26px 0 0;
+  padding: 16px 0;
+  border-block: 1px solid var(--line);
+}
+.proj-meta div {
+  display: grid;
+  gap: 2px;
+}
+.proj-meta dt {
+  font: 500 12px var(--font-mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.proj-meta dd {
+  margin: 0;
+  font-size: 15px;
+}
+
+/* a typographic cover until a demo video or screenshot exists */
+.proj-hero {
+  display: grid;
+  align-content: end;
+  gap: 6px;
+  margin-top: 32px;
+  aspect-ratio: 16 / 7;
+  padding: 28px 30px;
+  border-radius: var(--r-lg);
+  background:
+    radial-gradient(
+      120% 90% at 85% 10%,
+      color-mix(in srgb, var(--chip-3) 90%, transparent),
+      transparent 60%
+    ),
+    radial-gradient(
+      90% 100% at 10% 100%,
+      color-mix(in srgb, var(--chip-2) 95%, transparent),
+      transparent 65%
+    ),
+    var(--surface);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.proj-hero-kind,
+.proj-hero-stack {
+  font: 500 13px var(--font-mono);
+  color: var(--muted);
+}
+.proj-hero-kind {
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.proj-hero-name {
+  font-size: clamp(30px, 6vw, 52px);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+.proj-writeup {
+  margin-top: 32px;
+}
+.proj-soon {
+  color: var(--muted);
+  font-style: italic;
+}
+.proj-related {
+  margin-top: 40px;
+}
+.proj-talk {
+  margin: 0 0 20px;
+  font-size: 16px;
+}
+.proj-talk a {
+  color: var(--accent);
+}
+
+@media (max-width: 640px) {
+  .proj-meta {
+    grid-template-columns: 1fr 1fr;
+  }
+  .proj-meta div:last-child {
+    grid-column: 1 / -1;
+  }
+  .proj-hero {
+    aspect-ratio: 4 / 3;
+  }
+}

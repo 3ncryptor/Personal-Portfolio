@@ -4,6 +4,8 @@
 @import '../styles/shell.css';
 @import '../styles/home.css';
 @import '../styles/post.css';
+@import '../styles/diagrams.css';
+@import '../styles/projects.css';
 @import '../styles/kindle.css';
 
 @theme inline {
