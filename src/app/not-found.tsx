@@ -1,61 +1,43 @@
-import Link from "next/link";
-import { RetracingSvg, ARROW_ELEMENTS } from "@/components/RetracingSvg";
+import type { Metadata } from 'next'
+import Link from 'next/link'
 
+import { PillNav } from '@/features/shell/components/PillNav'
+import { getNotFoundPicture } from '@/features/shell/scenes'
+
+export const metadata: Metadata = { title: 'Not found' }
+
+/** S7: a kind dead end. Its own painting, dimmed at night; no dock. */
 export default function NotFound() {
+  const p = getNotFoundPicture()
   return (
-    <div
-      className="relative flex min-h-screen w-full flex-col items-center justify-center px-6 text-center"
-      style={{ background: "#04060c" }}
-    >
-      <span
-        className="mb-5 inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-widest"
-        style={{ color: "#e84d2b" }}
-      >
-        <span
-          className="inline-block h-2 w-2 rounded-full"
-          style={{ background: "#e84d2b" }}
+    <div className="nf">
+      <picture className="nf-art">
+        <source media="(max-width: 640px)" srcSet={p.phoneSrcSet} sizes="100vw" />
+        <img
+          src={p.src}
+          srcSet={p.desktopSrcSet}
+          sizes="100vw"
+          width={p.width}
+          height={p.height}
+          alt={p.alt}
         />
-        404
-      </span>
-
-      <h1
-        className="mb-5 select-none font-serif font-bold leading-tight tracking-tight text-white"
-        style={{ fontSize: "clamp(2.5rem, 6vw, 4.5rem)" }}
-      >
-        This page doesn&apos;t exist.
-      </h1>
-
-      <p className="mx-auto mb-10 max-w-md text-[15px] font-light leading-relaxed text-white/55">
-        The link might be broken, or the page may have moved. Let&apos;s get
-        you back to somewhere real.
-      </p>
-
-      <Link
-        href="/"
-        className="inline-flex items-center gap-0 rounded-full bg-white transition-transform duration-300 hover:scale-105 active:scale-[0.97]"
-        style={{
-          paddingLeft: "5px",
-          paddingRight: "22px",
-          paddingTop: "5px",
-          paddingBottom: "5px",
-        }}
-      >
-        <span
-          className="mr-3 flex shrink-0 items-center justify-center rounded-full"
-          style={{ background: "#e84d2b", width: "38px", height: "38px" }}
-        >
-          <RetracingSvg
-            elements={ARROW_ELEMENTS}
-            viewBox="0 0 14 14"
-            width={14}
-            height={14}
-            stroke="white"
-            strokeWidth={1.8}
-            trigger="hover"
-          />
-        </span>
-        <span className="text-sm font-semibold text-black">Back to Home</span>
-      </Link>
+      </picture>
+      <PillNav />
+      <main id="main" className="col nf-text">
+        <p className="nf-code">404</p>
+        <h1>Nobody&apos;s here.</h1>
+        <p className="nf-lead">
+          This page wandered off the trail. The chai&apos;s still warm, though.
+        </p>
+        <p className="nf-links">
+          <Link href="/" className="pressable">
+            ← Back to the start
+          </Link>
+          <Link href="/writing" className="pressable">
+            Read something
+          </Link>
+        </p>
+      </main>
     </div>
-  );
+  )
 }

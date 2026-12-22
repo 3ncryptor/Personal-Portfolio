@@ -9,7 +9,7 @@
 !.yarn/plugins
 !.yarn/releases
 !.yarn/versions
-
+/photos
 # testing
 /coverage
 
@@ -53,3 +53,27 @@ next-env.d.ts
 
 # editor-specific config
 /.cursor/
+
+# scene paintings: the PNG masters (90 MB) stay local; the committed .webp copies are what the site uses
+/assets/scenes/*.png
+
+# planning documents and design references stay local (personal detail; not part of the site)
+/buildPlan.md
+/design-preview.html
+/screens.html
+
+# from create-devstack-app
+node_modules
+dist
+.next
+coverage
+.turbo
+.env
+.env.*
+!.env.example
+**/src/generated
+
+# Playwright
+/test-results/
+/playwright-report/
+/blob-report/

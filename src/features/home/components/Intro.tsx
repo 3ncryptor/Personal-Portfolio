@@ -1,0 +1,65 @@
+import type { CSSProperties } from 'react'
+
+import type { Settings } from '@/features/settings/schema'
+
+import { getAvatarImage } from '../avatar-image'
+
+import { Avatar } from './Avatar'
+import { CopyEmailButton } from './CopyEmailButton'
+import { RichText } from './RichText'
+import { ToolsMarquee } from './ToolsMarquee'
+
+const order = (i: number) => ({ '--i': i }) as CSSProperties
+
+/** S1.1 Intro: who I am in a few plain paragraphs, links, tools. Blocks settle in, 80 ms apart. */
+export function Intro({ settings }: { readonly settings: Settings }) {
+  return (
+    <section className="col intro" id="intro" aria-labelledby="intro-title">
+      <div className="reveal" style={order(0)}>
+        <Avatar name={settings.name} facts={settings.facts} image={getAvatarImage()} />
+      </div>
+      <h1 id="intro-title" className="reveal" style={order(1)}>
+        Hey, I&apos;m {settings.name}
+      </h1>
+      <p className="where reveal" style={order(1)}>
+        {settings.headline} based in {settings.location}
+      </p>
+      {settings.bio.map((paragraph, i) => (
+        <p key={i} className="reveal" style={order(2 + i)}>
+          <RichText segments={paragraph} />
+        </p>
+      ))}
+      <p className="now reveal" style={order(2 + settings.bio.length)}>
+        {settings.now}
+      </p>
+      <p className="intro-links reveal" style={order(3 + settings.bio.length)}>
+        <a
+          href={settings.links.linkedin}
+          target="_blank"
+          rel="noopener noreferrer"
+          data-cursor="Open ↗"
+        >
+          LinkedIn
+        </a>
+        <span aria-hidden="true">·</span>
+        <a
+          href={settings.links.github}
+          target="_blank"
+          rel="noopener noreferrer"
+          data-cursor="Open ↗"
+        >
+          GitHub
+        </a>
+        <span aria-hidden="true">·</span>
+        <a href={settings.links.x} target="_blank" rel="noopener noreferrer" data-cursor="Open ↗">
+          X
+        </a>
+        <span aria-hidden="true">·</span>
+        <CopyEmailButton email={settings.email} className="link-button" />
+      </p>
+      <div className="reveal" style={order(4 + settings.bio.length)}>
+        <ToolsMarquee tools={settings.tools} />
+      </div>
+    </section>
+  )
+}
