@@ -1,5 +1,9 @@
+import { existsSync } from 'node:fs'
+import path from 'node:path'
+
 import { books } from '@content/shelf'
 
+import type { KindleBook } from './kindle/types'
 import { type Book, bookSchema, SUBJECTS, type SubjectSlug } from './schema'
 
 const all = (): Book[] =>
@@ -33,5 +37,37 @@ export async function getShelfBySubject(): Promise<
     SUBJECTS.map((s) => ({ ...s, books: list.filter((b) => b.subject === s.slug) })).filter(
       (g) => g.books.length > 0
     )
+  )
+}
+
+/** Covers fetched once by scripts/fetch-covers.ts and served from /public. */
+const COVER_DIR = path.join(process.cwd(), 'public', 'images', 'shelf')
+
+/** The whole library as the Kindle on /shelf needs it (buildPlan §8.0.9.1). */
+export async function getKindleLibrary(): Promise<KindleBook[]> {
+  const subjectName = new Map<string, string>(SUBJECTS.map((s) => [s.slug, s.name]))
+  return Promise.resolve(
+    all().map((b) => ({
+      slug: b.slug,
+      title: b.title,
+      shortTitle: b.spineTitle ?? b.title,
+      author: b.author,
+      subject: b.subject,
+      subjectName: subjectName.get(b.subject) ?? b.subject,
+      status: b.status,
+      marks: b.marks,
+      series: b.series,
+      pages: b.pages ?? 300,
+      published: b.published,
+      cover: existsSync(path.join(COVER_DIR, `${b.slug}.webp`))
+        ? `/images/shelf/${b.slug}.webp`
+        : null,
+      about: b.about,
+      aboutAuthor: b.aboutAuthor,
+      note: b.note,
+      pick: b.handToStranger ? { why: b.handToStranger.why } : undefined,
+      progress: b.progress,
+      order: b.order
+    }))
   )
 }

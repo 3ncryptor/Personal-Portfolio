@@ -4,6 +4,7 @@
 @import '../styles/shell.css';
 @import '../styles/home.css';
 @import '../styles/post.css';
+@import '../styles/kindle.css';
 
 @theme inline {
   --color-bg: var(--bg);

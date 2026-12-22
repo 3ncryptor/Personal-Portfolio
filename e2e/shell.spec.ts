@@ -65,8 +65,8 @@ test('copy email shows the toast', async ({ page, context, browserName }) => {
   await context.grantPermissions(['clipboard-read', 'clipboard-write'])
   await page.goto('/')
   await page
-    .getByRole('navigation', { name: 'Quick links' })
-    .getByRole('button', { name: 'Email' })
+    .getByRole('navigation', { name: 'Elsewhere' })
+    .getByRole('button', { name: 'Copy email' })
     .click()
   await expect(page.getByRole('status')).toHaveText('Email copied')
 })
@@ -75,7 +75,7 @@ test('unknown routes return 404 with the painting', async ({ page }) => {
   const response = await page.goto('/nowhere-here')
   expect(response?.status()).toBe(404)
   await expect(page.getByRole('heading', { name: "Nobody's here." })).toBeVisible()
-  await expect(page.getByRole('navigation', { name: 'Quick links' })).toHaveCount(0)
+  await expect(page.getByRole('navigation', { name: 'Elsewhere' })).toHaveCount(0)
 })
 
 for (const mode of ['day', 'night'] as const) {
