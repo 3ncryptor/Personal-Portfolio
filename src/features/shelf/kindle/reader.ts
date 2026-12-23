@@ -12,7 +12,7 @@ import {
 } from './library'
 import type { KindleBook } from './types'
 
-export type Block =
+type Block =
   | { readonly kind: 'p'; readonly text: string }
   | { readonly kind: 'list'; readonly items: readonly string[] }
   | { readonly kind: 'meta'; readonly rows: readonly (readonly [string, string])[] }
@@ -24,7 +24,7 @@ export interface Chapter {
 }
 
 /** Kindle locations are roughly 128 characters each. */
-export const CHARS_PER_LOCATION = 128
+const CHARS_PER_LOCATION = 128
 
 export function buildChapters(book: KindleBook): Chapter[] {
   const marks = book.marks.map((m) => MARK_LABEL[m])

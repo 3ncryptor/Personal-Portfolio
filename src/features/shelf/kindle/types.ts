@@ -25,7 +25,7 @@ export interface KindleBook {
   readonly order: number
 }
 
-export type CollectionKind = 'subject' | 'series' | 'list'
+type CollectionKind = 'subject' | 'series' | 'list'
 
 export interface Collection {
   readonly id: string

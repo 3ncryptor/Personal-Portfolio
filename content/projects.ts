@@ -22,13 +22,8 @@ export const projects: Project[] = [
     stack: ['TypeScript', 'Next.js', 'Express', 'Prisma', 'PostgreSQL'],
     openSource: false,
     links: { live: 'https://exam-admin.rishihood.edu.in' },
-    peek: {
-      kind: 'site',
-      image: '/images/projects/rishi-pariksha-peek.webp',
-      url: 'exam-admin.rishihood.edu.in'
-    },
     featured: true,
-    order: 1
+    order: 4
   },
   {
     slug: 'devstack',
@@ -55,7 +50,7 @@ export const projects: Project[] = [
       url: 'devstack-app-delta.vercel.app'
     },
     featured: true,
-    order: 2
+    order: 1
   },
   {
     slug: 'kestrel',
@@ -77,7 +72,7 @@ export const projects: Project[] = [
     },
     peek: { kind: 'terminal', lines: ['$ npm install -g kestrel-tui', '$ kestrel'] },
     featured: true,
-    order: 3
+    order: 2
   },
   {
     slug: 'rishihood-website',
@@ -100,7 +95,7 @@ export const projects: Project[] = [
       url: 'rishihood-web-update.vercel.app'
     },
     featured: true,
-    order: 4
+    order: 3
   },
   {
     slug: 'blackbox',

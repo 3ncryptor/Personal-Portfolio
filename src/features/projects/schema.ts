@@ -25,8 +25,8 @@ export const projectSchema = z.object({
     npm: z.url().optional()
   }),
   /**
-   * What the card's hover peek shows: a full-page screenshot of the live site (scrolls slowly),
-   * or terminal lines taken from the project's README ("$ " marks a command).
+   * The demo in the project's brand reel (video/scripts/build-data.ts reads it): a full-page
+   * screenshot of the live site, or terminal lines from its README ("$ " marks a command).
    */
   peek: z
     .discriminatedUnion('kind', [
@@ -40,6 +40,8 @@ export const projectSchema = z.object({
     .optional(),
   /** The brand reel (video/ renders it). Filled in by queries.ts when the files exist; never set by hand. */
   video: z.object({ src: z.string(), poster: z.string() }).optional(),
+  /** Card media (video/ renders it). Filled in by queries.ts when the files exist; never set by hand. */
+  media: z.object({ cover: z.string(), clip: z.string().optional() }).optional(),
   featured: z.boolean(),
   order: z.number().int()
 })

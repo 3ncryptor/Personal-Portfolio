@@ -17,6 +17,22 @@ export interface ShelfFilter {
   subject?: SubjectSlug
 }
 
+/** A book's cover image path, when one has been fetched (scripts/fetch-covers.ts). */
+function coverOf(slug: string): string | undefined {
+  return existsSync(path.join(COVER_DIR, `${slug}.webp`)) ? `/images/shelf/${slug}.webp` : undefined
+}
+
+/** What is being read now, with each book's cover when there is one (home "Reading now"). */
+export async function getReadingNow(): Promise<
+  { title: string; author: string; cover?: string | undefined }[]
+> {
+  return Promise.resolve(
+    all()
+      .filter((b) => b.status === 'reading')
+      .map((b) => ({ title: b.title, author: b.author, cover: coverOf(b.slug) }))
+  )
+}
+
 /** Books in shelf order (D35). */
 export async function getShelf(filter: ShelfFilter = {}): Promise<Book[]> {
   return Promise.resolve(
@@ -59,9 +75,7 @@ export async function getKindleLibrary(): Promise<KindleBook[]> {
       series: b.series,
       pages: b.pages ?? 300,
       published: b.published,
-      cover: existsSync(path.join(COVER_DIR, `${b.slug}.webp`))
-        ? `/images/shelf/${b.slug}.webp`
-        : null,
+      cover: coverOf(b.slug) ? `/images/shelf/${b.slug}.webp` : null,
       about: b.about,
       aboutAuthor: b.aboutAuthor,
       note: b.note,

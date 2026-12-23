@@ -1,15 +1,20 @@
 import { z } from 'zod'
 
+import { STICKER_PATTERN } from '@/features/shell/sticker'
+
 /**
  * A run of rich text as authored: plain, a highlighted phrase (the three chip tones in
  * design-preview.html), or a glyph whose real text stays hidden until revealed (buildPlan §9.7).
  */
-export const segmentInputSchema = z.union([
+const segmentInputSchema = z.union([
   z.string(),
   z.object({
     text: z.string().min(1),
     tone: z.enum(['a', 'b', 'c']),
-    href: z.string().optional()
+    href: z.string().optional(),
+    /** What the cursor says over this phrase, and what it carries (sticker.ts). */
+    cursor: z.string().min(1).max(40).optional(),
+    sticker: z.string().regex(STICKER_PATTERN).optional()
   }),
   z.object({
     glyph: z.string().min(1),
@@ -17,12 +22,17 @@ export const segmentInputSchema = z.union([
     lines: z.array(z.string().min(1)).default([])
   })
 ])
-export type SegmentInput = z.input<typeof segmentInputSchema>
 
 /** A run of rich text as pages see it: hidden glyphs carry only a placeholder, never their text. */
 export type Segment =
   | string
-  | { text: string; tone: 'a' | 'b' | 'c'; href?: string | undefined }
+  | {
+      text: string
+      tone: 'a' | 'b' | 'c'
+      href?: string | undefined
+      cursor?: string | undefined
+      sticker?: string | undefined
+    }
   | { glyph: { id: string; length: number; lines: string[] } }
 
 /** Site settings (buildPlan §11 `settings`). Same shape in content/ now and MongoDB from P7. */

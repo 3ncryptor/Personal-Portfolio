@@ -3,6 +3,7 @@ import { ViewTransition } from 'react'
 
 import { getAvatarImage } from '@/features/home/avatar-image'
 import { getSettings } from '@/features/settings/queries'
+import { getReadingNow } from '@/features/shelf/queries'
 import { Dock } from '@/features/shell/components/Dock'
 import { Footer } from '@/features/shell/components/Footer'
 import { PillNav } from '@/features/shell/components/PillNav'
@@ -12,7 +13,7 @@ import { getScenePictures } from '@/features/shell/scenes'
 
 /** The public shell (S0): sky, guide rails, nav, page, footer painting, dock. */
 export default async function SiteLayout({ children }: { readonly children: ReactNode }) {
-  const settings = await getSettings()
+  const [settings, reading] = await Promise.all([getSettings(), getReadingNow()])
   const pictures = getScenePictures()
   const avatar = getAvatarImage()
   const follow = buildFollowProfiles(settings, { src: avatar.thumbSrc, srcSet: avatar.thumbSrcSet })
@@ -25,7 +26,7 @@ export default async function SiteLayout({ children }: { readonly children: Reac
       <ViewTransition>
         <main id="main">{children}</main>
       </ViewTransition>
-      <Footer settings={settings} pictures={pictures} />
+      <Footer settings={settings} pictures={pictures} reading={reading[0]?.title ?? null} />
       <Dock
         email={settings.email}
         github={settings.links.github}

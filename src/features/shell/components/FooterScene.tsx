@@ -5,6 +5,7 @@ import { useEffect, useState } from 'react'
 import type { ScenePicture } from '../scenes'
 import type { Phase } from '../sky'
 import { useThemeState } from '../theme'
+import { SceneHotspots } from './SceneHotspots'
 
 function Picture({ picture }: { readonly picture: ScenePicture }) {
   return (
@@ -26,9 +27,15 @@ function Picture({ picture }: { readonly picture: ScenePicture }) {
 
 /**
  * The time-of-day painting (buildPlan §8.8). Two stacked layers: the new scene fades in over the
- * old one (1.5 s, ambient). Only the current scene is ever requested.
+ * old one (1.5 s, ambient). Only the current scene is ever requested. Things in it can be hovered.
  */
-export function FooterScene({ pictures }: { readonly pictures: Record<Phase, ScenePicture> }) {
+export function FooterScene({
+  pictures,
+  reading
+}: {
+  readonly pictures: Record<Phase, ScenePicture>
+  readonly reading: string | null
+}) {
   const state = useThemeState()
   const [layers, setLayers] = useState<{ current: Phase; previous: Phase | null } | null>(null)
 
@@ -61,6 +68,7 @@ export function FooterScene({ pictures }: { readonly pictures: Record<Phase, Sce
       <div key={layers.current} className="foot-layer foot-current">
         <Picture picture={pictures[layers.current]} />
       </div>
+      <SceneHotspots phase={layers.current} reading={reading} />
     </div>
   )
 }

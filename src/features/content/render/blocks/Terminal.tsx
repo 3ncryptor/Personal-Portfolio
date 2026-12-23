@@ -55,6 +55,20 @@ function line(raw: string, i: number): ReactNode {
   )
 }
 
+/** Terminal lines without the window, for posters (same markup as the post's own terminal). */
+export function TerminalLines({ lines }: { readonly lines: readonly string[] }) {
+  return (
+    <code>
+      {lines.map((l, i) => (
+        <span key={i} className="t-line">
+          {line(l, i)}
+          {'\n'}
+        </span>
+      ))}
+    </code>
+  )
+}
+
 export function Terminal({ value }: { readonly value: string }) {
   const lines = value.split('\n')
   const captionLine = lines.at(-1)?.startsWith('> caption:') ? lines.pop() : undefined

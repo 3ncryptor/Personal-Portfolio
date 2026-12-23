@@ -5,11 +5,12 @@ import { CopyEmailButton } from '@/features/home/components/CopyEmailButton'
 import { ExperienceList } from '@/features/home/components/ExperienceList'
 import { Intro } from '@/features/home/components/Intro'
 import { ProjectCard } from '@/features/home/components/ProjectCard'
-import { WritingList } from '@/features/home/components/WritingList'
+import { WritingCards } from '@/features/posts/components/WritingCards'
 import { getPosts } from '@/features/posts/queries'
 import { getProjects } from '@/features/projects/queries'
 import { getSettings } from '@/features/settings/queries'
-import { getShelf } from '@/features/shelf/queries'
+import { toolMarks } from '@/features/home/tool-marks'
+import { getReadingNow } from '@/features/shelf/queries'
 
 /** S1 Home (buildPlan §8.0.4). Every section reads through a query function; empty sections hide. */
 export default async function Home() {
@@ -18,8 +19,9 @@ export default async function Home() {
     getProjects({ featured: true }),
     getExperience(),
     getPosts({ limit: 6 }),
-    getShelf({ status: 'reading' })
+    getReadingNow()
   ])
+  const tools = toolMarks(settings.tools)
 
   const person = {
     '@context': 'https://schema.org',
@@ -36,14 +38,14 @@ export default async function Home() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(person) }}
       />
-      <Intro settings={settings} />
+      <Intro settings={settings} tools={tools} />
 
       {projects.length > 0 && (
         <section className="col sec reveal" id="projects" aria-labelledby="projects-label">
           <h2 className="label" id="projects-label">
             Selected work
           </h2>
-          <div className="proj-grid">
+          <div className="proj-grid proj-grid-home">
             {projects.map((p) => (
               <ProjectCard key={p.slug} project={p} />
             ))}
@@ -68,7 +70,7 @@ export default async function Home() {
           <h2 className="label" id="writing-label">
             Writing
           </h2>
-          <WritingList posts={posts} />
+          <WritingCards posts={posts} />
           <Link href="/writing" className="more">
             All writing →
           </Link>
@@ -80,7 +82,12 @@ export default async function Home() {
           <h2 className="label" id="shelf-label">
             Reading now
           </h2>
-          <Link href="/shelf" className="row hover-tint" data-cursor="The Shelf">
+          <Link
+            href="/shelf"
+            className="row hover-tint"
+            data-cursor="Open the shelf"
+            data-cursor-sticker={reading[0]?.cover ? `cover:${reading[0].cover}` : undefined}
+          >
             <span className="row-title">
               {reading.map((b) => `${b.title} · ${b.author}`).join(', ')}
             </span>

@@ -14,7 +14,7 @@ export type Screen =
   | { readonly kind: 'reader'; readonly slug: string }
   | { readonly kind: 'settings' }
 
-export type Sheet =
+type Sheet =
   | { readonly kind: 'quick' }
   | { readonly kind: 'menu' }
   | { readonly kind: 'book-menu'; readonly slug: string }
@@ -42,7 +42,7 @@ export interface Settings {
   readonly justify: boolean
 }
 
-export interface LibraryPrefs {
+interface LibraryPrefs {
   readonly filter: LibraryFilter
   readonly sort: LibrarySort
   readonly view: LibraryView
@@ -69,7 +69,7 @@ export interface KindleState {
 export const TURNS_PER_REFRESH = 6
 export const MAX_LIGHT = 24
 
-export const DEFAULT_SETTINGS: Settings = {
+const DEFAULT_SETTINGS: Settings = {
   dark: false,
   airplane: false,
   brightness: 14,

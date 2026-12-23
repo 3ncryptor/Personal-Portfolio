@@ -72,7 +72,7 @@ export const decisionSchema = z.object({
   leaves: z.array(z.object({ id: z.string(), label: z.string(), tone })).min(1)
 })
 
-export const DIAGRAM_SCHEMAS = {
+const DIAGRAM_SCHEMAS = {
   flow: flowSchema,
   anatomy: anatomySchema,
   compare: compareSchema,
@@ -82,12 +82,12 @@ export const DIAGRAM_SCHEMAS = {
   decision: decisionSchema
 } as const
 
-export type DiagramKind = keyof typeof DIAGRAM_SCHEMAS
+type DiagramKind = keyof typeof DIAGRAM_SCHEMAS
 export type DiagramSpec = {
   [K in DiagramKind]: { kind: K; data: z.infer<(typeof DIAGRAM_SCHEMAS)[K]> }
 }[DiagramKind]
 
-export const isDiagramKind = (kind: string): kind is DiagramKind => kind in DIAGRAM_SCHEMAS
+const isDiagramKind = (kind: string): kind is DiagramKind => kind in DIAGRAM_SCHEMAS
 
 /** Parses a fenced diagram block; null when the kind is unknown or the spec is invalid. */
 export function parseDiagram(kind: string, source: string): DiagramSpec | null {

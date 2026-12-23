@@ -29,7 +29,7 @@ const FILTERS: readonly { key: LibraryFilter; label: string }[] = [
 const SORT_LABEL = { recent: 'Recent', title: 'Title', author: 'Author' } as const
 
 /** Page indicator with arrows and the draggable scrubber of the 2021 library. */
-export function Pager({
+function Pager({
   page,
   pages,
   onPage

@@ -10,7 +10,7 @@ export type LibraryView = 'grid' | 'list' | 'collections'
 
 /** Amazon's "typical time to read" assumes 192 words a minute; a printed page holds about 275. */
 export const WORDS_PER_MINUTE = 192
-export const WORDS_PER_PAGE = 275
+const WORDS_PER_PAGE = 275
 
 export const isReading = (b: Pick<KindleBook, 'status'>): boolean =>
   b.status === 'reading' || b.status === 'rereading'

@@ -7,12 +7,19 @@ import { getAvatarImage } from '../avatar-image'
 import { Avatar } from './Avatar'
 import { CopyEmailButton } from './CopyEmailButton'
 import { RichText } from './RichText'
+import type { ToolMark } from '../tool-marks'
 import { ToolsMarquee } from './ToolsMarquee'
 
 const order = (i: number) => ({ '--i': i }) as CSSProperties
 
 /** S1.1 Intro: who I am in a few plain paragraphs, links, tools. Blocks settle in, 80 ms apart. */
-export function Intro({ settings }: { readonly settings: Settings }) {
+export function Intro({
+  settings,
+  tools
+}: {
+  readonly settings: Settings
+  readonly tools: readonly ToolMark[]
+}) {
   return (
     <section className="col intro" id="intro" aria-labelledby="intro-title">
       <div className="reveal" style={order(0)}>
@@ -22,7 +29,14 @@ export function Intro({ settings }: { readonly settings: Settings }) {
         Hey, I&apos;m {settings.name}
       </h1>
       <p className="where reveal" style={order(1)}>
-        {settings.headline} based in {settings.location}
+        {settings.headline} based in{' '}
+        <span
+          className="where-place"
+          data-cursor={settings.location.split(',')[0]}
+          data-cursor-sticker={`clock:${settings.timeZone}:IN`}
+        >
+          {settings.location}
+        </span>
       </p>
       {settings.bio.map((paragraph, i) => (
         <p key={i} className="reveal" style={order(2 + i)}>
@@ -58,7 +72,7 @@ export function Intro({ settings }: { readonly settings: Settings }) {
         <CopyEmailButton email={settings.email} className="link-button" />
       </p>
       <div className="reveal" style={order(4 + settings.bio.length)}>
-        <ToolsMarquee tools={settings.tools} />
+        <ToolsMarquee tools={tools} />
       </div>
     </section>
   )

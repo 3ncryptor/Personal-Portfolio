@@ -16,52 +16,6 @@ interface ProjectPeekProps {
   readonly children: ReactNode
 }
 
-function SitePeek({ image, url }: { readonly image: string; readonly url: string }) {
-  return (
-    <div className="peek-browser">
-      <div className="peek-bar" aria-hidden="true">
-        <span className="peek-dots">
-          <span />
-          <span />
-          <span />
-        </span>
-        <span className="peek-url">{url}</span>
-      </div>
-      <div className="peek-shot">
-        <img src={image} alt="" width={640} height={3600} decoding="async" draggable={false} />
-      </div>
-    </div>
-  )
-}
-
-function TerminalPeek({ lines }: { readonly lines: readonly string[] }) {
-  return (
-    <div className="peek-term">
-      <div className="peek-bar" aria-hidden="true">
-        <span className="peek-dots">
-          <span />
-          <span />
-          <span />
-        </span>
-      </div>
-      <ol className="peek-lines">
-        {lines.map((line, i) => {
-          const command = line.startsWith('$ ')
-          return (
-            <li
-              key={`${i}-${line}`}
-              style={{ animationDelay: `${300 + i * 650}ms` }}
-              data-command={command || undefined}
-            >
-              {command ? line.slice(2) : line}
-            </li>
-          )
-        })}
-      </ol>
-    </div>
-  )
-}
-
 /** The brand reel: restarts each time the peek opens, pauses when it closes. */
 function VideoPeek({
   src,
@@ -106,7 +60,7 @@ function VideoPeek({
 
 /**
  * Netflix-style hover peek on a project card: after a short hover the card grows into a peek of
- * the project (its brand reel; else its live site scrolling slowly, or its terminal), with the details below. Mouse
+ * the project's brand reel, with the details below. Mouse
  * only; keyboard and touch use the card link, which the peek only repeats. Nothing heavy is
  * fetched until the first time the peek opens.
  */
@@ -117,8 +71,9 @@ export function ProjectPeek({ project, children }: ProjectPeekProps) {
 
   useEffect(() => () => window.clearTimeout(timer.current), [])
 
-  const { peek, video } = project
-  if (!peek && !video) return <>{children}</>
+  const { video } = project
+  // a card with its own clip already previews in place; a second preview on top would compete
+  if (project.media?.clip || !video) return <>{children}</>
 
   const schedule = (next: boolean) => {
     window.clearTimeout(timer.current)
@@ -145,16 +100,9 @@ export function ProjectPeek({ project, children }: ProjectPeekProps) {
         aria-hidden="true"
         tabIndex={-1}
         inert={!open}
-        data-cursor="View project"
+        data-cursor={`${project.name} · ${project.kind}`}
       >
-        {loaded &&
-          (video ? (
-            <VideoPeek src={video.src} poster={video.poster} open={open} />
-          ) : peek?.kind === 'site' ? (
-            <SitePeek image={peek.image} url={peek.url} />
-          ) : peek?.kind === 'terminal' ? (
-            <TerminalPeek lines={peek.lines} />
-          ) : null)}
+        {loaded && <VideoPeek src={video.src} poster={video.poster} open={open} />}
         <span className="peek-info">
           <span className="peek-head">
             <span className="peek-name">{project.name}</span>

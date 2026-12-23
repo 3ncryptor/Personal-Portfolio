@@ -2,8 +2,13 @@
 
 import { useEffect, useRef, useState } from 'react'
 
-/** The tools strip (S1.1): a slow linear marquee that pauses on hover and when off-screen. */
-export function ToolsMarquee({ tools }: { readonly tools: readonly string[] }) {
+import type { ToolMark } from '../tool-marks'
+
+/**
+ * The tools strip (S1.1): a slow linear marquee that pauses on hover and when off-screen. Over a
+ * tool, it lifts and the cursor shows the tool's logo and how many of the projects use it.
+ */
+export function ToolsMarquee({ tools }: { readonly tools: readonly ToolMark[] }) {
   const ref = useRef<HTMLDivElement>(null)
   const [visible, setVisible] = useState(true)
 
@@ -19,8 +24,14 @@ export function ToolsMarquee({ tools }: { readonly tools: readonly string[] }) {
     <div ref={ref} className="tools" data-running={visible} aria-label="Tools I use">
       <ul className="tools-track">
         {[...tools, ...tools].map((t, i) => (
-          <li key={`${t}-${i}`} aria-hidden={i >= tools.length}>
-            {t}
+          <li
+            key={`${t.name}-${i}`}
+            aria-hidden={i >= tools.length}
+            data-cursor={t.label}
+            data-cursor-glyph={t.path}
+            data-cursor-glyph-color={t.color}
+          >
+            {t.name}
           </li>
         ))}
       </ul>

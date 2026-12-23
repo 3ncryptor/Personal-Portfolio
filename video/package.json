@@ -7,7 +7,8 @@
     "data": "node --experimental-strip-types scripts/build-data.ts",
     "studio": "pnpm run data && remotion studio src/index.ts",
     "render": "pnpm run data && node --experimental-strip-types scripts/render.ts",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "render:cards": "node --experimental-strip-types scripts/render-cards.ts"
   },
   "dependencies": {
     "@remotion/bundler": "4.0.551",

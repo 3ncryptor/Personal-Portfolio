@@ -1,23 +1,21 @@
 import type { ZodError } from 'zod'
 
 /** Error codes for every server action and JSON route (buildPlan Appendix D). */
-export const ERROR_CODES = [
-  'VALIDATION',
-  'UNAUTHORIZED',
-  'FORBIDDEN',
-  'NOT_FOUND',
-  'CONFLICT',
-  'SLOT_TAKEN',
-  'RATE_LIMITED',
-  'IN_USE',
-  'TOO_LARGE',
-  'UNSUPPORTED',
-  'INTEGRATION_DOWN',
-  'INTERNAL'
-] as const
-export type ErrorCode = (typeof ERROR_CODES)[number]
+export type ErrorCode =
+  | 'VALIDATION'
+  | 'UNAUTHORIZED'
+  | 'FORBIDDEN'
+  | 'NOT_FOUND'
+  | 'CONFLICT'
+  | 'SLOT_TAKEN'
+  | 'RATE_LIMITED'
+  | 'IN_USE'
+  | 'TOO_LARGE'
+  | 'UNSUPPORTED'
+  | 'INTEGRATION_DOWN'
+  | 'INTERNAL'
 
-export interface ResultError {
+interface ResultError {
   code: ErrorCode
   message: string
   fields?: Record<string, string>

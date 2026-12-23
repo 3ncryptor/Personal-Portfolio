@@ -10,6 +10,17 @@ export const frontMatterSchema = z.object({
   kicker: z.string().optional(),
   topics: z.array(z.string().min(1)).default([]),
   accent: z.string().optional(),
+  /**
+   * The post's card poster. `terminal` shows the post's first terminal block, `quote` its first
+   * pull quote, `metric` a number you name here; without it the poster is typographic.
+   */
+  poster: z
+    .object({
+      style: z.enum(['terminal', 'quote', 'metric', 'type']),
+      value: z.string().min(1).max(12).optional(),
+      label: z.string().min(1).max(60).optional()
+    })
+    .optional(),
   cover: z.string().optional(),
   slug: z
     .string()

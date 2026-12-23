@@ -10,7 +10,15 @@ export function RichText({ segments }: { readonly segments: readonly Segment[] }
       {segments.map((s, i) => {
         if (typeof s === 'string') return <span key={i}>{s}</span>
         if ('glyph' in s) return <Glyph key={i} {...s.glyph} />
-        const chip = <span className={`hl hl-${s.tone}`}>{s.text}</span>
+        const chip = (
+          <span
+            className={`hl hl-${s.tone}`}
+            data-cursor={s.cursor}
+            data-cursor-sticker={s.sticker}
+          >
+            {s.text}
+          </span>
+        )
         return s.href ? (
           <Link key={i} href={s.href} className="hl-link">
             {chip}

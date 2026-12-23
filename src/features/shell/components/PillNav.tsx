@@ -1,19 +1,30 @@
 'use client'
 
-import { BookOpen, Briefcase, FolderGit2, PenLine, UserRound } from 'lucide-react'
+import { ArrowRight, BookOpen, Briefcase, FolderGit2, PenLine, UserRound } from 'lucide-react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { useEffect, useRef, useState } from 'react'
+import { Fragment, useEffect, useRef, useState } from 'react'
 
 import { useIndicator } from '../use-indicator'
 import { ModeSwitch } from './ModeSwitch'
 
+/**
+ * Two kinds of item: sections of the home page (on home they scroll there; elsewhere they open the
+ * matching page) and pages that are only pages (always open them). Pages sit after a divider and
+ * carry an arrow, so the difference shows before the click.
+ */
 const ITEMS = [
-  { label: 'Intro', href: '/', section: 'intro', Icon: UserRound },
-  { label: 'Projects', href: '/projects', section: 'projects', Icon: FolderGit2 },
-  { label: 'Experience', href: '/#experience', section: 'experience', Icon: Briefcase },
-  { label: 'Writing', href: '/writing', section: 'writing', Icon: PenLine },
-  { label: 'Shelf', href: '/shelf', section: 'shelf', Icon: BookOpen }
+  { label: 'Intro', href: '/', section: 'intro', Icon: UserRound, kind: 'section' },
+  { label: 'Projects', href: '/projects', section: 'projects', Icon: FolderGit2, kind: 'section' },
+  {
+    label: 'Experience',
+    href: '/#experience',
+    section: 'experience',
+    Icon: Briefcase,
+    kind: 'section'
+  },
+  { label: 'Writing', href: '/writing', section: 'writing', Icon: PenLine, kind: 'section' },
+  { label: 'Shelf', href: '/shelf', section: 'shelf', Icon: BookOpen, kind: 'page' }
 ] as const
 
 const SCROLLED_AT = 24
@@ -38,9 +49,9 @@ export function PillNav() {
 
   useEffect(() => {
     if (!isHome) return
-    const sections = ITEMS.map((i) => document.getElementById(i.section)).filter(
-      (el): el is HTMLElement => el !== null
-    )
+    const sections = ITEMS.filter((i) => i.kind === 'section')
+      .map((i) => document.getElementById(i.section))
+      .filter((el): el is HTMLElement => el !== null)
     const observer = new IntersectionObserver(
       (entries) => entries.forEach((e) => e.isIntersecting && setSpied(e.target.id)),
       { rootMargin: '-45% 0px -50% 0px' }
@@ -51,7 +62,9 @@ export function PillNav() {
 
   const active =
     ITEMS.find((i) =>
-      isHome ? spied === i.section : i.href !== '/' && pathname.startsWith(i.href)
+      isHome && i.kind === 'section'
+        ? spied === i.section
+        : i.href !== '/' && pathname.startsWith(i.href)
     )?.section ?? null
   const indicator = useIndicator(track, active)
 
@@ -65,23 +78,31 @@ export function PillNav() {
             data-ready={indicator.ready}
             style={{ width: indicator.width, transform: `translateX(${indicator.x}px)` }}
           />
-          {ITEMS.map(({ label, href, section, Icon }) => {
+          {ITEMS.map(({ label, href, section, Icon, kind }) => {
             const isActive = active === section
+            const isPage = kind === 'page'
+            const scrolls = isHome && !isPage
             return (
-              <Link
-                key={section}
-                data-key={section}
-                href={isHome ? `#${section}` : href}
-                className="nav-item"
-                data-cursor={label}
-                data-active={isActive}
-                aria-current={isActive ? (isHome ? 'location' : 'page') : undefined}
-              >
-                <span className="nav-icon" aria-hidden="true">
-                  <Icon size={14} strokeWidth={2} />
-                </span>
-                <span className="nav-label">{label}</span>
-              </Link>
+              <Fragment key={section}>
+                {isPage && <span className="nav-sep" aria-hidden="true" />}
+                <Link
+                  data-key={section}
+                  href={scrolls ? `#${section}` : href}
+                  className="nav-item"
+                  data-page={isPage || undefined}
+                  data-cursor={isPage ? `Open the ${label.toLowerCase()}` : label}
+                  data-active={isActive}
+                  aria-current={isActive ? (scrolls ? 'location' : 'page') : undefined}
+                >
+                  <span className="nav-icon" aria-hidden="true">
+                    <Icon size={14} strokeWidth={2} />
+                  </span>
+                  <span className="nav-label">{label}</span>
+                  {isPage && (
+                    <ArrowRight className="nav-go" size={12} strokeWidth={2} aria-hidden="true" />
+                  )}
+                </Link>
+              </Fragment>
             )
           })}
         </div>

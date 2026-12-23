@@ -3,3 +3,5 @@ out
 # written by scripts/build-data.ts on every render
 src/data.json
 public/*.webp
+# raw captures and recordings (sources live in /.peek-raw)
+public/cards/

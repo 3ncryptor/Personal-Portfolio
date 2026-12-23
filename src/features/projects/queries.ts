@@ -15,13 +15,22 @@ function reelFor(slug: string): Project['video'] {
     : undefined
 }
 
+/** The card's 4K cover, and its short clip when one has been rendered. */
+function mediaFor(slug: string): Project['media'] {
+  const pub = path.join(process.cwd(), 'public')
+  const cover = `/images/projects/${slug}-cover.webp`
+  if (!existsSync(path.join(pub, cover))) return undefined
+  const clip = `/videos/projects/${slug}-card.mp4`
+  return existsSync(path.join(pub, clip)) ? { cover, clip } : { cover }
+}
+
 let cache: Project[] | null = null
 
 const all = (): Project[] => {
   cache ??= projectSchema
     .array()
     .parse(projects)
-    .map((p) => ({ ...p, video: reelFor(p.slug) }))
+    .map((p) => ({ ...p, video: reelFor(p.slug), media: mediaFor(p.slug) }))
     .toSorted((a, b) => a.order - b.order)
   return cache
 }

@@ -4,7 +4,7 @@
  */
 import type { SubjectSlug } from '../schema'
 
-export type CoverLayout = 'center' | 'top' | 'band'
+type CoverLayout = 'center' | 'top' | 'band'
 
 /** Grey levels per subject, dark to light, so a subject reads as a family. */
 const TONES: Readonly<Record<SubjectSlug, readonly string[]>> = {
@@ -17,7 +17,7 @@ const TONES: Readonly<Record<SubjectSlug, readonly string[]>> = {
 const LAYOUTS: readonly CoverLayout[] = ['center', 'top', 'band']
 
 /** FNV-1a, 32-bit: small and stable across runtimes. */
-export function hash(text: string): number {
+function hash(text: string): number {
   let h = 0x811c9dc5
   for (let i = 0; i < text.length; i += 1) {
     h ^= text.charCodeAt(i)
@@ -27,7 +27,7 @@ export function hash(text: string): number {
 }
 
 /** Relative luminance (WCAG) of a #rrggbb colour. */
-export function luminance(hex: string): number {
+function luminance(hex: string): number {
   const channel = (i: number) => {
     const c = parseInt(hex.slice(i, i + 2), 16) / 255
     return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4

@@ -9,6 +9,6 @@ export const envSchema = z.object({
   SITE_URL: z.url().optional()
 })
 
-export type Env = z.infer<typeof envSchema>
+type Env = z.infer<typeof envSchema>
 
 export const env: Env = envSchema.parse(process.env)

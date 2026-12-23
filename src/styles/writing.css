@@ -1,0 +1,218 @@
+/* Writing cards (S1.4, S4): one poster per post, made from the post (PostPoster.tsx), in one column. */
+
+.wcards {
+  display: grid;
+  gap: 56px;
+}
+.wcard {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+.wcard-body {
+  padding: 14px 2px 0;
+}
+.wcard-meta {
+  margin: 0 0 6px;
+  font: 500 12px var(--font-mono);
+  color: var(--muted);
+}
+.wcard-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+.wcard:is(:hover, :focus-visible) .proj-arrow {
+  opacity: 1;
+  transform: none;
+}
+.wcard-dek {
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.55;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* ---------- the poster ---------- */
+.pposter {
+  container-type: inline-size;
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-radius: var(--r-lg);
+  box-shadow: 0 0 0 1px var(--line);
+  background: var(--pp-soft);
+  color: var(--pp-ink);
+}
+@media (hover: hover) and (pointer: fine) {
+  .pposter > * {
+    transition: transform 700ms var(--ease-out);
+  }
+  .wcard:hover .pposter > :not(.pposter-kicker) {
+    transform: scale(1.012);
+  }
+}
+.pposter-kicker {
+  position: absolute;
+  left: 5cqw;
+  top: 4.5cqw;
+  margin: 0;
+  font: 500 max(11px, 1.6cqw) var(--font-mono);
+  letter-spacing: 0.02em;
+  opacity: 0.8;
+}
+
+/* terminal: the post's own first terminal, on the post's dark ground */
+.pposter-terminal {
+  background:
+    radial-gradient(
+      ellipse 60% 70% at 92% 0%,
+      color-mix(in srgb, var(--pp-hue) 38%, transparent),
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse 50% 60% at 0% 100%,
+      color-mix(in srgb, var(--pp-hue) 18%, transparent),
+      transparent 70%
+    ),
+    var(--pp-deep);
+  color: color-mix(in srgb, var(--pp-hue) 70%, #fff);
+}
+.pposter-term {
+  position: absolute;
+  left: 5cqw;
+  right: 5cqw;
+  top: 13cqw;
+  border-radius: 1.6cqw;
+  overflow: hidden;
+  background: #15120f;
+  box-shadow:
+    0 0 0 1px rgb(255 255 255 / 0.08),
+    0 3cqw 6cqw rgb(0 0 0 / 0.5);
+}
+.pposter-term-bar {
+  display: flex;
+  gap: 0.8cqw;
+  padding: 1.4cqw 1.8cqw;
+  background: #1d1915;
+}
+.pposter-term-bar span {
+  width: 1.2cqw;
+  height: 1.2cqw;
+  border-radius: 50%;
+  background: #3a332c;
+}
+.pposter-term-body {
+  margin: 0;
+  padding: 2cqw 2.6cqw 2.6cqw;
+  font: max(9px, 1.9cqw) / 1.7 var(--font-mono);
+  color: #e9e3da;
+  white-space: pre;
+  overflow: hidden;
+}
+.pposter-term-body .t-hot {
+  color: #fff;
+  background: color-mix(in srgb, var(--pp-hue) 55%, transparent);
+  border-radius: 3px;
+  padding: 0 0.3em;
+}
+
+/* under the terminal, the post's own pull quote: the evidence, then what it means */
+.pposter-term-quote {
+  position: absolute;
+  left: 5cqw;
+  right: 12cqw;
+  bottom: 5.5cqw;
+  margin: 0;
+  font-size: 3.1cqw;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  color: #f3ede6;
+  text-wrap: balance;
+}
+.pposter-term-quote::before {
+  content: '“';
+  color: var(--pp-hue);
+}
+
+/* quote: the post's first pull quote, set large on its light ground */
+.pposter-quote {
+  position: absolute;
+  inset: 13cqw 7cqw auto 7cqw;
+  margin: 0;
+  font-size: 4.4cqw;
+  font-weight: 600;
+  line-height: 1.22;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+.pposter-quote::before {
+  content: '“';
+  display: block;
+  margin-bottom: -2cqw;
+  font-size: 12cqw;
+  line-height: 1;
+  color: var(--pp-hue);
+}
+
+/* metric: one number from the post */
+.pposter-metric {
+  position: absolute;
+  left: 7cqw;
+  bottom: 8cqw;
+  display: grid;
+  gap: 1cqw;
+}
+.pposter-value {
+  font-size: 18cqw;
+  font-weight: 600;
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+  color: var(--pp-hue);
+}
+.pposter-label {
+  font-size: 2.6cqw;
+  max-width: 50cqw;
+}
+
+/* type: the title itself, set very large */
+.pposter-title {
+  position: absolute;
+  left: 7cqw;
+  right: 7cqw;
+  bottom: 7cqw;
+  margin: 0;
+  font-size: 7cqw;
+  font-weight: 600;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+.pposter-type::after {
+  content: '';
+  position: absolute;
+  right: -10cqw;
+  top: -10cqw;
+  width: 45cqw;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--pp-hue) 45%, transparent),
+    transparent 70%
+  );
+}
+@media (prefers-reduced-motion: reduce) {
+  .pposter > * {
+    transition: none;
+  }
+}

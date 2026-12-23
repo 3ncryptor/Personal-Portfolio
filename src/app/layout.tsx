@@ -1,3 +1,4 @@
+import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
 import { IBM_Plex_Mono, IBM_Plex_Sans } from 'next/font/google'
 import type { ReactNode } from 'react'
@@ -59,6 +60,8 @@ export default function RootLayout({ children }: { readonly children: ReactNode 
         <Toaster />
         <Cursor />
         <Reveal />
+        {/* Cookieless page views (see /privacy). Its script only exists on Vercel, so skip it elsewhere. */}
+        {process.env.VERCEL === '1' && <Analytics />}
       </body>
     </html>
   )

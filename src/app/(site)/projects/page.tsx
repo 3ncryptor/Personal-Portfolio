@@ -45,7 +45,8 @@ export default async function ProjectsPage({ searchParams }: PageProps) {
         Things I’ve built, and the systems underneath them.
       </h1>
       <p className="shelf-stat">{all.length} projects</p>
-      <Suspense fallback={<p className="muted">Loading…</p>}>
+      {/* The unfiltered list is the fallback, so the page does not jump while the URL is read. */}
+      <Suspense fallback={<Listing />}>
         <Filtered searchParams={searchParams} />
       </Suspense>
       <script
@@ -59,7 +60,10 @@ export default async function ProjectsPage({ searchParams }: PageProps) {
 
 async function Filtered({ searchParams }: PageProps) {
   const { stage } = await searchParams
-  const active = isStage(stage) ? stage : undefined
+  return <Listing active={isStage(stage) ? stage : undefined} />
+}
+
+async function Listing({ active }: { readonly active?: ProjectStage } = {}) {
   const [shown, all] = await Promise.all([
     getProjects(active ? { stage: active } : {}),
     getProjects()
@@ -87,7 +91,7 @@ async function Filtered({ searchParams }: PageProps) {
       {shown.length > 0 ? (
         <div className="proj-grid proj-grid-page" data-single={shown.length === 1 || undefined}>
           {shown.map((p) => (
-            <ProjectCard key={p.slug} project={p} />
+            <ProjectCard key={p.slug} project={p} heading="h2" />
           ))}
         </div>
       ) : (

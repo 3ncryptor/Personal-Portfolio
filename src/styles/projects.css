@@ -2,14 +2,7 @@
 
 .proj-grid-page {
   margin-top: 8px;
-}
-@media (min-width: 720px) {
-  .proj-grid-page {
-    grid-template-columns: repeat(2, 1fr);
-  }
-  .proj-grid-page .proj-cover {
-    height: 108px;
-  }
+  gap: 56px;
 }
 .proj-grid-page[data-single] {
   grid-template-columns: 1fr;
@@ -167,6 +160,9 @@
 }
 .proj-talk a {
   color: var(--accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
 }
 
 @media (max-width: 640px) {
@@ -254,117 +250,6 @@
   }
 }
 
-/* browser frame with the full-page screenshot scrolling inside */
-.peek-browser,
-.peek-term {
-  border-bottom: 1px solid var(--line);
-}
-.peek-bar {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  height: 30px;
-  padding: 0 12px;
-  background: color-mix(in srgb, var(--text) 5%, var(--surface));
-}
-.peek-dots {
-  display: inline-flex;
-  gap: 5px;
-}
-.peek-dots span {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: color-mix(in srgb, var(--text) 22%, transparent);
-}
-.peek-url {
-  flex: 1;
-  overflow: hidden;
-  padding: 3px 10px;
-  border-radius: var(--r-pill);
-  background: var(--surface);
-  color: var(--muted);
-  font: 500 11.5px var(--font-mono);
-  white-space: nowrap;
-  text-overflow: ellipsis;
-}
-.peek-shot {
-  container-type: size;
-  aspect-ratio: 16 / 10;
-  overflow: hidden;
-  background: #0c0c0c;
-}
-.peek-shot img {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-.peek-wrap[data-open] .peek-shot img {
-  animation: peek-scroll 16s cubic-bezier(0.45, 0, 0.55, 1) 700ms infinite alternate both;
-}
-@keyframes peek-scroll {
-  to {
-    transform: translateY(calc(-100% + 100cqh));
-  }
-}
-
-/* terminal: the README's commands appear one by one */
-.peek-term {
-  background: #15120f;
-}
-.peek-term .peek-bar {
-  background: #1f1b17;
-}
-.peek-term .peek-dots span {
-  background: #3a342e;
-}
-.peek-lines {
-  display: grid;
-  align-content: start;
-  gap: 6px;
-  min-height: 150px;
-  margin: 0;
-  padding: 16px 18px 20px;
-  list-style: none;
-  color: #e8e1d6;
-  font: 500 13px/1.5 var(--font-mono);
-}
-.peek-lines li {
-  overflow-wrap: anywhere;
-  opacity: 0;
-}
-.peek-lines li[data-command]::before {
-  content: '$ ';
-  color: #d9774a;
-}
-.peek-lines li:not([data-command]) {
-  color: #9ccba9;
-}
-.peek-lines li:last-child::after {
-  content: '▍';
-  margin-left: 4px;
-  color: #d9774a;
-  animation: peek-caret 1s steps(1) infinite;
-}
-.peek-wrap[data-open] .peek-lines li {
-  animation: peek-line 260ms var(--ease-out) both;
-}
-@keyframes peek-line {
-  from {
-    opacity: 0;
-    translate: 0 4px;
-  }
-  to {
-    opacity: 1;
-    translate: 0 0;
-  }
-}
-@keyframes peek-caret {
-  50% {
-    opacity: 0;
-  }
-}
-
 /* details under the peek */
 .peek-info {
   display: grid;
@@ -401,13 +286,6 @@
   .peek {
     scale: 1;
     filter: none;
-  }
-  .peek-wrap[data-open] .peek-shot img {
-    animation: none;
-  }
-  .peek-wrap[data-open] .peek-lines li {
-    animation: none;
-    opacity: 1;
   }
 }
 

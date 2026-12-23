@@ -2,8 +2,7 @@
  * Time of day (buildPlan §7.2, §8.8). Pure and dependency-free so the inline theme script,
  * the client components and the tests all share the same rules.
  */
-export const PHASES = ['dawn', 'day', 'golden', 'dusk', 'night'] as const
-export type Phase = (typeof PHASES)[number]
+export type Phase = 'dawn' | 'day' | 'golden' | 'dusk' | 'night'
 
 export const MODES = ['auto', 'day', 'night'] as const
 export type Mode = (typeof MODES)[number]

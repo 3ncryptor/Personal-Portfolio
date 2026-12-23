@@ -47,10 +47,10 @@ describe('queries', () => {
   test('featured projects come back in display order', async () => {
     const featured = await getProjects({ featured: true })
     expect(featured.map((p) => p.slug)).toEqual([
-      'rishi-pariksha',
       'devstack',
       'kestrel',
-      'rishihood-website'
+      'rishihood-website',
+      'rishi-pariksha'
     ])
   })
 
@@ -60,9 +60,9 @@ describe('queries', () => {
   })
 
   test('adjacent projects wrap to null at the ends', async () => {
-    const first = await getAdjacentProjects('rishi-pariksha')
+    const first = await getAdjacentProjects('devstack')
     expect(first.previous).toBeNull()
-    expect(first.next?.slug).toBe('devstack')
+    expect(first.next?.slug).toBe('kestrel')
   })
 
   test('the shelf filters by status and groups by subject without empty groups', async () => {

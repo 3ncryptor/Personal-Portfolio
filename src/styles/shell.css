@@ -71,15 +71,18 @@ footer {
   height: 100%;
 }
 .moon {
+  pointer-events: auto;
   position: absolute;
-  top: 86px;
+  top: 80px;
   right: calc(50% - 300px);
-  width: 46px;
-  height: 46px;
-  border-radius: 50%;
-  box-shadow: -10px 6px 0 0 #d9dee8;
-  transform: rotate(-20deg);
-  opacity: 0.9;
+  width: 52px;
+  height: 52px;
+  opacity: 0.92;
+  filter: drop-shadow(0 0 14px rgb(241 236 220 / 0.25));
+}
+/* in the sky the dark side blends into the night instead of showing as a grey disc */
+.moon svg circle:first-child {
+  fill: transparent;
 }
 
 /* ---------- nav (S0): sliding indicator, icon on the active item, firms up on scroll ---------- */
@@ -170,6 +173,27 @@ footer {
 .nav-item[data-active='true'] {
   color: var(--text);
 }
+/* pages (not sections of home): a divider before them and an arrow after the label */
+.nav-sep {
+  flex-shrink: 0;
+  width: 1px;
+  height: 16px;
+  margin: 0 4px;
+  background: var(--line);
+}
+.nav-go {
+  margin-left: 4px;
+  opacity: 0.55;
+  transition:
+    transform 200ms var(--ease-out),
+    opacity 200ms ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .nav-item[data-page]:hover .nav-go {
+    opacity: 1;
+    transform: translateX(2px);
+  }
+}
 @media (hover: hover) and (pointer: fine) {
   .nav-item:hover {
     color: var(--text);
@@ -229,7 +253,84 @@ footer {
   min-height: min(66vw, 900px);
   overflow: hidden;
   margin-top: 48px;
-  padding-bottom: 100px;
+}
+/* the hover map over the painting (SceneHotspots.tsx) */
+.foot-spots {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+.foot-spots-painting {
+  position: absolute;
+}
+.foot-spot {
+  position: absolute;
+  pointer-events: auto;
+  border-radius: 12px;
+}
+/* one plain line under the painting, on a solid ground */
+.foot-strip {
+  padding: 18px 0 110px;
+  border-top: 1px solid var(--line);
+  background: var(--bg);
+}
+.foot-strip p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+.foot-strip a,
+.foot-strip .link-button {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-underline-offset: 3px;
+}
+.foot-art,
+.foot-layer {
+  position: absolute;
+  inset: 0;
+}
+.foot-layer {
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 30%, #000 92%, transparent 100%);
+}
+.foot-current {
+  animation: scene-in var(--dur-scene) ease both;
+}
+.foot-layer[data-leaving='true'] {
+  animation: scene-out var(--dur-scene) ease both;
+}
+@keyframes scene-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes scene-out {
+  to {
+    opacity: 0;
+  }
+}
+.foot picture,
+.foot img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.foot img {
+  object-fit: cover;
+  object-position: center 70%;
+  transform: scale(1.09);
+  transform-origin: center 60%;
+}
+[data-theme='light'] .foot img {
+  mix-blend-mode: multiply;
+}
+.link-button {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-underline-offset: 3px;
 }
 .foot-art,
 .foot-layer {
@@ -646,6 +747,216 @@ footer {
     transform: translateY(3px);
   }
 }
+/* a small drawing that rides with the tag over some phrases (CursorSticker.tsx) */
+.cursor-sticker {
+  position: absolute;
+  left: 24px;
+  top: -44px;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  background: var(--surface);
+  color: var(--accent);
+  box-shadow:
+    0 0 0 1px var(--line),
+    0 8px 20px rgb(0 0 0 / 0.12);
+  transform-origin: bottom left;
+  animation: sticker-in 220ms var(--ease-out) both;
+}
+@keyframes sticker-in {
+  from {
+    opacity: 0;
+    transform: scale(0.9) translateY(4px);
+  }
+}
+.stk-steam path {
+  opacity: 0;
+  animation: stk-steam 1.6s ease-out infinite;
+}
+.stk-steam path:nth-child(2) {
+  animation-delay: 0.35s;
+}
+.stk-steam path:nth-child(3) {
+  animation-delay: 0.7s;
+}
+@keyframes stk-steam {
+  0% {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+  35% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+}
+.stk-draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: stk-draw 520ms var(--ease-out) 120ms forwards;
+}
+@keyframes stk-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.cursor-sticker[data-kind='logo'] {
+  width: auto;
+  padding: 0 14px;
+  background: #f6f4ef;
+}
+.stk-logo {
+  display: block;
+  /* the logo is 360×127. Explicit size: the base max-width: 100% collapses it to 0 inside a
+     sticker that sizes itself to its content */
+  width: 68px;
+  height: 24px;
+  max-width: none;
+}
+[data-theme='dark'] .cursor-sticker[data-kind='logo'] {
+  background: #f6f4ef;
+}
+.cursor-sticker[data-kind='cover'] {
+  width: 52px;
+  height: 76px;
+  top: -76px;
+  padding: 0;
+  overflow: hidden;
+  border-radius: 6px;
+}
+.stk-cover {
+  display: block;
+  max-width: none;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.cursor-sticker[data-kind='clock'] {
+  width: auto;
+  padding: 0 8px;
+}
+.stk-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+/* the flag waves: each strip of cloth rides the same wave, a little later than the one before */
+.stk-flag {
+  overflow: visible;
+  filter: drop-shadow(0 1px 1px rgb(0 0 0 / 0.15));
+}
+.stk-flag-strip {
+  animation: stk-wave 1.4s ease-in-out infinite;
+}
+@keyframes stk-wave {
+  0%,
+  100% {
+    transform: translateY(-1.2px);
+  }
+  50% {
+    transform: translateY(1.2px);
+  }
+}
+.cursor-sticker[data-kind='mark'] {
+  padding: 3px;
+  background: transparent;
+  box-shadow: 0 8px 20px rgb(0 0 0 / 0.18);
+}
+.stk-mark {
+  display: block;
+  width: 40px;
+  height: 40px;
+  max-width: none;
+  border-radius: 9px;
+}
+.cursor-sticker[data-kind='moon'] {
+  background: #141826;
+}
+.stk-moonlit {
+  filter: drop-shadow(0 0 3px rgb(241 236 220 / 0.6));
+}
+/* a tool's mark pops in with a small turn */
+.stk-glyph {
+  animation: stk-pop 380ms var(--ease-out) both;
+}
+@keyframes stk-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.6) rotate(-14deg);
+  }
+  60% {
+    transform: scale(1.08) rotate(3deg);
+  }
+}
+.cursor-sticker:has(.stk-coffee-steam) {
+  height: 58px;
+  top: -56px;
+  /* a black mug needs a light ground, day or night */
+  background: #f6f4ef;
+}
+.stk-coffee-steam path {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: stk-coffee 2.2s ease-in-out infinite;
+}
+.stk-coffee-steam path:nth-child(2) {
+  animation-delay: 0.7s;
+}
+.stk-coffee-steam path:nth-child(3) {
+  animation-delay: 1.4s;
+}
+@keyframes stk-coffee {
+  0% {
+    opacity: 0;
+    transform: translate(0, 6px) scaleY(0.6);
+  }
+  30% {
+    opacity: 0.9;
+  }
+  70% {
+    opacity: 0.55;
+    transform: translate(1.5px, -3px) scaleY(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-1px, -8px) scaleY(1.1);
+  }
+}
+.stk-sun {
+  transform-origin: 29px 11px;
+  animation: stk-sun 2.4s ease-in-out infinite alternate;
+}
+@keyframes stk-sun {
+  to {
+    transform: translateY(-2px) scale(1.08);
+  }
+}
+.stk-second {
+  transition: transform 200ms var(--ease-out);
+}
+@media (prefers-reduced-motion: reduce) {
+  .cursor-sticker,
+  .stk-steam path,
+  .stk-coffee-steam path,
+  .stk-sun,
+  .stk-flag-strip,
+  .stk-glyph {
+    animation: none;
+  }
+  .stk-steam path,
+  .stk-coffee-steam path {
+    opacity: 0.6;
+  }
+  .stk-draw {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+}
 .cursor-measure {
   visibility: hidden;
   width: auto;
@@ -804,4 +1115,33 @@ footer {
   .nav-icon {
     transition-duration: 0ms;
   }
+}
+
+/* shooting stars over the night sky (ShootingStars.tsx moves them) */
+.shooting-stars {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.shooting-star {
+  position: absolute;
+  width: 140px;
+  height: 1.5px;
+  border-radius: 1px;
+  /* bright head on the left (the direction of travel), tail fading to the right */
+  background: linear-gradient(90deg, #fff 0%, rgb(255 255 255 / 0.55) 18%, transparent 100%);
+  transform-origin: 0 50%;
+  opacity: 0;
+}
+.shooting-star::before {
+  content: '';
+  position: absolute;
+  left: -2px;
+  top: -1.5px;
+  width: 4.5px;
+  height: 4.5px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 8px 2px rgb(255 255 255 / 0.6);
 }

@@ -16,8 +16,20 @@ export const settings: SettingsInput = {
       'I build the systems underneath products: the ',
       { text: 'APIs, databases and infrastructure', tone: 'a' },
       " that other things depend on. Right now I'm a founder at ",
-      { text: 'BellCurve Studio', tone: 'c' },
-      ' and the president of DevClub at my college.'
+      {
+        text: 'BellCurve Studio',
+        tone: 'c',
+        cursor: 'My studio',
+        sticker: 'logo:/images/brand/bellcurve-studio.png'
+      },
+      ' and the president of ',
+      {
+        text: 'DevClub',
+        tone: 'a',
+        cursor: 'DevClub · NST × RU',
+        sticker: 'mark:/images/brand/devclub.svg'
+      },
+      ' at my college.'
     ],
     [
       "I've built exam platforms, learning platforms and tools for developers, from the first schema to the release that goes to production. I started out in ",
@@ -25,8 +37,10 @@ export const settings: SettingsInput = {
       ', so I tend to think about how a system breaks before how it looks.'
     ],
     [
-      "Away from the screen, it's usually a hill walk with ",
-      { text: 'kulhad chai', tone: 'b' },
+      "Away from the screen, it's usually a ",
+      { text: 'hill walk', tone: 'a', cursor: 'Hill walks', sticker: 'icon:mountain' },
+      ' with ',
+      { text: 'kulhad chai', tone: 'b', cursor: 'Chai', sticker: 'icon:chai' },
       ", or a maths problem I can't let go of."
     ]
   ],

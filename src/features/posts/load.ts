@@ -5,6 +5,7 @@ import GithubSlugger from 'github-slugger'
 
 import { derive } from '@/features/content/pipeline/derive'
 
+import { buildPoster } from './poster'
 import type { Post } from './schema'
 
 export interface PostFile {
@@ -37,7 +38,8 @@ export function buildPosts(files: readonly PostFile[]): Post[] {
       wordCount: d.wordCount,
       plainText: d.plainText,
       markdownPublic: d.markdownPublic,
-      glyphs: d.glyphs
+      glyphs: d.glyphs,
+      poster: buildPoster(d.meta, d.tree)
     }
   })
 }

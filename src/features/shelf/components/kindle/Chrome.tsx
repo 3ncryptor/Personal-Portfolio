@@ -24,7 +24,7 @@ const clock = () =>
   new Intl.DateTimeFormat(undefined, { hour: 'numeric', minute: '2-digit' }).format(new Date())
 
 /** The visitor's local time, as the device shows its own. */
-export function useClock(): string {
+function useClock(): string {
   const [time, setTime] = useState('')
   useEffect(() => {
     setTime(clock())

@@ -7,6 +7,8 @@ kicker: Security · CVE-2026-123158 · "*sshole"
 topics: [security, linux]
 slug: alpine-ssh-root-bypass
 accent: coral
+poster:
+  style: terminal
 ---
 
 ```terminal

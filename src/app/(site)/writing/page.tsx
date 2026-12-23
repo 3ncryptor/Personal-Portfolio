@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { Suspense } from 'react'
 
-import { WritingList } from '@/features/home/components/WritingList'
+import { WritingCards } from '@/features/posts/components/WritingCards'
 import { getPosts, getTags } from '@/features/posts/queries'
 
 export const metadata: Metadata = {
@@ -23,7 +23,8 @@ export default function WritingPage({ searchParams }: PageProps) {
       <h1 id="writing-title" className="page-title">
         Notes on security, systems and the things I build.
       </h1>
-      <Suspense fallback={<p className="muted">Loading…</p>}>
+      {/* The unfiltered list is the fallback, so the page does not jump while the URL is read. */}
+      <Suspense fallback={<Listing />}>
         <Filtered searchParams={searchParams} />
       </Suspense>
       <p className="rss-line">
@@ -35,6 +36,14 @@ export default function WritingPage({ searchParams }: PageProps) {
 
 async function Filtered({ searchParams }: PageProps) {
   const { type, topic, archive } = await searchParams
+  return <Listing type={type} topic={topic} archive={archive} />
+}
+
+async function Listing({
+  type,
+  topic,
+  archive
+}: { readonly type?: string; readonly topic?: string; readonly archive?: string } = {}) {
   const [posts, tags] = await Promise.all([
     getPosts({ type, topic, includeArchived: archive === '1' }),
     getTags()
@@ -60,7 +69,7 @@ async function Filtered({ searchParams }: PageProps) {
         )}
       </nav>
       {posts.length > 0 ? (
-        <WritingList posts={posts} />
+        <WritingCards posts={posts} heading="h2" />
       ) : (
         <p className="empty">
           Nothing here yet. <Link href="/writing">See all writing</Link>

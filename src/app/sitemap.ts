@@ -13,6 +13,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${base}/projects`, changeFrequency: 'monthly', priority: 0.8 },
     { url: `${base}/writing`, changeFrequency: 'weekly', priority: 0.8 },
     { url: `${base}/shelf`, changeFrequency: 'monthly', priority: 0.5 },
+    { url: `${base}/privacy`, changeFrequency: 'yearly', priority: 0.2 },
     ...projects.map((p) => ({ url: `${base}/projects/${p.slug}`, priority: 0.7 })),
     ...posts.map((p) => ({
       url: `${base}/writing/${p.slug}`,

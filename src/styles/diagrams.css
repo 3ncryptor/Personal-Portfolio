@@ -426,7 +426,6 @@
   font: 600 11px var(--font-mono);
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  opacity: 0.8;
 }
 .dg-answer::after {
   content: ' →';

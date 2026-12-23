@@ -140,16 +140,6 @@ export const CloseIcon = () => (
     <path d="M6 6l12 12M18 6 6 18" />
   </Icon>
 )
-export const CheckIcon = () => (
-  <Icon>
-    <path d="m5 12.5 4.5 4.5L19 7.5" />
-  </Icon>
-)
-export const FilterIcon = () => (
-  <Icon>
-    <path d="M3 5h18l-7 8.5V20l-4-2v-4.5z" />
-  </Icon>
-)
 
 /** Wi-Fi in status bar style: three arcs and a dot. */
 export const WifiIcon = () => (

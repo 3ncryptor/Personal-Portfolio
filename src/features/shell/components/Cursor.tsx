@@ -3,22 +3,54 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 
 import { CURSOR_CHANGE_EVENT, systemCursorChosen } from '../cursor'
+import { moonPhase } from '../moon'
+import { readSticker, type Sticker, stickerKey } from '../sticker'
+import { CursorSticker } from './CursorSticker'
 
 const DEFAULT_LABEL = 'You'
 const TEXT_INPUTS = 'input, textarea, select, [contenteditable="true"]'
 
-function labelFor(target: Element | null): { label: string; action: boolean; text: boolean } {
+interface CursorState {
+  label: string
+  action: boolean
+  text: boolean
+  sticker: Sticker | null
+}
+
+const NONE = { action: false, text: false, sticker: null } as const
+
+/** "7:42 pm" in a time zone, for the clock sticker's label. */
+function timeIn(timeZone: string, at: Date): string {
+  return new Intl.DateTimeFormat('en-IN', {
+    hour: 'numeric',
+    minute: '2-digit',
+    hour12: true,
+    timeZone
+  })
+    .format(at)
+    .toLowerCase()
+}
+
+function labelFor(target: Element | null): CursorState {
   // events can target the document or window (not elements): no label there
-  if (!(target instanceof Element)) return { label: DEFAULT_LABEL, action: false, text: false }
-  if (target?.closest(TEXT_INPUTS)) return { label: '', action: false, text: true }
-  const labelled = target?.closest<HTMLElement>('[data-cursor]')
-  if (labelled?.dataset.cursor) return { label: labelled.dataset.cursor, action: true, text: false }
-  return { label: DEFAULT_LABEL, action: false, text: false }
+  if (!(target instanceof Element)) return { label: DEFAULT_LABEL, ...NONE }
+  if (target.closest(TEXT_INPUTS)) return { label: '', ...NONE, text: true }
+  const labelled = target.closest<HTMLElement>('[data-cursor]')
+  if (labelled?.dataset.cursor) {
+    const sticker = readSticker(labelled)
+    // something to look at (a phrase with a sticker) is not an action, unless it is also a link
+    const action = !sticker || labelled.matches('a, button')
+    return { label: labelled.dataset.cursor, action, text: false, sticker }
+  }
+  return { label: DEFAULT_LABEL, ...NONE }
 }
 
 /**
  * The pointer (buildPlan §8.6, D41): a multiplayer-style arrow in the accent colour with a name tag
- * that reads "You" and turns into the label of whatever is under it ("Case study", "Copy email").
+ * that reads "You" and turns into the label of whatever is under it ("DevStack · CLI", "Copy email").
+ * Some things also hand it a sticker (sticker.ts): a steaming kulhad, a logo, a live clock, a
+ * tool's mark. Rule: links say where they go, actions say what they do, and a sticker appears only
+ * where there is something real to show.
  * The arrow sits exactly on the pointer (no lag). The tag's width follows its text, new labels
  * settle in with a short blur, and the tag presses in on click. Fine pointers only; hidden while
  * typing or using the keyboard; "Use system cursor" turns it off.
@@ -28,7 +60,9 @@ export function Cursor() {
   const measure = useRef<HTMLSpanElement>(null)
   const [enabled, setEnabled] = useState(false)
   const [visible, setVisible] = useState(false)
-  const [state, setState] = useState({ label: DEFAULT_LABEL, action: false, text: false })
+  const [state, setState] = useState<CursorState>({ label: DEFAULT_LABEL, ...NONE })
+  // set only once a clock sticker shows, never during prerender
+  const [now, setNow] = useState<Date | null>(null)
   const [width, setWidth] = useState<number | null>(null)
   const [pressed, setPressed] = useState(false)
 
@@ -57,7 +91,7 @@ export function Cursor() {
     // whose label changes while the pointer is inside them, like the post rail, stay in sync
     const update = (target: EventTarget | null) => {
       const next = labelFor(target as Element | null)
-      const key = `${next.label}|${String(next.action)}|${String(next.text)}`
+      const key = `${next.label}|${String(next.action)}|${String(next.text)}|${stickerKey(next.sticker)}`
       if (key === last) return
       last = key
       setState(next)
@@ -91,10 +125,26 @@ export function Cursor() {
     }
   }, [enabled])
 
+  // live stickers (a clock, the moon) keep their label current while they are shown
+  const live = state.sticker?.kind === 'clock' || state.sticker?.kind === 'moon'
+  useEffect(() => {
+    if (!live) return
+    setNow(new Date())
+    const id = window.setInterval(() => setNow(new Date()), 1000)
+    return () => window.clearInterval(id)
+  }, [live])
+  let label = state.label
+  if (now && state.sticker?.kind === 'clock')
+    label = `${timeIn(state.sticker.timeZone, now)} in ${state.label}`
+  if (now && state.sticker?.kind === 'moon') {
+    const moon = moonPhase(now)
+    label = `${moon.name} · ${Math.round(moon.lit * 100)}% lit`
+  }
+
   // the tag's width follows its text, so a label change is a smooth stretch instead of a jump
   useLayoutEffect(() => {
     if (measure.current) setWidth(measure.current.offsetWidth)
-  }, [state.label, enabled])
+  }, [label, enabled])
 
   if (!enabled) return null
   return (
@@ -109,13 +159,22 @@ export function Cursor() {
       <svg className="cursor-arrow" width="22" height="22" viewBox="0 0 18 18">
         <path d="M2 1.5 16 7.6c.7.3.6 1.2-.1 1.4l-5.6 1.5-2.2 5.2c-.3.7-1.2.6-1.4-.1L1.1 2.4c-.2-.6.3-1.1.9-.9Z" />
       </svg>
+      {state.sticker && (
+        <span
+          key={stickerKey(state.sticker)}
+          className="cursor-sticker"
+          data-kind={state.sticker.kind}
+        >
+          <CursorSticker sticker={state.sticker} now={now} />
+        </span>
+      )}
       <span className="cursor-tag" style={width === null ? undefined : { width }}>
         <span key={state.label} className="cursor-text">
-          {state.label}
+          {label}
         </span>
       </span>
       <span ref={measure} className="cursor-tag cursor-measure">
-        {state.label}
+        {label}
       </span>
     </div>
   )
