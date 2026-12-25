@@ -1,0 +1,115 @@
+/* ---------- easter eggs (src/features/easter) ---------- */
+
+/* the lone walker: a silhouette along the bottom edge, behind the dock */
+.walker {
+  position: fixed;
+  left: 0;
+  bottom: 4px;
+  /* above the dock, which he climbs over */
+  z-index: 44;
+  pointer-events: none;
+  color: var(--text);
+}
+
+/* `sudo` typed anywhere: one quiet line above the dock */
+.egg-toast-region {
+  position: fixed;
+  left: 50%;
+  bottom: 104px;
+  z-index: 45;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+.egg-toast {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.12);
+  font: 13px/1.4 var(--font-mono);
+  color: var(--text);
+  white-space: nowrap;
+  transition:
+    opacity 200ms var(--ease-out),
+    transform 200ms var(--ease-out);
+  @starting-style {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+.egg-toast-aside {
+  color: var(--muted);
+  transition: opacity 300ms var(--ease-out);
+  @starting-style {
+    opacity: 0;
+  }
+}
+@media (max-width: 640px) {
+  .egg-toast {
+    white-space: normal;
+    width: min(86vw, 360px);
+  }
+}
+
+/* the cold chai: after a long visit the kulhad stops steaming */
+.cursor-sticker[data-cold] .stk-steam {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .egg-toast,
+  .egg-toast-aside {
+    transition: none;
+  }
+}
+
+/* press `g`: while the tools fall, the strip stops clipping them (gravity.ts) */
+.tools[data-falling] {
+  overflow: visible;
+  mask-image: none;
+  position: relative;
+  z-index: 20;
+}
+.tools[data-falling] li:not([data-fall]) {
+  visibility: hidden;
+}
+
+/* /wp-admin: a believable, plain login (FakeLogin.tsx) */
+.fake-login {
+  display: grid;
+  gap: 8px;
+  max-width: 340px;
+  margin-top: 28px;
+}
+.fake-login label {
+  font: 500 12px var(--font-mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.fake-login input {
+  margin-bottom: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+}
+.fake-login input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+.fake-login .btn {
+  justify-self: start;
+}
+.fake-login-reply {
+  min-height: 1.5em;
+  margin: 8px 0 0;
+  font: 14px/1.5 var(--font-mono);
+  color: var(--text);
+}

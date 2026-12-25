@@ -1,0 +1,6 @@
+# Single app (no workspaces). pnpm reads its settings from this file.
+# Packages whose install scripts pnpm may run. Keep this list minimal.
+allowBuilds:
+  'esbuild': true
+onlyBuiltDependencies:
+  - 'esbuild'

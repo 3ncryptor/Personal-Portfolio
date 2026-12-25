@@ -1,0 +1,33 @@
+/* Motion utilities (buildPlan §7.3). Transform, opacity and clip-path only. */
+
+/* Press feedback on every pressable thing. */
+.pressable {
+  transition: transform var(--dur-press) var(--ease-out);
+}
+.pressable:active {
+  transform: scale(var(--press-scale));
+}
+
+/* Hover is for fine pointers only; touch gets the press state. */
+@media (hover: hover) and (pointer: fine) {
+  .hover-tint {
+    transition: background-color var(--dur-1) ease;
+  }
+  .hover-tint:hover {
+    background-color: color-mix(in srgb, var(--text) 7%, transparent);
+  }
+}
+
+/* Reduced motion means gentler, not nothing: keep opacity and colour, drop movement. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+  .pressable:active {
+    transform: none;
+  }
+}

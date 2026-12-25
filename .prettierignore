@@ -1,0 +1,31 @@
+node_modules
+dist
+coverage
+**/src/generated
+# written by Next.js and Turborepo during builds
+**/.next
+**/.turbo
+**/next-env.d.ts
+# lockfiles are written by the package manager, not by people
+package-lock.json
+pnpm-lock.yaml
+yarn.lock
+bun.lock
+# hand-written docs and agent config: not formatted by Prettier
+buildPlan.md
+design-preview.html
+AGENTS.md
+CLAUDE.md
+GEMINI.md
+.claude
+.codex
+.gemini
+.agents
+graphify-out
+photos
+assets
+screens.html
+test-results
+playwright-report
+# authored posts keep the writer's own Markdown
+content/posts

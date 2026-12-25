@@ -1,0 +1,602 @@
+/* Home (S1, buildPlan §8.0.4). Ported from design-preview.html; motion from §7.3. */
+
+/* ---------- intro ---------- */
+.intro {
+  padding-block: 96px 40px;
+}
+.intro h1 {
+  font-size: 19px;
+  font-weight: 500;
+  margin: 22px 0 0;
+}
+.intro .where {
+  color: var(--muted);
+  margin: 2px 0 20px;
+}
+.intro p {
+  margin: 0 0 14px;
+}
+.now {
+  color: var(--muted);
+  font-size: 15px;
+}
+
+/* highlighted phrases */
+.hl {
+  padding: 1px 6px;
+  border-radius: 6px;
+  white-space: nowrap;
+}
+.hl-a {
+  background: var(--chip-1);
+  color: var(--chip-1-text);
+}
+.hl-b {
+  background: var(--chip-2);
+  color: var(--chip-2-text);
+}
+.hl-c {
+  background: var(--chip-3);
+  color: var(--chip-3-text);
+}
+.hl-link {
+  text-decoration: none;
+}
+
+/* ---------- avatar + hover card ---------- */
+.intro > .reveal:first-child {
+  position: relative;
+  z-index: 10;
+}
+.avatar-wrap {
+  position: relative;
+  width: fit-content;
+}
+.avatar {
+  width: 64px;
+  height: 64px;
+  border-radius: var(--r-lg);
+  border: 0;
+  padding: 0;
+  overflow: hidden;
+  cursor: pointer;
+  background: linear-gradient(135deg, var(--chip-2), var(--chip-3));
+  color: var(--muted);
+  font: 500 14px var(--font-mono);
+  letter-spacing: 0.04em;
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--text) 8%, transparent);
+}
+.avatar img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.avatar-card {
+  position: absolute;
+  left: 78px;
+  top: -6px;
+  z-index: 20;
+  width: 260px;
+  padding: 8px;
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  box-shadow:
+    0 0 0 1px var(--line),
+    0 18px 40px rgb(0 0 0 / 0.12);
+  transform-origin: left top;
+  opacity: 0;
+  transform: scale(var(--enter-scale)) translateY(-4px);
+  filter: blur(2px);
+  pointer-events: none;
+  transition:
+    opacity 180ms var(--ease-out),
+    transform 180ms var(--ease-out),
+    filter 180ms var(--ease-out);
+}
+.avatar-wrap[data-open='true'] .avatar-card {
+  opacity: 1;
+  transform: none;
+  filter: none;
+  pointer-events: auto;
+  transition-duration: 260ms;
+}
+.avatar-card-art {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: calc(var(--r-lg) - 4px);
+}
+.avatar-card .avatar-card-name {
+  margin: 10px 6px 4px;
+  font-weight: 600;
+  font-size: 15px;
+}
+.avatar-card ul {
+  margin: 0 6px 6px;
+  padding: 0;
+  list-style: none;
+  font-size: 13.5px;
+  color: var(--muted);
+}
+.avatar-card li {
+  padding: 1px 0;
+}
+
+/* ---------- links + tools ---------- */
+
+.intro-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  color: var(--muted);
+  font-size: 15px;
+  margin-top: 20px;
+}
+.intro-links a {
+  text-decoration: none;
+  border-bottom: 1px solid var(--line);
+}
+@media (hover: hover) and (pointer: fine) {
+  .intro-links a,
+  .intro-links .link-button {
+    transition: color var(--dur-1) ease;
+  }
+  .intro-links a:hover,
+  .intro-links .link-button:hover {
+    color: var(--text);
+  }
+}
+.tools {
+  overflow: hidden;
+  margin-top: 36px;
+  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+}
+.tools-track {
+  display: flex;
+  gap: 28px;
+  width: max-content;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  animation: tools 40s linear infinite;
+}
+.tools-track li {
+  font: 500 13px var(--font-mono);
+  color: var(--muted);
+  white-space: nowrap;
+}
+/* over a tool: it lifts and the cursor shows its logo (ToolsMarquee.tsx) */
+@media (hover: hover) and (pointer: fine) {
+  .tools-track li {
+    transition:
+      color 200ms ease,
+      transform 200ms var(--ease-out);
+  }
+  .tools-track li:hover {
+    color: var(--text);
+    transform: translateY(-2px);
+  }
+}
+.where-place {
+  text-decoration: underline dotted color-mix(in srgb, var(--muted) 60%, transparent);
+  text-underline-offset: 4px;
+}
+.tools[data-running='false'] .tools-track,
+.tools:hover .tools-track {
+  animation-play-state: paused;
+}
+@keyframes tools {
+  to {
+    transform: translateX(calc(-50% - 14px));
+  }
+}
+
+/* ---------- sections ---------- */
+.sec {
+  padding-block: 56px 8px;
+}
+.sec-tight {
+  padding-block-start: 40px;
+}
+.more {
+  display: inline-block;
+  margin-top: 14px;
+  color: var(--muted);
+  font-size: 14px;
+  text-decoration: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .more {
+    transition: color var(--dur-1) ease;
+  }
+  .more:hover {
+    color: var(--text);
+  }
+}
+
+/* ---------- project cards ---------- */
+.proj-grid {
+  display: grid;
+  gap: 40px;
+}
+.proj {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+}
+/* 16:10 like the 2400×1500 covers, so the typographic stand-in has the same footprint */
+.proj-cover {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: linear-gradient(120deg, var(--chip-3), var(--chip-2));
+}
+.proj-cover-media {
+  padding: 0;
+  background: var(--surface);
+}
+.card-media {
+  position: absolute;
+  inset: 0;
+}
+.card-media-still,
+.card-media-clip {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.card-media-clip {
+  opacity: 0;
+  transition: opacity 200ms var(--ease-out);
+}
+.card-media[data-playing] .card-media-clip {
+  opacity: 1;
+}
+.proj-cover-kind {
+  font-size: 20px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: color-mix(in srgb, var(--text) 78%, transparent);
+}
+.proj-cover-stack {
+  font: 500 12px var(--font-mono);
+  color: var(--muted);
+}
+/* covers reveal from the bottom the first time they scroll into view (§7.3) */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .proj-cover > * {
+      animation: cover-reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 60%;
+    }
+  }
+}
+@keyframes cover-reveal {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+.proj-body {
+  padding: 14px 2px 4px;
+}
+.proj-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.proj-head :is(h2, h3) {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 600;
+}
+.proj-context {
+  margin: 2px 0 6px;
+  font: 500 12.5px var(--font-mono);
+  color: var(--muted);
+}
+.proj-line {
+  margin: 0;
+  font-size: 15px;
+}
+.stage {
+  flex-shrink: 0;
+  font: 500 11.5px var(--font-mono);
+  padding: 2px 8px;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--line);
+  color: var(--muted);
+}
+.stage-live {
+  background: var(--chip-1);
+  color: var(--chip-1-text);
+  border-color: transparent;
+}
+.stage-beta {
+  background: var(--chip-2);
+  color: var(--chip-2-text);
+  border-color: transparent;
+}
+@media (hover: hover) and (pointer: fine) {
+  .proj {
+    transition:
+      transform var(--dur-press) var(--ease-out),
+      border-color var(--dur-1) ease;
+  }
+  .proj-cover {
+    transition: border-color var(--dur-1) ease;
+  }
+  .proj:hover .proj-cover {
+    border-color: color-mix(in srgb, var(--text) 25%, var(--line));
+  }
+}
+
+/* ---------- experience ---------- */
+.exp {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 0 18px;
+  border-left: 2px solid var(--line);
+}
+.exp li {
+  position: relative;
+  padding: 0 0 22px;
+}
+.exp li::before {
+  content: '';
+  position: absolute;
+  left: -25px;
+  top: 8px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 2px solid var(--accent);
+}
+.exp-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+.exp-head b {
+  font-weight: 500;
+}
+.exp-years,
+.exp-role {
+  color: var(--muted);
+  font-size: 14px;
+}
+.exp-years {
+  font-family: var(--font-mono);
+  white-space: nowrap;
+}
+.exp-note {
+  margin: 4px 0 0;
+  font-size: 15px;
+}
+
+/* the trail: the rail fills as you scroll and each entry brightens when the head reaches it */
+.trail {
+  position: relative;
+}
+.trail-lit,
+.trail-head {
+  display: none;
+}
+.trail[data-live] .trail-lit {
+  display: block;
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 2px;
+  height: 100%;
+  background: var(--accent);
+  transform-origin: top;
+  transform: scaleY(0);
+}
+.trail[data-live] .trail-head {
+  display: block;
+  position: absolute;
+  left: 1px;
+  top: 0;
+}
+.trail-head::before {
+  content: '';
+  position: absolute;
+  left: -6px;
+  top: -6px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 22%, transparent);
+}
+.trail-tag {
+  position: absolute;
+  right: 14px;
+  top: -10px;
+  padding: 1px 7px;
+  border-radius: var(--r-pill);
+  background: var(--accent);
+  color: var(--bg);
+  font: 600 11px/18px var(--font-mono);
+  white-space: nowrap;
+}
+.trail[data-live] .exp li {
+  opacity: 0.32;
+  translate: 0 6px;
+  transition:
+    opacity 400ms var(--ease-out),
+    translate 400ms var(--ease-out);
+}
+.trail[data-live] .exp li[data-reached] {
+  opacity: 1;
+  translate: 0 0;
+}
+.trail[data-live] .exp li::before {
+  transition: background-color 200ms ease;
+}
+.trail[data-live] .exp li[data-reached]::before {
+  background: var(--accent);
+}
+@media (max-width: 760px) {
+  /* no room left of the column: the dot alone marks the head */
+  .trail-tag {
+    display: none;
+  }
+}
+
+/* ---------- rows (writing, reading now) ---------- */
+.rows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.row {
+  display: flex;
+  gap: 16px;
+  align-items: baseline;
+  padding: 14px 6px;
+  margin: 0 -6px;
+  border-top: 1px solid var(--line);
+  border-radius: 6px;
+  text-decoration: none;
+}
+.rows li:last-child .row,
+.sec-tight .row {
+  border-bottom: 1px solid var(--line);
+}
+.row-title {
+  flex: 1;
+}
+.row-meta {
+  color: var(--muted);
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+/* ---------- contact ---------- */
+.contact-line {
+  margin: 0 0 16px;
+}
+.contact-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.btn {
+  font: 500 14px var(--font-sans);
+  padding: 9px 16px;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--text);
+  background: var(--text);
+  color: var(--bg);
+  text-decoration: none;
+  cursor: pointer;
+}
+.btn-quiet {
+  background: transparent;
+  color: var(--text);
+  border-color: var(--line);
+}
+
+/* ---------- glyph (§9.7) ---------- */
+.glyph {
+  position: relative;
+  font: 500 0.95em var(--font-mono);
+  letter-spacing: 0.02em;
+  color: var(--muted);
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+.glyph-bubble {
+  position: absolute;
+  left: 0;
+  bottom: calc(100% + 6px);
+  padding: 4px 10px;
+  border-radius: var(--r-md);
+  background: var(--text);
+  color: var(--bg);
+  font: 13px var(--font-sans);
+  white-space: nowrap;
+  transform-origin: bottom left;
+  opacity: 0;
+  transform: scale(var(--enter-scale));
+  pointer-events: none;
+  transition:
+    opacity var(--dur-1) var(--ease-out),
+    transform var(--dur-1) var(--ease-out);
+}
+.glyph-bubble[data-on='true'] {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------- phone ---------- */
+@media (max-width: 640px) {
+  .intro {
+    padding-block-start: 64px;
+  }
+  .avatar-card {
+    left: 0;
+    top: 72px;
+  }
+  .row {
+    flex-direction: column;
+    gap: 2px;
+  }
+}
+
+/* ---------- selected work: one calm column, like Tooba's (her 600px column, 56px apart) ---------- */
+.proj-grid-home {
+  gap: 56px;
+}
+.proj-head :is(h2, h3) {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.proj-arrow {
+  color: var(--muted);
+  font-weight: 400;
+  opacity: 0;
+  transform: translateX(-4px);
+  transition:
+    opacity 300ms ease,
+    transform 400ms var(--ease-out);
+}
+.proj:is(:hover, :focus-visible) .proj-arrow {
+  opacity: 1;
+  transform: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .card-media {
+    transition: transform 700ms var(--ease-out);
+  }
+  .proj:hover .card-media {
+    transform: scale(1.012);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .proj-arrow,
+  .card-media {
+    transition: none;
+  }
+}

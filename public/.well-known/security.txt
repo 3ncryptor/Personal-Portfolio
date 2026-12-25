@@ -1,0 +1,4 @@
+# Found something? I'd rather hear it from you than read about it on X.
+Contact: mailto:aryanvibhuti@gmail.com
+Expires: 2027-12-31T23:59:59.000Z
+Preferred-Languages: en

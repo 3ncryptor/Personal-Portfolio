@@ -1,113 +1,72 @@
-import type { Metadata } from "next";
-import { Geist, Geist_Mono, Poppins } from "next/font/google";
-import localFont from "next/font/local";
-import "./globals.css";
-import Noise from "@/components/Noise";
+import { Analytics } from '@vercel/analytics/next'
+import type { Metadata, Viewport } from 'next'
+import { IBM_Plex_Mono, IBM_Plex_Sans } from 'next/font/google'
+import type { ReactNode } from 'react'
 
-const poppins = Poppins({
-  variable: "--font-poppins",
-  subsets: ["latin"],
-  weight: ["200", "300", "400", "500", "600", "700"],
-});
+import { INTRO_SCRIPT } from '@/features/easter/intro-script'
+import { Cursor } from '@/features/shell/components/Cursor'
+import { Reveal } from '@/features/shell/components/Reveal'
+import { Toaster } from '@/features/shell/components/Toaster'
+import { THEME_SCRIPT } from '@/features/shell/theme-script'
+import { siteUrl } from '@/lib/site'
 
-const cabinetGrotesk = localFont({
-  src: "../../public/CabinetGrotesk-Bold.otf",
-  variable: "--font-serif",
-  display: "swap",
-});
+import './globals.css'
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
-
-const SITE_URL = "https://aryanvibhuti-dev.vercel.app";
-const SITE_TITLE = "Aryan Vibhuti — Full-Stack Developer & AI Engineer";
-const SITE_DESCRIPTION =
-  "Full-stack developer and AI engineer building production systems, security-minded infrastructure, and automations — based in New Delhi, open to remote work.";
+const plexSans = IBM_Plex_Sans({
+  subsets: ['latin'],
+  weight: ['400', '500', '600'],
+  variable: '--font-plex-sans',
+  display: 'swap'
+})
+const plexMono = IBM_Plex_Mono({
+  subsets: ['latin'],
+  weight: ['400', '500'],
+  variable: '--font-plex-mono',
+  display: 'swap'
+})
 
 export const metadata: Metadata = {
-  metadataBase: new URL(SITE_URL),
-  title: {
-    default: SITE_TITLE,
-    template: "%s — Aryan Vibhuti",
-  },
-  description: SITE_DESCRIPTION,
-  keywords: [
-    "Aryan Vibhuti",
-    "full-stack developer",
-    "AI engineer",
-    "software engineer New Delhi",
-    "3ncryptor",
-    "BellCurve Studio",
-  ],
-  authors: [{ name: "Aryan Vibhuti", url: SITE_URL }],
-  creator: "Aryan Vibhuti",
-  alternates: {
-    canonical: "/",
-  },
-  openGraph: {
-    type: "website",
-    url: SITE_URL,
-    title: SITE_TITLE,
-    description: SITE_DESCRIPTION,
-    siteName: "Aryan Vibhuti",
-    locale: "en_US",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: SITE_TITLE,
-    description: SITE_DESCRIPTION,
-    creator: "@3ncryptor",
-  },
-  robots: {
-    index: true,
-    follow: true,
-  },
-};
+  metadataBase: new URL(siteUrl()),
+  title: { default: 'Aryan Vibhuti', template: '%s · Aryan Vibhuti' },
+  description:
+    'Backend and infrastructure engineer in New Delhi. Founder of BellCurve Studio. Pen tester for fun.'
+}
 
-const personJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "Person",
-  name: "Aryan Vibhuti",
-  url: SITE_URL,
-  jobTitle: "Full-Stack Developer & AI Engineer",
-  description: SITE_DESCRIPTION,
-  address: {
-    "@type": "PostalAddress",
-    addressLocality: "New Delhi",
-    addressCountry: "IN",
-  },
-  sameAs: [
-    "https://github.com/3ncryptor",
-    "https://www.linkedin.com/in/aryan-vibhuti/",
-    "https://x.com/3ncryptor",
-  ],
-};
+export const viewport: Viewport = {
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#f3f1ec' },
+    { media: '(prefers-color-scheme: dark)', color: '#141110' }
+  ]
+}
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }: { readonly children: ReactNode }) {
   return (
     <html
       lang="en"
-      className={`${poppins.variable} ${cabinetGrotesk.variable} ${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${plexSans.variable} ${plexMono.variable}`}
+      suppressHydrationWarning
     >
-      <body className="min-h-full flex flex-col relative">
+      <head>
+        {/* sets the time-of-day theme before first paint (no flash) */}
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+        {/* reveals only hide content when JS is running to show it again */}
         <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+          dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }}
         />
-        <Noise patternAlpha={20} patternRefreshInterval={4} />
+        {/* the first-visit intro plays once per visit: hide it before paint on later pages */}
+        <script dangerouslySetInnerHTML={{ __html: INTRO_SCRIPT }} />
+      </head>
+      <body id="top">
+        <a className="skip-link" href="#main">
+          Skip to content
+        </a>
         {children}
+        <Toaster />
+        <Cursor />
+        <Reveal />
+        {/* Cookieless page views (see /privacy). Its script only exists on Vercel, so skip it elsewhere. */}
+        {process.env.VERCEL === '1' && <Analytics />}
       </body>
     </html>
-  );
+  )
 }

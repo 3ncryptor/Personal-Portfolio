@@ -1,0 +1,60 @@
+/* Design tokens (buildPlan §7.1). Components use these names, never raw values.
+   Palette A "Fog & Kulhad" (Q1) · IBM Plex · motion from §7.3 (Emil Kowalski, D37). */
+:root {
+  --bg: #f3f1ec;
+  --surface: #faf9f6;
+  --text: #1f1d1a;
+  --muted: #6b6760;
+  --line: #dedad2;
+  --accent: #a34b28;
+  --chip-1: #e7efe6;
+  --chip-1-text: #2e5b3f;
+  --chip-2: #f3e3d6;
+  --chip-2-text: #8a4321;
+  --chip-3: #e4e8f2;
+  --chip-3-text: #33476b;
+  --footer-text: #4a463f;
+
+  /* motion */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  /* long, soft settle for reveals and the nav indicator; slight overshoot for dock lifts */
+  --ease-settle: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --dur-press: 160ms;
+  --dur-1: 150ms;
+  --dur-2: 250ms;
+  --dur-3: 400ms;
+  --dur-scene: 1.5s;
+  --press-scale: 0.97;
+  --enter-scale: 0.96;
+
+  /* layout */
+  --col: 640px;
+  --col-read: 680px;
+  --r-sm: 8px;
+  --r-md: 12px;
+  --r-lg: 16px;
+  --r-pill: 999px;
+
+  color-scheme: light;
+}
+
+[data-theme='dark'] {
+  --bg: #141110;
+  --surface: #1c1816;
+  --text: #ece6de;
+  --muted: #9c948a;
+  --line: #2c2623;
+  --accent: #d9774a;
+  --chip-1: #1f2b23;
+  --chip-1-text: #9ccba9;
+  --chip-2: #2e2019;
+  --chip-2-text: #e6a07a;
+  --chip-3: #1d2333;
+  --chip-3-text: #9fb2da;
+  --footer-text: var(--muted);
+
+  color-scheme: dark;
+}
