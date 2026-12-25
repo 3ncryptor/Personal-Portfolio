@@ -1,5 +1,5 @@
 :::lead
-MailSender is a small Python tool that sends personalised email in bulk through your own Gmail account. You give it a CSV of recipients and a template, and it sends one message per row. It is for anyone who needs to send a few hundred individual emails without a mailing service.
+MailSender is a small Python tool that sends personalised email in bulk through your own Gmail account. You give it a CSV of recipients and a template, and it sends one message per row. It is for anyone who needs a few hundred individual emails out the door and does not want a monthly subscription for it.
 :::
 
 ::chapter[Overview]
@@ -66,6 +66,6 @@ All options live in `config/settings.json`. For a job you repeat with a differen
 
 ## Status
 
-MailSender is live in the sense that it works and the code is public. It is a small project: a single entry script and five modules in `mailengine/`, with dependencies pinned in `requirements.txt`. There are no tests yet, and retries do not wait between attempts, which is the obvious next improvement for Gmail's rate limits.
+MailSender works and the code is public. It is small: one entry script and five modules in `mailengine/`, with dependencies pinned in `requirements.txt`. There are no tests yet, and retries do not wait between attempts. Gmail's rate limits have opinions about that, so backoff is the next fix.
 
 - Code: [github.com/3ncryptor/MailSender](https://github.com/3ncryptor/MailSender)

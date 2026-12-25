@@ -1,5 +1,5 @@
 :::lead
-The Rishihood University website, rebuilt by a student team at DevClub. Applicants use it to find programmes, admissions and campus life, and university staff edit its pages themselves through an admin panel.
+The Rishihood University website, rebuilt by a student team at DevClub. Applicants use it to find programmes, admissions and campus life. University staff edit the pages themselves through an admin panel, so nobody has to message a developer to change a date.
 :::
 
 ::chapter[Overview]
@@ -45,4 +45,4 @@ Content edits do not need this path. Staff change pages through the admin panel,
 
 ## Status
 
-The site is live. The current build is at [rishihood-web-update.vercel.app](https://rishihood-web-update.vercel.app).
+The site is live. The current build is at [rishihood-web-update.vercel.app](https://rishihood-web-update.vercel.app). Staff edit it themselves, which was the whole point.

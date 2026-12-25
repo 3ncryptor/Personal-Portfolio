@@ -1,5 +1,5 @@
 :::lead
-AlgoLedger is a browser extension that commits every accepted LeetCode submission to a GitHub repository you own, with the problem, your code and a README. There is no server in between. It is for people who practise problems every day and want the archive to stay theirs.
+AlgoLedger is a browser extension that commits every accepted LeetCode submission to a GitHub repository you own, with the problem, your code and a README. There is no server in between, so there is nothing to trust and nothing to shut down. It is for people who solve a problem a day and want proof that outlives the streak counter.
 :::
 
 :::metrics
@@ -103,6 +103,6 @@ The extension sits in `apps/extension`, and the logic that does not need a brows
 
 ## Status
 
-AlgoLedger is live for LeetCode. The README's install path is to build it from the repository and load it unpacked in a Chromium browser. The website at [algoledger-rouge.vercel.app](https://algoledger-rouge.vercel.app) explains how it works. The open issues ask for more platform adapters, a better popup and more tests.
+AlgoLedger is live for LeetCode. For now you build it from the repository and load it unpacked in a Chromium browser, which is a fair filter for the audience. The website at [algoledger-rouge.vercel.app](https://algoledger-rouge.vercel.app) explains how it works. The open issues ask for more platform adapters, a better popup and more tests.
 
 - Code: [github.com/3ncryptor/AlgoLedger](https://github.com/3ncryptor/AlgoLedger)

@@ -1,5 +1,5 @@
 :::lead
-Kestrel is a terminal app for macOS and Linux that is a system monitor and a process manager at once. It shows what is using your machine, the way htop does, and starts and supervises your project's processes, the way pm2 does. It is for developers who run a local stack of services and want one window for both.
+Kestrel is a terminal app for macOS and Linux that is a system monitor and a process manager at once. It shows what is using your machine, the way htop does, and starts and supervises your project's processes, the way pm2 does. It is for developers who run a local stack and are tired of two windows disagreeing about which `node` is eating the memory.
 :::
 
 :::metrics
@@ -130,7 +130,7 @@ Kestrel's own calls use `execFile` with argument arrays, and renice uses the `se
 
 ## Status
 
-Kestrel is in beta. The README marks it as a preview, and the latest release is 0.1.1 on npm as `kestrel-tui`. Releases are built in GitHub Actions from a tagged commit, need a maintainer's approval, and carry provenance you can check with `npm audit signatures` or `gh attestation verify`.
+Kestrel is in beta, and the README says so. The latest release is 0.1.1, on npm as `kestrel-tui`. Releases are built in GitHub Actions from a tagged commit, need a maintainer's approval, and carry provenance you can check with `npm audit signatures` or `gh attestation verify`. The maintainer is me, so the approval step is mostly me agreeing with myself.
 
 ```sh
 npm install -g kestrel-tui

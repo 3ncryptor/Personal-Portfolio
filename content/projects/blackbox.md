@@ -1,5 +1,5 @@
 :::lead
-BlackBox is a learning platform from DevClub where any link on the web can become part of a course. Students work through playlists and curriculums and track their progress as they go. Students across the college use it.
+BlackBox is a learning platform from DevClub where any link on the web can become part of a course. Students work through playlists and curriculums and track their progress as they go, and students across the college use it. The internet already had the lectures. It was missing the syllabus.
 :::
 
 ::chapter[Overview]
@@ -44,4 +44,4 @@ The stack is TypeScript with a Next.js front end, an Express API, PostgreSQL and
 
 ## Status
 
-BlackBox is live at [blackbox.devclubxnst.com](https://blackbox.devclubxnst.com). The home page says more curriculums and playlists from partner organisations are coming.
+BlackBox is live at [blackbox.devclubxnst.com](https://blackbox.devclubxnst.com). More curriculums and playlists from partner organisations are on the way, according to the home page.

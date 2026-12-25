@@ -1,5 +1,5 @@
 :::lead
-Rishi Pariksha is the admissions test for Rishihood University, taken in a browser. Candidates go through a system check and an ID photo, sit a proctored exam, and end up on a merit list. Staff build the tests, invigilate, grade and publish the merit lists from one console.
+Rishi Pariksha is the admissions test for Rishihood University, taken in a browser. Candidates go through a system check and an ID photo, sit a proctored exam, and end up on a merit list. Staff build the tests, invigilate, grade and publish the merit lists from one console. It decides who gets in, so it does not get to have a bad day.
 :::
 
 ::chapter[Overview]
@@ -43,4 +43,4 @@ The stack is TypeScript throughout, with a Next.js front end, an Express API, Pr
 
 ## Status
 
-Rishi Pariksha is live and in use for admissions at Rishihood University. The staff console is at [exam-admin.rishihood.edu.in](https://exam-admin.rishihood.edu.in) and needs a staff login.
+Rishi Pariksha is live and runs admissions at Rishihood University. The staff console is at [exam-admin.rishihood.edu.in](https://exam-admin.rishihood.edu.in) and needs a staff login, so for most people it is a very well-built login page.

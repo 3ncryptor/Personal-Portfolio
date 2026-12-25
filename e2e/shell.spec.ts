@@ -68,7 +68,8 @@ test('copy email shows the toast', async ({ page, context, browserName }) => {
     .getByRole('navigation', { name: 'Elsewhere' })
     .getByRole('button', { name: 'Copy email' })
     .click()
-  await expect(page.getByRole('status')).toHaveText('Email copied')
+  // the page has more than one status region (the sudo easter egg has its own)
+  await expect(page.getByRole('status').filter({ hasText: 'Email copied' })).toBeVisible()
 })
 
 test('unknown routes return 404 with the painting', async ({ page }) => {

@@ -1,5 +1,5 @@
 :::lead
-DevStack is a command-line tool, published on npm as `create-devstack-app`, that writes a TypeScript project from the stack you pick. It installs the project, runs its checks and boots it before handing it over. It is for developers who start new backends and fullstack apps and are tired of wiring the same pieces by hand.
+DevStack is a command-line tool, published on npm as `create-devstack-app`, that writes a TypeScript project from the stack you pick. It installs the project, runs its checks and boots it before handing it over, so the first error you see is yours. It is for developers who have wired the same backend pieces by hand more times than they would admit.
 :::
 
 :::metrics
@@ -118,7 +118,7 @@ DevStack is live. Version 1.0.1 is on npm as `create-devstack-app`, built and pu
 npx create-devstack-app my-app
 ```
 
-The build plan defers some work to after 1.0, including external modules and more services. The decision log in [docs/adr](https://github.com/3ncryptor/DevStack/blob/main/docs/adr/README.md) lists what was considered and why.
+Some work is parked until after 1.0, including external modules and more services. The decision log in [docs/adr](https://github.com/3ncryptor/DevStack/blob/main/docs/adr/README.md) lists what was considered and why, which is mostly a record of things I talked myself out of.
 
 - Code: [github.com/3ncryptor/DevStack](https://github.com/3ncryptor/DevStack)
 - Package: [npmjs.com/package/create-devstack-app](https://www.npmjs.com/package/create-devstack-app)

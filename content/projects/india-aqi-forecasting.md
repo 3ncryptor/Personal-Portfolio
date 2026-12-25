@@ -1,5 +1,5 @@
 :::lead
-A data science capstone on India's air quality: an analysis pipeline over hourly PM2.5 data from 29 cities, and a model that forecasts PM2.5 for one city up to 48 hours ahead. It was built by a team of six for a course, and the code runs from a single command-line entry point.
+A data science capstone on India's air quality: an analysis pipeline over hourly PM2.5 data from 29 cities, and a model that forecasts PM2.5 for one city up to 48 hours ahead. A team of six built it for a course. The code runs from a single command-line entry point, because six people should not have six ways to run it.
 :::
 
 :::metrics
@@ -99,6 +99,6 @@ Each prediction run writes its models with `joblib` and a `manifest.json` with t
 
 ## Status
 
-The project is archived. It was submitted as a course capstone, and the repository holds the code, the raw data, the generated tables and plots, the saved model manifests and the team's report. The report lists what would come next: per-city validation beyond Delhi, other pollutants, and sequence models for the 24 to 48 hour range.
+The project is archived. It was submitted as a course capstone, and the repository holds the code, the raw data, the generated tables and plots, the saved model manifests and the team's report. The report lists what would come next: per-city validation beyond Delhi, other pollutants, and sequence models for the 24 to 48 hour range. The air, unfortunately, is not archived.
 
 - Code: [github.com/3ncryptor/DVA_Capstone_2](https://github.com/3ncryptor/DVA_Capstone_2)
