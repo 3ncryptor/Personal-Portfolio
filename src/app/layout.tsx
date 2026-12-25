@@ -29,7 +29,9 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl()),
   title: { default: 'Aryan Vibhuti', template: '%s · Aryan Vibhuti' },
   description:
-    'Backend and infrastructure engineer in New Delhi. Founder of BellCurve Studio. Pen tester for fun.'
+    'Backend and infrastructure engineer in New Delhi. Founder of BellCurve Studio. Pen tester for fun.',
+  // Google Search Console ownership check for the vercel.app property (a public token)
+  verification: { google: 'bBsuQaigiR1nJXEM6MPV7SwUzKceTWxFv1TejUNQeSs' }
 }
 
 export const viewport: Viewport = {
