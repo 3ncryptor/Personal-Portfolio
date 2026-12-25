@@ -26,6 +26,15 @@
   padding: 1px 6px;
   border-radius: 6px;
   white-space: nowrap;
+  /* if a phrase does wrap, each line keeps its own padding and rounded ends */
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+/* phones: long phrases wrap instead of running off the screen */
+@media (max-width: 640px) {
+  .hl {
+    white-space: normal;
+  }
 }
 .hl-a {
   background: var(--chip-1);

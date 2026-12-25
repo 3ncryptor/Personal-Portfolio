@@ -16,6 +16,30 @@ function html(page: Page) {
   return page.locator('html')
 }
 
+/**
+ * Reads the page the way a visitor does before axe measures it: scrolls to the end, so
+ * scroll-revealed parts (the experience timeline) are lit, then waits for one-off animations
+ * (fades on arrival) to finish. Looping ones (stars, the walker) are left alone.
+ */
+async function settleAnimations(page: Page) {
+  await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight))
+  await page.waitForTimeout(100)
+  await page.evaluate(() =>
+    Promise.all(
+      document
+        .getAnimations()
+        .filter((a) => a.effect?.getTiming().iterations !== Infinity)
+        .map((a) => a.finished.catch(() => undefined))
+    )
+  )
+}
+
+/** On phones the theme switch lives in the menu; on desktop it is already on screen. */
+async function openPhoneMenu(page: Page) {
+  const menu = page.getByRole('button', { name: 'Open menu' })
+  if (await menu.isVisible()) await menu.click()
+}
+
 for (const [phase, time] of Object.entries(PHASE_TIMES)) {
   test(`at ${phase} the theme and footer painting match the clock`, async ({ page }) => {
     await page.clock.setFixedTime(new Date(time))
@@ -53,10 +77,12 @@ test('the stored mode is applied before first paint (no theme flash)', async ({ 
 test('the mode switch overrides the clock and is remembered', async ({ page }) => {
   await page.clock.setFixedTime(new Date(PHASE_TIMES.day))
   await page.goto('/')
+  await openPhoneMenu(page)
   await page.getByRole('button', { name: 'Night' }).click()
   await expect(html(page)).toHaveAttribute('data-scene', 'night')
   await page.reload()
   await expect(html(page)).toHaveAttribute('data-scene', 'night')
+  await openPhoneMenu(page)
   await expect(page.getByRole('button', { name: 'Night' })).toHaveAttribute('aria-pressed', 'true')
 })
 
@@ -84,6 +110,7 @@ for (const mode of ['day', 'night'] as const) {
     test(`no accessibility violations on ${path} in ${mode} mode`, async ({ page }) => {
       await page.addInitScript((m) => localStorage.setItem('mode', m), mode)
       await page.goto(path)
+      await settleAnimations(page)
       const results = await new AxeBuilder({ page })
         .withTags(['wcag2a', 'wcag2aa', 'wcag21aa'])
         .analyze()

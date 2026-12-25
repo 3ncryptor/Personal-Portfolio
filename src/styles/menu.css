@@ -1,0 +1,201 @@
+/* ---------- phone nav (MobileNav.tsx): current section, a menu button, a full-screen menu ---------- */
+.mnav {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  .nav {
+    display: none;
+  }
+  .mnav {
+    display: block;
+  }
+  /* the page behind the open menu does not scroll */
+  html[data-menu-open] {
+    overflow: hidden;
+  }
+
+  .mnav-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 14px;
+  }
+
+  /* where you are: styled like the desktop pill's active item */
+  .mnav-here {
+    gap: 7px;
+    height: 36px;
+    padding: 0 15px 0 13px;
+    color: var(--text);
+    background: var(--surface);
+    box-shadow:
+      0 1px 2px rgb(0 0 0 / 0.1),
+      0 0 0 0.5px rgb(0 0 0 / 0.05);
+  }
+  [data-theme='dark'] .mnav-here {
+    background: color-mix(in srgb, var(--text) 14%, var(--bg));
+  }
+
+  .mnav-btn {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border: 0;
+    border-radius: var(--r-pill);
+    background: transparent;
+    color: var(--text);
+    cursor: pointer;
+    transition: transform 160ms var(--ease-out);
+  }
+  .mnav-btn:active {
+    transform: scale(0.94);
+  }
+  /* keep each shape's own corners (the site-wide focus style sets 4px) */
+  .mnav-btn:focus-visible,
+  .mnav-item:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 50%, transparent);
+  }
+  .mnav-btn:focus-visible {
+    border-radius: var(--r-pill);
+  }
+  .mnav-item:focus-visible {
+    border-radius: 18px;
+  }
+
+  /* two bars that cross into an X */
+  .mnav-bars {
+    position: relative;
+    width: 16px;
+    height: 10px;
+  }
+  .mnav-bars span {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 1.6px;
+    border-radius: 2px;
+    background: currentColor;
+    transition: transform 220ms var(--ease-out);
+  }
+  .mnav-bars span:first-child {
+    top: 1px;
+  }
+  .mnav-bars span:last-child {
+    bottom: 1px;
+  }
+  .mnav-btn[aria-expanded='true'] .mnav-bars span:first-child {
+    transform: translateY(3.2px) rotate(45deg);
+  }
+  .mnav-btn[aria-expanded='true'] .mnav-bars span:last-child {
+    transform: translateY(-3.2px) rotate(-45deg);
+  }
+
+  /* the menu covers the whole screen; its bar sits exactly where the page's bar is */
+  .mnav-sheet {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+    margin: 0;
+    padding: 16px 0 calc(22px + env(safe-area-inset-bottom));
+    border: 0;
+    background: var(--bg);
+    color: var(--text);
+    overscroll-behavior: contain;
+  }
+  .mnav-sheet[open] {
+    display: flex;
+    flex-direction: column;
+    animation: mnav-in 200ms ease-out;
+  }
+  .mnav-sheet::backdrop {
+    background: transparent;
+  }
+
+  .mnav-main {
+    flex: 1;
+    padding: 28px 14px 0;
+    overflow-y: auto;
+  }
+  .mnav-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .mnav-sheet[open] .mnav-list li {
+    animation: mnav-rise 380ms var(--ease-out) both;
+    animation-delay: calc(40ms + var(--i, 0) * 35ms);
+  }
+  .mnav-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    min-height: 60px;
+    padding: 0 16px;
+    border-radius: 18px;
+    color: var(--muted);
+    font: 600 26px/1.1 var(--font-sans);
+    letter-spacing: -0.01em;
+    text-decoration: none;
+    transition:
+      background-color 160ms ease,
+      color 160ms ease;
+  }
+  .mnav-item:active {
+    background: color-mix(in srgb, var(--text) 6%, transparent);
+  }
+  .mnav-item[data-active='true'] {
+    color: var(--text);
+    background: color-mix(in srgb, var(--text) 6%, transparent);
+  }
+  .mnav-go {
+    margin-left: auto;
+    opacity: 0.5;
+  }
+  .mnav-sep {
+    display: block;
+    height: 1px;
+    margin: 10px 16px;
+    background: var(--line);
+  }
+
+  .mnav-theme {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 14px;
+    padding: 16px 4px 0 16px;
+    border-top: 1px solid var(--line);
+  }
+  .mnav-theme-label {
+    color: var(--muted);
+    font: 500 14px var(--font-sans);
+  }
+}
+
+@keyframes mnav-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes mnav-rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+/* reduced motion: the menu fades, nothing slides */
+@media (max-width: 640px) and (prefers-reduced-motion: reduce) {
+  .mnav-sheet[open] .mnav-list li {
+    animation: none;
+  }
+  .mnav-bars span {
+    transition: none;
+  }
+}

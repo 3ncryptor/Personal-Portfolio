@@ -26,7 +26,8 @@
 
 /* ---------- the stage and the device ---------- */
 .kindle-stage {
-  --kw: min(92vw, calc((100dvh - 140px) / 1.3848), 470px);
+  /* the page's side margins and the device's 3D edge both have to fit inside the screen */
+  --kw: min(calc(100vw - 64px), calc((100dvh - 140px) / 1.3848), 470px);
   display: grid;
   justify-items: center;
   gap: 18px;
