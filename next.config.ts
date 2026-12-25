@@ -31,13 +31,20 @@ const SECURITY_HEADERS = [
   { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
   {
     key: 'Permissions-Policy',
-    value: 'camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()'
+    value: 'camera=(), microphone=(), geolocation=(), payment=(), usb=()'
   },
   // No includeSubDomains/preload until the custom domain (Q2) is settled.
   { key: 'Strict-Transport-Security', value: 'max-age=63072000' }
 ]
 
+// Only people who open the network tab see these. The real framework header is switched off below.
+const HELLO_HEADERS = [
+  { key: 'X-Hello', value: 'You read response headers. So do I. Try /robots.txt next.' },
+  { key: 'X-Powered-By', value: 'kulhad chai' }
+]
+
 const nextConfig: NextConfig = {
+  poweredByHeader: false,
   // buildPlan §4: Cache Components (with Partial Prefetching, as the 16.5 docs require) and the React Compiler
   cacheComponents: true,
   partialPrefetching: true,
@@ -46,7 +53,15 @@ const nextConfig: NextConfig = {
   images: { formats: ['image/avif', 'image/webp'] },
   // /writing/<slug>.md serves the post's public Markdown (buildPlan §9.4)
   headers() {
-    return Promise.resolve([{ source: '/:path*', headers: SECURITY_HEADERS }])
+    return Promise.resolve([
+      { source: '/:path*', headers: [...SECURITY_HEADERS, ...HELLO_HEADERS] }
+    ])
+  },
+  redirects() {
+    // the fake login (/wp-admin) catches the other URL every scanner tries first
+    return Promise.resolve([
+      { source: '/wp-login.php', destination: '/wp-admin', permanent: false }
+    ])
   },
   rewrites() {
     return Promise.resolve([{ source: '/writing/:slug.md', destination: '/api/md/:slug' }])

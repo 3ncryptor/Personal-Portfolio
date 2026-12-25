@@ -8,6 +8,9 @@
 @import '../styles/projects.css';
 @import '../styles/writing.css';
 @import '../styles/kindle.css';
+@import '../styles/easter.css';
+@import '../styles/walker.css';
+@import '../styles/opening.css';
 
 @theme inline {
   --color-bg: var(--bg);

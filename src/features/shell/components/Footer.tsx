@@ -16,19 +16,19 @@ interface FooterProps {
 }
 
 /**
- * S0-F: the time-of-day painting full width, with things in it to hover; under it, one plain
- * strip (©, privacy, cursor) on a solid ground, so it is always readable.
+ * S0-F: one plain line (©, privacy, cursor) on the page ground, then the time-of-day painting
+ * full width, with things in it to hover. The page ends on the painting.
  */
 export function Footer({ settings, pictures, reading }: FooterProps) {
   return (
     <footer>
-      <div className="foot">
-        <FooterScene pictures={pictures} reading={reading} />
-      </div>
       <div className="foot-strip">
         <p className="col">
           © <Year /> {settings.name} · <Link href="/privacy">Privacy</Link> · <CursorToggle />
         </p>
+      </div>
+      <div className="foot">
+        <FooterScene pictures={pictures} reading={reading} />
       </div>
     </footer>
   )

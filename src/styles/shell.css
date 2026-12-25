@@ -252,7 +252,7 @@ footer {
   width: 100%;
   min-height: min(66vw, 900px);
   overflow: hidden;
-  margin-top: 48px;
+  margin-top: 8px;
 }
 /* the hover map over the painting (SceneHotspots.tsx) */
 .foot-spots {
@@ -269,14 +269,12 @@ footer {
   pointer-events: auto;
   border-radius: 12px;
 }
-/* one plain line under the painting, on a solid ground */
+/* one plain line above the painting, on the page ground */
 .foot-strip {
-  padding: 18px 0 110px;
-  border-top: 1px solid var(--line);
-  background: var(--bg);
+  margin-top: 72px;
 }
 .foot-strip p {
-  margin: 0;
+  margin-block: 0;
   color: var(--muted);
   font-size: 13px;
 }
@@ -325,65 +323,6 @@ footer {
 }
 [data-theme='light'] .foot img {
   mix-blend-mode: multiply;
-}
-.link-button {
-  color: inherit;
-  text-decoration: underline;
-  text-decoration-color: var(--line);
-  text-underline-offset: 3px;
-}
-.foot-art,
-.foot-layer {
-  position: absolute;
-  inset: 0;
-}
-.foot-layer {
-  mask-image: linear-gradient(to bottom, transparent 0%, #000 30%, #000 92%, transparent 100%);
-}
-.foot-current {
-  animation: scene-in var(--dur-scene) ease both;
-}
-.foot-layer[data-leaving='true'] {
-  animation: scene-out var(--dur-scene) ease both;
-}
-@keyframes scene-in {
-  from {
-    opacity: 0;
-  }
-}
-@keyframes scene-out {
-  to {
-    opacity: 0;
-  }
-}
-.foot picture,
-.foot img {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-.foot img {
-  object-fit: cover;
-  object-position: center 70%;
-  transform: scale(1.09);
-  transform-origin: center 60%;
-}
-[data-theme='light'] .foot img {
-  mix-blend-mode: multiply;
-}
-.foot-text {
-  position: relative;
-  padding-top: min(9vw, 120px);
-}
-.foot-text p {
-  margin: 0 0 6px;
-}
-.foot-muted {
-  color: var(--footer-text);
-  font-size: 15px;
-}
-.foot-small {
-  font-size: 13px;
 }
 .link-button {
   font: inherit;

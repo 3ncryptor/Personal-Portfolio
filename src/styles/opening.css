@@ -1,0 +1,54 @@
+/* ---------- the intro: first visit only (IntroWalk.tsx) ---------- */
+.opening {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  background: var(--bg);
+  clip-path: inset(0 0 0 0);
+  transition: clip-path 650ms var(--ease-in-out);
+  /* if the script never takes over, the page is shown anyway */
+  animation: opening-fallback 0s 5s forwards;
+}
+/* the curtain lifts from the bottom up */
+.opening[data-phase='leaving'] {
+  clip-path: inset(0 0 100% 0);
+}
+html:not(.js) .opening,
+html[data-intro-seen] .opening {
+  display: none;
+}
+.opening-stage {
+  position: relative;
+  width: 320px;
+  height: 200px;
+}
+.opening-ground {
+  position: absolute;
+  inset: auto 0 13px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--line) 25%, var(--line) 75%, transparent);
+}
+.opening-walker {
+  position: absolute;
+  left: calc(50% - 42px);
+  bottom: 10px;
+}
+.opening .w-figure {
+  --walk-cycle: 0.7s;
+}
+@keyframes opening-fallback {
+  to {
+    visibility: hidden;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .opening {
+    transition: opacity 300ms ease;
+  }
+  .opening[data-phase='leaving'] {
+    clip-path: none;
+    opacity: 0;
+  }
+}

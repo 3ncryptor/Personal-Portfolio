@@ -24,7 +24,6 @@ export function Trail({ children }: { readonly children: ReactNode }) {
     const el = root.current
     const list = el?.querySelector('ol')
     if (!el || !list) return
-    const items = [...list.children] as HTMLElement[]
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
     el.setAttribute('data-live', '')
 
@@ -36,6 +35,8 @@ export function Trail({ children }: { readonly children: ReactNode }) {
       const y = p * box.height
       if (lit.current) lit.current.style.transform = `scaleY(${p})`
       if (head.current) head.current.style.transform = `translateY(${y}px)`
+      // Read the entries every time: a content refresh can swap them for new elements.
+      const items = [...list.children] as HTMLElement[]
       let year = items[0]?.dataset.year ?? ''
       for (const li of items) {
         const reached = li.offsetTop <= y + REACH_SLACK

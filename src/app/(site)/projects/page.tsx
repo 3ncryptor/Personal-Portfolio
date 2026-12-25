@@ -10,8 +10,7 @@ import { siteUrl } from '@/lib/site'
 
 export const metadata: Metadata = {
   title: 'Projects',
-  description:
-    'Things I have built: exam platforms, developer tools, and the systems underneath them.',
+  description: 'Exam platforms, developer tools, and the systems underneath them.',
   alternates: { canonical: '/projects' }
 }
 
@@ -42,7 +41,7 @@ export default async function ProjectsPage({ searchParams }: PageProps) {
     <section className="col page" aria-labelledby="projects-title">
       <p className="label">Projects</p>
       <h1 id="projects-title" className="page-title">
-        Things I’ve built, and the systems underneath them.
+        Things I’ve built, and the parts underneath that kept them standing.
       </h1>
       <p className="shelf-stat">{all.length} projects</p>
       {/* The unfiltered list is the fallback, so the page does not jump while the URL is read. */}
@@ -96,7 +95,7 @@ async function Listing({ active }: { readonly active?: ProjectStage } = {}) {
         </div>
       ) : (
         <p className="empty">
-          Nothing here yet. <Link href="/projects">See all projects</Link>
+          Nothing here yet. Give it a week. <Link href="/projects">See all projects</Link>
         </p>
       )}
     </>

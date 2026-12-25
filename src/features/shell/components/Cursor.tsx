@@ -2,12 +2,15 @@
 
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 
+import { chaiIsCold } from '@/features/easter/session'
+
 import { CURSOR_CHANGE_EVENT, systemCursorChosen } from '../cursor'
 import { moonPhase } from '../moon'
 import { readSticker, type Sticker, stickerKey } from '../sticker'
 import { CursorSticker } from './CursorSticker'
 
 const DEFAULT_LABEL = 'You'
+const COLD_CHAI_LABEL = "Chai's gone cold. You've been here a while."
 const TEXT_INPUTS = 'input, textarea, select, [contenteditable="true"]'
 
 interface CursorState {
@@ -15,6 +18,8 @@ interface CursorState {
   action: boolean
   text: boolean
   sticker: Sticker | null
+  /** The kulhad has stopped steaming: the visit has lasted a while (easter/session.ts). */
+  cold?: boolean
 }
 
 const NONE = { action: false, text: false, sticker: null } as const
@@ -40,6 +45,8 @@ function labelFor(target: Element | null): CursorState {
     const sticker = readSticker(labelled)
     // something to look at (a phrase with a sticker) is not an action, unless it is also a link
     const action = !sticker || labelled.matches('a, button')
+    if (sticker?.kind === 'icon' && sticker.name === 'chai' && chaiIsCold())
+      return { label: COLD_CHAI_LABEL, action, text: false, sticker, cold: true }
     return { label: labelled.dataset.cursor, action, text: false, sticker }
   }
   return { label: DEFAULT_LABEL, ...NONE }
@@ -164,6 +171,7 @@ export function Cursor() {
           key={stickerKey(state.sticker)}
           className="cursor-sticker"
           data-kind={state.sticker.kind}
+          data-cold={state.cold ? '' : undefined}
         >
           <CursorSticker sticker={state.sticker} now={now} />
         </span>

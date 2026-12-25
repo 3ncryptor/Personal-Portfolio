@@ -1,6 +1,8 @@
 import type { ReactNode } from 'react'
 import { ViewTransition } from 'react'
 
+import { EasterEggs } from '@/features/easter/components/EasterEggs'
+import { IntroWalk } from '@/features/easter/components/IntroWalk'
 import { getAvatarImage } from '@/features/home/avatar-image'
 import { getSettings } from '@/features/settings/queries'
 import { getReadingNow } from '@/features/shelf/queries'
@@ -33,6 +35,8 @@ export default async function SiteLayout({ children }: { readonly children: Reac
         follow={follow}
         {...(settings.bookingUrl ? { bookingUrl: settings.bookingUrl } : {})}
       />
+      <EasterEggs />
+      <IntroWalk />
     </>
   )
 }

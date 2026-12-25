@@ -3,6 +3,7 @@ import type { Metadata, Viewport } from 'next'
 import { IBM_Plex_Mono, IBM_Plex_Sans } from 'next/font/google'
 import type { ReactNode } from 'react'
 
+import { INTRO_SCRIPT } from '@/features/easter/intro-script'
 import { Cursor } from '@/features/shell/components/Cursor'
 import { Reveal } from '@/features/shell/components/Reveal'
 import { Toaster } from '@/features/shell/components/Toaster'
@@ -27,7 +28,8 @@ const plexMono = IBM_Plex_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl()),
   title: { default: 'Aryan Vibhuti', template: '%s · Aryan Vibhuti' },
-  description: 'Full-stack developer and AI engineer in New Delhi. Founder at BellCurve Studio.'
+  description:
+    'Backend and infrastructure engineer in New Delhi. Founder of BellCurve Studio. Pen tester for fun.'
 }
 
 export const viewport: Viewport = {
@@ -51,6 +53,8 @@ export default function RootLayout({ children }: { readonly children: ReactNode 
         <script
           dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }}
         />
+        {/* the first-visit intro plays once per visit: hide it before paint on later pages */}
+        <script dangerouslySetInnerHTML={{ __html: INTRO_SCRIPT }} />
       </head>
       <body id="top">
         <a className="skip-link" href="#main">

@@ -7,7 +7,7 @@ import { getPosts, getTags } from '@/features/posts/queries'
 
 export const metadata: Metadata = {
   title: 'Writing',
-  description: 'Long-form notes on security, systems and the things I build.',
+  description: 'Long-form notes on security, systems, and what broke this time.',
   alternates: { canonical: '/writing', types: { 'application/rss+xml': '/rss.xml' } }
 }
 
@@ -21,7 +21,7 @@ export default function WritingPage({ searchParams }: PageProps) {
     <section className="col page" aria-labelledby="writing-title">
       <p className="label">Writing</p>
       <h1 id="writing-title" className="page-title">
-        Notes on security, systems and the things I build.
+        Notes on security, systems, and what broke this time.
       </h1>
       {/* The unfiltered list is the fallback, so the page does not jump while the URL is read. */}
       <Suspense fallback={<Listing />}>

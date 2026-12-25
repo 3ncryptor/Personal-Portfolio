@@ -1,7 +1,7 @@
 ---
 title: A password that's too long should fail
 type: Tech deep-dive
-dek: An account you deliberately locked just let a stranger in — as root. Here's the bug that made it possible, from the moment you'd first notice down to the single line of C that betrays the whole system.
+dek: You locked an account on purpose, and it still let a stranger in. As root. Here's the bug, from the first odd symptom down to the single line of C that gives the whole system away.
 date: 2026-11-29
 kicker: Security · CVE-2026-123158 · "*sshole"
 topics: [security, linux]

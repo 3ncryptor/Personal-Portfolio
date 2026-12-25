@@ -53,7 +53,8 @@ export default async function ShelfPage() {
     <section className={`col page shelf-page ${plexSerif.variable}`} aria-labelledby="shelf-title">
       <p className="label">The Shelf</p>
       <h1 id="shelf-title" className="page-title">
-        Books I’ve read, am reading, and keep going back to.
+        Every book I’ve read, on a Kindle you can actually pick up. Irodov is in there. I’m still
+        not over it.
       </h1>
       <p className="shelf-stat">
         {books.length} books{reading > 0 ? ` · reading ${reading}` : ''}

@@ -1,5 +1,6 @@
 import type { CSSProperties } from 'react'
 
+import { NowLine } from '@/features/easter/components/NowLine'
 import type { Settings } from '@/features/settings/schema'
 
 import { getAvatarImage } from '../avatar-image'
@@ -29,7 +30,7 @@ export function Intro({
         Hey, I&apos;m {settings.name}
       </h1>
       <p className="where reveal" style={order(1)}>
-        {settings.headline} based in{' '}
+        {settings.headline} in{' '}
         <span
           className="where-place"
           data-cursor={settings.location.split(',')[0]}
@@ -44,7 +45,7 @@ export function Intro({
         </p>
       ))}
       <p className="now reveal" style={order(2 + settings.bio.length)}>
-        {settings.now}
+        <NowLine text={settings.now} />
       </p>
       <p className="intro-links reveal" style={order(3 + settings.bio.length)}>
         <a

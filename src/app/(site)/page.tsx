@@ -101,8 +101,7 @@ export default async function Home() {
           Say hello
         </h2>
         <p className="contact-line">
-          If you&apos;re building something and want a hand with the backend, or just want to talk,
-          my inbox is open.
+          If your backend is on fire, or you just want to talk systems, email me.
         </p>
         <p className="contact-actions">
           <CopyEmailButton email={settings.email} className="btn pressable" />

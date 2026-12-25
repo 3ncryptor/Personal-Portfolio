@@ -26,9 +26,7 @@ export default function NotFound() {
       <main id="main" className="col nf-text">
         <p className="nf-code">404</p>
         <h1>Nobody&apos;s here.</h1>
-        <p className="nf-lead">
-          This page wandered off the trail. The chai&apos;s still warm, though.
-        </p>
+        <p className="nf-lead">This route returns nothing. I checked the logs. Twice.</p>
         <p className="nf-links">
           <Link href="/" className="pressable">
             ← Back to the start

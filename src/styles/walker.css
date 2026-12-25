@@ -1,0 +1,793 @@
+/* ---------- the lone walker (src/features/easter/components/WalkerFigure.tsx) ---------- */
+
+/* The palette is the footer painting's: black jacket, indigo jeans, brown boots, terracotta clay.
+   Night relights him: moonlit colours, a soft rim, a warm glow from the kulhad, breath in the cold. */
+.w-figure {
+  --walk-cycle: 1s;
+  --w-skin-lo: #a06a4b;
+  --w-skin-hi: #c9926f;
+  --w-skin-line: #7a4a33;
+  --w-hair: #1b1512;
+  --w-hair-hi: #54412f;
+  --w-jacket-lo: #0f1013;
+  --w-jacket-mid: #1d2025;
+  --w-jacket-hi: #353a43;
+  --w-jacket-line: #07080a;
+  --w-sheen: #a3aab6;
+  --w-zip: #6d717a;
+  --w-jeans-lo: #1b2231;
+  --w-jeans-mid: #2a3447;
+  --w-jeans-hi: #44516b;
+  --w-thread: #a8905d;
+  --w-boot-lo: #553923;
+  --w-boot-hi: #87603e;
+  --w-sole: #231b16;
+  --w-lace: #d9caaf;
+  --w-clay-lo: #8f4a2a;
+  --w-clay-hi: #cc7f4d;
+  --w-clay-rim: #d98f60;
+  --w-chai: #b98b5d;
+  --w-bud: #f3f1eb;
+  --w-steam: #8f887f;
+  --w-glow: #f2a35e;
+  display: block;
+  overflow: visible;
+}
+.w-figure path,
+.w-figure ellipse,
+.w-figure circle {
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.w-s-jacket-lo {
+  stop-color: var(--w-jacket-lo);
+}
+.w-s-jacket-mid {
+  stop-color: var(--w-jacket-mid);
+}
+.w-s-jacket-hi {
+  stop-color: var(--w-jacket-hi);
+}
+.w-s-jeans-lo {
+  stop-color: var(--w-jeans-lo);
+}
+.w-s-jeans-mid {
+  stop-color: var(--w-jeans-mid);
+}
+.w-s-jeans-hi {
+  stop-color: var(--w-jeans-hi);
+}
+.w-s-skin-lo {
+  stop-color: var(--w-skin-lo);
+}
+.w-s-skin-hi {
+  stop-color: var(--w-skin-hi);
+}
+.w-s-boot-lo {
+  stop-color: var(--w-boot-lo);
+}
+.w-s-boot-hi {
+  stop-color: var(--w-boot-hi);
+}
+.w-s-clay-lo {
+  stop-color: var(--w-clay-lo);
+}
+.w-s-clay-hi {
+  stop-color: var(--w-clay-hi);
+}
+.w-s-shadow {
+  stop-color: #000;
+}
+.w-s-glow {
+  stop-color: var(--w-glow);
+}
+
+/* surface details */
+.w-thread {
+  fill: none;
+  stroke: var(--w-thread);
+  stroke-width: 0.45;
+  stroke-dasharray: 1 0.8;
+  opacity: 0.55;
+}
+.w-jeans-crease {
+  fill: none;
+  stroke: var(--w-jeans-lo);
+  stroke-width: 0.6;
+}
+.w-jeans-fold {
+  fill: none;
+  stroke: var(--w-jeans-hi);
+  stroke-width: 0.55;
+  opacity: 0.8;
+}
+.w-jeans-hem {
+  fill: var(--w-jeans-mid);
+}
+.w-boot-collar {
+  fill: var(--w-boot-lo);
+}
+.w-sole {
+  fill: var(--w-sole);
+}
+.w-lace {
+  fill: none;
+  stroke: var(--w-lace);
+  stroke-width: 0.7;
+}
+.w-boot-seam {
+  fill: none;
+  stroke: var(--w-boot-lo);
+  stroke-width: 0.6;
+}
+.w-boot-shine {
+  fill: none;
+  stroke: #c49a72;
+  stroke-width: 0.7;
+  opacity: 0.6;
+}
+.w-tread {
+  fill: none;
+  stroke: #4a3d33;
+  stroke-width: 0.45;
+}
+.w-jacket-line {
+  fill: none;
+  stroke: var(--w-jacket-line);
+  stroke-width: 0.6;
+}
+.w-wrinkle {
+  opacity: 0.7;
+}
+.w-zip {
+  fill: none;
+  stroke: var(--w-zip);
+  stroke-width: 0.8;
+  stroke-dasharray: 0.6 0.7;
+}
+.w-hem,
+.w-cuff {
+  fill: var(--w-jacket-lo);
+}
+.w-rib {
+  fill: none;
+  stroke: #2b2e35;
+  stroke-width: 0.4;
+}
+.w-sheen {
+  fill: none;
+  stroke: var(--w-sheen);
+  stroke-width: 1;
+  opacity: 0.4;
+}
+.w-sheen-soft {
+  opacity: 0.22;
+}
+.w-collar-edge {
+  fill: none;
+  stroke: var(--w-jacket-hi);
+  stroke-width: 0.6;
+}
+.w-sleeve {
+  stroke: var(--w-jacket-line);
+  stroke-width: 0.5;
+}
+.w-skin-line {
+  fill: none;
+  stroke: var(--w-skin-line);
+  stroke-width: 0.5;
+}
+.w-jaw {
+  stroke-width: 1.1;
+  opacity: 0.35;
+}
+.w-ear {
+  fill: var(--w-skin-lo);
+}
+.w-eye {
+  fill: none;
+  stroke: #2a1d17;
+  stroke-width: 0.7;
+}
+.w-pupil {
+  fill: #18110e;
+}
+.w-brow {
+  fill: none;
+  stroke: var(--w-hair);
+  stroke-width: 1.1;
+}
+.w-hair {
+  fill: var(--w-hair);
+}
+.w-beard {
+  fill: var(--w-hair);
+  opacity: 0.88;
+}
+.w-beard-grain {
+  fill: none;
+  stroke: var(--w-hair-hi);
+  stroke-width: 0.35;
+  opacity: 0.6;
+}
+.w-strand {
+  opacity: 0.55;
+}
+.w-hair-shine {
+  fill: none;
+  stroke: var(--w-hair-hi);
+  stroke-width: 0.8;
+  opacity: 0.8;
+}
+.w-bud {
+  fill: var(--w-bud);
+  stroke: #b9b6ae;
+  stroke-width: 0.3;
+}
+.w-wire {
+  fill: none;
+  stroke: var(--w-bud);
+  stroke-width: 0.85;
+}
+.w-clay-ridge {
+  fill: none;
+  stroke: var(--w-clay-lo);
+  stroke-width: 0.5;
+  opacity: 0.55;
+}
+.w-clay-shine {
+  fill: none;
+  stroke: #eab08a;
+  stroke-width: 1;
+  opacity: 0.5;
+}
+.w-clay-rim {
+  fill: var(--w-clay-rim);
+}
+.w-chai {
+  fill: var(--w-chai);
+}
+.w-finger {
+  fill: none;
+  stroke: var(--w-skin-hi);
+  stroke-width: 2.6;
+}
+.w-finger-edge {
+  fill: none;
+  stroke: var(--w-skin-line);
+  stroke-width: 3.3;
+}
+.w-thumb {
+  fill: none;
+  stroke: var(--w-skin-hi);
+  stroke-width: 2.4;
+}
+.w-steam path {
+  fill: none;
+  stroke: var(--w-steam);
+  stroke-width: 0.9;
+  opacity: 0;
+  animation: w-steam 2.4s ease-out infinite;
+}
+.w-steam path:nth-child(2) {
+  animation-delay: 0.8s;
+}
+.w-steam path:nth-child(3) {
+  animation-delay: 1.6s;
+}
+.w-glow,
+.w-breath {
+  display: none;
+}
+.w-breath circle {
+  fill: #f2ede6;
+}
+/* the far side of him is in shadow */
+.w-far-grads .w-s-jacket-lo {
+  stop-color: color-mix(in srgb, var(--w-jacket-lo) 70%, #000);
+}
+.w-far-grads .w-s-jacket-mid {
+  stop-color: color-mix(in srgb, var(--w-jacket-mid) 70%, #000);
+}
+.w-far-grads .w-s-jacket-hi {
+  stop-color: color-mix(in srgb, var(--w-jacket-hi) 70%, #000);
+}
+.w-far-grads .w-s-jeans-lo {
+  stop-color: color-mix(in srgb, var(--w-jeans-lo) 68%, #000);
+}
+.w-far-grads .w-s-jeans-mid {
+  stop-color: color-mix(in srgb, var(--w-jeans-mid) 68%, #000);
+}
+.w-far-grads .w-s-jeans-hi {
+  stop-color: color-mix(in srgb, var(--w-jeans-hi) 68%, #000);
+}
+.w-far-grads .w-s-skin-lo {
+  stop-color: color-mix(in srgb, var(--w-skin-lo) 72%, #000);
+}
+.w-far-grads .w-s-skin-hi {
+  stop-color: color-mix(in srgb, var(--w-skin-hi) 72%, #000);
+}
+.w-far-grads .w-s-boot-lo {
+  stop-color: color-mix(in srgb, var(--w-boot-lo) 70%, #000);
+}
+.w-far-grads .w-s-boot-hi {
+  stop-color: color-mix(in srgb, var(--w-boot-hi) 70%, #000);
+}
+
+/* ---- the armature: every bone turns about its joint, in the figure's own 100 × 200 box ---- */
+.w-whole,
+.w-lean,
+.w-head,
+.w-leg,
+.w-shin,
+.w-foot,
+.w-toe,
+.w-arm,
+.w-forearm,
+.w-hand,
+.w-arm-far,
+.w-forearm-far,
+.w-hand-far,
+.w-wire-swing {
+  transform-box: view-box;
+  transition: transform 320ms var(--ease-in-out);
+}
+.w-lean {
+  transform-origin: 51px 99px;
+}
+.w-head {
+  transform-origin: 51.5px 36px;
+}
+.w-leg {
+  transform-origin: 51.4px 99px;
+}
+.w-shin {
+  transform-origin: 51.9px 145px;
+}
+.w-foot {
+  transform-origin: 51.4px 187px;
+}
+.w-toe {
+  transform-origin: 59.6px 195.4px;
+}
+.w-arm,
+.w-arm-far {
+  transform-origin: 51.2px 47px;
+}
+.w-forearm,
+.w-forearm-far {
+  transform-origin: 50.6px 75.4px;
+}
+.w-hand {
+  transform-origin: 71.4px 65.8px;
+}
+.w-hand-far {
+  transform-origin: 50.2px 98px;
+}
+.w-wire-swing {
+  transform-origin: 59.2px 42.4px;
+}
+
+/* ---- the walk: hip, knee, ankle and toe roll heel to toe; the body drops onto each heel ---- */
+[data-pose='walk'] .w-whole {
+  animation: w-bob calc(var(--walk-cycle) / 2) ease-in-out infinite;
+}
+[data-pose='walk'] .w-lean {
+  animation: w-lean calc(var(--walk-cycle) / 2) ease-in-out infinite;
+}
+[data-pose='walk'] .w-head {
+  animation: w-nod calc(var(--walk-cycle) / 2) ease-in-out infinite;
+}
+[data-pose='walk'] .w-leg {
+  animation: w-thigh var(--walk-cycle) linear infinite;
+}
+[data-pose='walk'] .w-shin {
+  animation: w-knee var(--walk-cycle) linear infinite;
+}
+[data-pose='walk'] .w-foot {
+  animation: w-ankle var(--walk-cycle) linear infinite;
+}
+[data-pose='walk'] .w-toe {
+  animation: w-ball var(--walk-cycle) linear infinite;
+}
+[data-pose='walk'] .w-leg-back,
+[data-pose='walk'] .w-leg-back .w-shin,
+[data-pose='walk'] .w-leg-back .w-foot,
+[data-pose='walk'] .w-leg-back .w-toe {
+  animation-delay: calc(var(--walk-cycle) / -2);
+}
+[data-pose='walk'] .w-arm-far {
+  animation: w-swing var(--walk-cycle) ease-in-out infinite;
+}
+[data-pose='walk'] .w-forearm-far {
+  animation: w-elbow var(--walk-cycle) ease-in-out infinite;
+}
+[data-pose='walk'] .w-arm {
+  animation: w-carry calc(var(--walk-cycle) / 2) ease-in-out infinite;
+}
+[data-pose='walk'] .w-hand {
+  animation: w-level calc(var(--walk-cycle) / 2) ease-in-out infinite;
+}
+[data-pose='walk'] .w-wire-swing {
+  animation: w-wire var(--walk-cycle) ease-in-out infinite;
+}
+
+/* ---- the kulhad: to the mouth for a sip, raised high for cheers; the wrist keeps it level ---- */
+[data-pose$='sip'] .w-arm {
+  transform: rotate(-44deg);
+}
+[data-pose$='sip'] .w-forearm {
+  transform: rotate(-28deg);
+}
+[data-pose$='sip'] .w-hand {
+  transform: rotate(42deg);
+}
+[data-pose$='sip'] .w-head {
+  transform: rotate(-5deg);
+}
+[data-pose='cheers'] .w-arm {
+  transform: rotate(-130deg);
+}
+[data-pose='cheers'] .w-forearm {
+  transform: rotate(72deg);
+}
+[data-pose='cheers'] .w-hand {
+  transform: rotate(58deg);
+}
+[data-pose='cheers'] .w-head {
+  transform: rotate(-3deg);
+}
+
+/* ---- the jump: knees bend, he springs with legs tucked, and lands back into the crouch ---- */
+[data-pose='crouch'] .w-whole {
+  transform: translateY(17px);
+}
+[data-pose='crouch'] .w-lean {
+  transform: rotate(12deg);
+}
+[data-pose='crouch'] .w-head {
+  transform: rotate(-8deg);
+}
+[data-pose='crouch'] .w-leg {
+  transform: rotate(-35deg);
+}
+[data-pose='crouch'] .w-leg-back {
+  transform: rotate(-28deg);
+}
+[data-pose='crouch'] .w-shin {
+  transform: rotate(74deg);
+}
+[data-pose='crouch'] .w-foot {
+  transform: rotate(-39deg);
+}
+[data-pose='crouch'] .w-arm-far {
+  transform: rotate(32deg);
+}
+[data-pose='crouch'] .w-forearm-far {
+  transform: rotate(-18deg);
+}
+[data-pose='jump'] .w-whole {
+  transform: translateY(2px);
+}
+[data-pose='jump'] .w-lean {
+  transform: rotate(5deg);
+}
+[data-pose='jump'] .w-leg {
+  transform: rotate(-48deg);
+}
+[data-pose='jump'] .w-leg-back {
+  transform: rotate(-20deg);
+}
+[data-pose='jump'] .w-shin {
+  transform: rotate(82deg);
+}
+[data-pose='jump'] .w-foot {
+  transform: rotate(-14deg);
+}
+[data-pose='jump'] .w-arm-far {
+  transform: rotate(-38deg);
+}
+[data-pose='jump'] .w-forearm-far {
+  transform: rotate(-30deg);
+}
+[data-pose='crouch']
+  :is(.w-whole, .w-lean, .w-head, .w-leg, .w-shin, .w-foot, .w-arm-far, .w-forearm-far),
+[data-pose='jump']
+  :is(.w-whole, .w-lean, .w-head, .w-leg, .w-shin, .w-foot, .w-arm-far, .w-forearm-far) {
+  transition-duration: 170ms;
+  transition-timing-function: var(--ease-out);
+}
+
+/* ---- sitting on the end of the dock: back straight, thighs on the edge, knees folded over it,
+   boots hanging off and swinging while he drinks his chai ---- */
+[data-pose^='sit'] .w-whole {
+  transform: translateY(88px);
+}
+[data-pose^='sit'] .w-lean {
+  transform: rotate(0deg);
+}
+[data-pose^='sit'] .w-leg {
+  transform: rotate(-90deg);
+}
+[data-pose^='sit'] .w-leg-back {
+  transform: rotate(-84deg);
+}
+[data-pose^='sit'] .w-shin {
+  transform: rotate(90deg);
+}
+[data-pose^='sit'] .w-foot {
+  transform: rotate(8deg);
+}
+[data-pose^='sit'] .w-arm-far {
+  transform: rotate(-24deg);
+}
+[data-pose^='sit'] .w-forearm-far {
+  transform: rotate(-40deg);
+}
+[data-pose^='sit'] .w-ground {
+  opacity: 0;
+}
+[data-pose^='sit'] .w-shin {
+  animation: w-dangle 2.4s ease-in-out 0.4s infinite;
+}
+[data-pose^='sit'] .w-leg-back .w-shin {
+  animation-delay: -0.8s;
+}
+[data-pose^='sit'] .w-foot {
+  animation: w-dangle-foot 2.4s ease-in-out 0.4s infinite;
+}
+[data-pose^='sit'] .w-leg-back .w-foot {
+  animation-delay: -0.8s;
+}
+
+/* ---- night ---- */
+[data-theme='dark'] .w-figure {
+  --w-skin-lo: #8d6450;
+  --w-skin-hi: #b48a72;
+  --w-jacket-lo: #262a31;
+  --w-jacket-mid: #363b44;
+  --w-jacket-hi: #525865;
+  --w-jacket-line: #15171b;
+  --w-sheen: #c9d2e0;
+  --w-jeans-lo: #2a3449;
+  --w-jeans-mid: #3a4761;
+  --w-jeans-hi: #56657f;
+  --w-hair: #2a2220;
+  --w-hair-hi: #6e5b4c;
+  --w-steam: #d9d0c3;
+  filter: drop-shadow(0 0 1.2px rgb(232 226 216 / 0.45));
+}
+[data-theme='dark'] .w-glow {
+  display: inline;
+  animation: w-glow 3s ease-in-out infinite;
+}
+[data-theme='dark'] .w-breath {
+  display: inline;
+}
+[data-theme='dark'] [data-pose$='sip'] .w-breath {
+  display: none;
+}
+[data-theme='dark'] .w-breath circle {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: w-breath calc(var(--walk-cycle) * 2) ease-out infinite;
+}
+[data-theme='dark'] .w-breath circle:nth-child(2) {
+  animation-delay: 0.08s;
+}
+[data-theme='dark'] .w-breath circle:nth-child(3) {
+  animation-delay: 0.16s;
+}
+
+@keyframes w-bob {
+  0%,
+  100% {
+    transform: translateY(3.4px);
+  }
+  50% {
+    transform: translateY(0);
+  }
+}
+@keyframes w-lean {
+  0%,
+  100% {
+    transform: rotate(2.8deg);
+  }
+  50% {
+    transform: rotate(1.8deg);
+  }
+}
+@keyframes w-nod {
+  0%,
+  100% {
+    transform: rotate(-1.6deg);
+  }
+  50% {
+    transform: rotate(-0.4deg);
+  }
+}
+@keyframes w-thigh {
+  0%,
+  100% {
+    transform: rotate(-20deg);
+    animation-timing-function: ease-in-out;
+  }
+  50% {
+    transform: rotate(16deg);
+    animation-timing-function: ease-in-out;
+  }
+}
+@keyframes w-knee {
+  0%,
+  100% {
+    transform: rotate(3deg);
+  }
+  22% {
+    transform: rotate(9deg);
+  }
+  45% {
+    transform: rotate(12deg);
+  }
+  63% {
+    transform: rotate(44deg);
+  }
+  82% {
+    transform: rotate(22deg);
+  }
+  95% {
+    transform: rotate(3deg);
+  }
+}
+@keyframes w-ankle {
+  0%,
+  100% {
+    transform: rotate(-10deg);
+  }
+  14% {
+    transform: rotate(0deg);
+  }
+  44% {
+    transform: rotate(5deg);
+  }
+  56% {
+    transform: rotate(22deg);
+  }
+  70% {
+    transform: rotate(10deg);
+  }
+  90% {
+    transform: rotate(-6deg);
+  }
+}
+@keyframes w-ball {
+  0%,
+  40%,
+  75%,
+  100% {
+    transform: rotate(0deg);
+  }
+  56% {
+    transform: rotate(-22deg);
+  }
+  64% {
+    transform: rotate(-6deg);
+  }
+}
+@keyframes w-swing {
+  0%,
+  100% {
+    transform: rotate(-13deg);
+  }
+  50% {
+    transform: rotate(15deg);
+  }
+}
+@keyframes w-elbow {
+  0%,
+  100% {
+    transform: rotate(-22deg);
+  }
+  50% {
+    transform: rotate(-6deg);
+  }
+}
+@keyframes w-carry {
+  0%,
+  100% {
+    transform: rotate(1.2deg);
+  }
+  50% {
+    transform: rotate(-1.2deg);
+  }
+}
+@keyframes w-level {
+  0%,
+  100% {
+    transform: rotate(-1.2deg);
+  }
+  50% {
+    transform: rotate(1.2deg);
+  }
+}
+@keyframes w-wire {
+  0%,
+  100% {
+    transform: rotate(-3deg);
+  }
+  50% {
+    transform: rotate(3deg);
+  }
+}
+@keyframes w-dangle {
+  0%,
+  100% {
+    transform: rotate(90deg);
+  }
+  25% {
+    transform: rotate(68deg);
+  }
+  75% {
+    transform: rotate(104deg);
+  }
+}
+@keyframes w-dangle-foot {
+  0%,
+  100% {
+    transform: rotate(8deg);
+  }
+  25% {
+    transform: rotate(-6deg);
+  }
+  75% {
+    transform: rotate(16deg);
+  }
+}
+@keyframes w-steam {
+  0% {
+    opacity: 0;
+    transform: translateY(2px);
+  }
+  30% {
+    opacity: 0.75;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+@keyframes w-glow {
+  0%,
+  100% {
+    opacity: 0.7;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+@keyframes w-breath {
+  0% {
+    opacity: 0;
+    transform: translateX(-2px) scale(0.6);
+  }
+  12% {
+    opacity: 0.4;
+  }
+  45%,
+  100% {
+    opacity: 0;
+    transform: translateX(5px) scale(1.4);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .w-figure *,
+  [data-theme='dark'] .w-figure * {
+    animation: none !important;
+  }
+}
+
+/* the bottom walker: stride timed to his pace (LoneWalker.tsx) */
+.walker .w-figure {
+  --walk-cycle: 0.94s;
+}

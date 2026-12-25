@@ -11,7 +11,7 @@ export const projects: Project[] = [
     slug: 'rishi-pariksha',
     name: 'Rishi Pariksha',
     tagline:
-      'The admissions test applicants take in a browser: a system check, an ID photo, a proctored exam, and a merit list at the end.',
+      'The admissions exam, in a browser: system check, ID photo, proctored test, merit list. Built by someone who knows how people cheat.',
     summary:
       "Candidates take a proctored exam in the browser, and staff build the tests, invigilate, grade and publish merit lists from one console. It's live and in use. Most of the work on my side was making a browser exam hard to cheat on while keeping it easy to take.",
     kind: 'Exam platform',
@@ -29,7 +29,7 @@ export const projects: Project[] = [
     slug: 'devstack',
     name: 'DevStack',
     tagline:
-      'One command that turns an empty folder into a wired, tested TypeScript stack, booted and checked before you get it.',
+      "One command turns an empty folder into a wired, tested TypeScript stack, and boots it before handing it over, so you're not the one who finds out it doesn't.",
     summary:
       'You pick the stack and it writes the project with the pieces already wired together: API, database, auth, tests, Docker and CI. Then it installs everything, runs every check and boots the app before handing it over. Actively developed, and aimed at becoming a default rather than a template generator people use once.',
     kind: 'CLI',
@@ -56,7 +56,7 @@ export const projects: Project[] = [
     slug: 'kestrel',
     name: 'Kestrel',
     tagline:
-      "A terminal app that shows what's using your machine and runs your project's services, in one window.",
+      'htop and pm2 in one terminal window, so it can tell you the process eating 1.2 GB is your own api.',
     summary:
       "It shows what's using your machine the way htop does, and starts and supervises your project's processes the way pm2 does. Because it does both, it can tell you that your own api is the process holding 1.2 GB, and which port it listens on. For macOS and Linux.",
     kind: 'Terminal app',
@@ -78,7 +78,7 @@ export const projects: Project[] = [
     slug: 'rishihood-website',
     name: 'Rishihood University website',
     tagline:
-      "The university's website, rebuilt by students, with an admin panel the staff use to edit pages themselves.",
+      "The university's website, rebuilt by students, with an admin panel so staff edit their own pages and stop emailing us.",
     summary:
       'A student team at DevClub rebuilt the university website. I handled the releases from staging to production and built the admin panel, so the staff can edit pages themselves.',
     kind: 'Website',
@@ -124,7 +124,7 @@ export const projects: Project[] = [
     slug: 'algoledger',
     name: 'AlgoLedger',
     tagline:
-      'Every accepted LeetCode solution, committed to a GitHub repository you own, with no server in between.',
+      "Every accepted LeetCode solution, committed to your own GitHub repo. No server, because the best backend is the one I don't have to run.",
     summary:
       "A browser extension that commits each accepted submission, with the problem and a README, to a repository you own. No backend and no external storage: GitHub itself is the database, so the archive stays permanent and outlives any service I'd otherwise have to run.",
     kind: 'Browser extension',
@@ -175,7 +175,8 @@ export const projects: Project[] = [
   {
     slug: 'india-aqi-forecasting',
     name: 'India AQI Forecasting',
-    tagline: "Air-quality forecasts for India's cities, a few days ahead.",
+    tagline:
+      "PM2.5 forecasts for India's cities, a few days ahead. Delhi asks this question every winter.",
     summary:
       "Exploratory analysis of India's air-quality data, plus a model that forecasts PM2.5 for each city a few days ahead. A capstone project, and a question Delhi asks every winter.",
     kind: 'Data science',
