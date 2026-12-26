@@ -11,7 +11,8 @@ import { useId } from 'react'
  *                                  → shoulder → elbow → wrist (both arms)
  *                                  → earphone wire (follow-through)
  * The poses (walk, stand, sip, cheers, sit) are only rotations of those bones, set in walker.css
- * from `data-pose`. Colours are CSS variables, so night can relight him.
+ * from `data-pose`. Colours are CSS variables, so night can relight him. `.w-tap` is an invisible
+ * hit area over his upper body; only the bottom walker turns it on (easter.css).
  * Coordinates are in a 100 × 200 box, facing right; the soles stand on y = 196.
  */
 export function WalkerFigure({ width }: { readonly width: number }) {
@@ -52,6 +53,21 @@ export function WalkerFigure({ width }: { readonly width: number }) {
         <g className="w-lean">
           <Torso ids={ids} />
           <NearArm ids={ids} />
+          {/* asleep on the dock (sit-doze only) */}
+          <g className="w-zzz">
+            <text x="66" y="12">
+              z
+            </text>
+            <text x="72" y="5">
+              z
+            </text>
+            <text x="79" y="-3">
+              z
+            </text>
+          </g>
+          {/* head, torso and kulhad answer a tap (the bottom walker only); the legs never do,
+              so the dock's buttons under his boots stay usable */}
+          <rect className="w-tap" x="36" y="2" width="52" height="98" fill="transparent" />
         </g>
       </g>
     </svg>

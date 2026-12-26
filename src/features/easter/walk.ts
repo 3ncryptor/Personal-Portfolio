@@ -1,6 +1,16 @@
 /** The lone walker's route for one trip across the screen (LoneWalker.tsx). Pure, so it is tested. */
 
-export type Pose = 'walk' | 'stand' | 'sip' | 'cheers' | 'sit' | 'sit-sip' | 'crouch' | 'jump'
+export type Pose =
+  | 'walk'
+  | 'stand'
+  | 'sip'
+  | 'cheers'
+  | 'sit'
+  | 'sit-sip'
+  | 'sit-doze'
+  | 'sit-wake'
+  | 'crouch'
+  | 'jump'
 
 export type Step =
   | { readonly kind: 'walk'; readonly to: number }
@@ -13,6 +23,8 @@ export interface WalkInput {
   /** The dock's edges, and how high its top is above where he normally walks. */
   readonly dock: { readonly left: number; readonly right: number; readonly lift: number } | null
   readonly random: () => number
+  /** The page has been left alone: he sits on the dock and nods off until someone moves. */
+  readonly doze?: boolean
 }
 
 /** How often he sits on the end of the dock for a few sips instead of just crossing it. */
@@ -28,6 +40,9 @@ const LAND_MS = 170
  */
 const KNEE_REACH = 0.97
 const KNEE_INSET = 8
+/** Asleep until woken: LoneWalker ends this pause on the next input, not on a timer. */
+export const UNTIL_WOKEN = Number.POSITIVE_INFINITY
+const WAKE_MS = 650
 
 /** Crouch, spring, land: one jump, up onto the dock or back down. */
 function jump(to: number, lift: number): Step[] {
@@ -41,9 +56,10 @@ function jump(to: number, lift: number): Step[] {
 /**
  * Left to right, always. Without a dock (or a dock too narrow to stand on) he walks across and
  * stops once for a sip. With one, he jumps up at its left end, walks along it, sometimes sits on
- * its right end with his legs over the edge for a few sips, and jumps down past it.
+ * its right end with his legs over the edge for a few sips, and jumps down past it. When `doze`
+ * is set he always sits, and falls asleep there until woken.
  */
-export function planWalk({ viewport, figure, dock, random }: WalkInput): Step[] {
+export function planWalk({ viewport, figure, dock, random, doze = false }: WalkInput): Step[] {
   const exit = viewport + figure
   if (!dock || dock.right - dock.left < figure * 3) {
     const stop = viewport * (0.3 + random() * 0.4)
@@ -58,8 +74,18 @@ export function planWalk({ viewport, figure, dock, random }: WalkInput): Step[] 
   const onRight = dock.right - figure * 0.75
   const edge = dock.right - KNEE_INSET - figure * KNEE_REACH
   const down = dock.right + HOP_REACH / 2
-  const visit: Step[] =
-    random() < SIT_CHANCE
+  const nap: Step[] = [
+    { kind: 'pause', pose: 'sit-sip', ms: SIP_MS },
+    { kind: 'pause', pose: 'sit', ms: 1400 },
+    { kind: 'pause', pose: 'sit-doze', ms: UNTIL_WOKEN },
+    { kind: 'pause', pose: 'sit-wake', ms: WAKE_MS },
+    { kind: 'pause', pose: 'sit', ms: 700 },
+    { kind: 'pause', pose: 'sit-sip', ms: SIP_MS },
+    { kind: 'pause', pose: 'stand', ms: 450 }
+  ]
+  const visit: Step[] = doze
+    ? [{ kind: 'walk', to: edge }, ...nap]
+    : random() < SIT_CHANCE
       ? [
           { kind: 'walk', to: edge },
           { kind: 'pause', pose: 'sit', ms: 1600 },

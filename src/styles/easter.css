@@ -10,6 +10,42 @@
   pointer-events: none;
   color: var(--text);
 }
+/* his upper body answers a tap (LoneWalker.tsx); the legs stay click-through */
+.w-tap {
+  pointer-events: none;
+}
+.walker .w-tap {
+  pointer-events: all;
+  cursor: pointer;
+}
+/* what he says when tapped: a small bubble over his head, facing the way he walks */
+.walker-say {
+  position: absolute;
+  left: 55%;
+  bottom: calc(100% - 4px);
+  padding: 4px 9px;
+  border: 1px solid var(--line);
+  border-radius: 10px 10px 10px 2px;
+  background: var(--surface);
+  box-shadow: 0 4px 14px rgb(0 0 0 / 0.1);
+  font: 12px/1.3 var(--font-mono);
+  color: var(--text);
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateY(4px) scale(0.95);
+  transform-origin: 0 100%;
+  transition:
+    opacity 160ms var(--ease-out),
+    transform 160ms var(--ease-out);
+}
+.walker-say[data-show] {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+/* seated, his head is 88 of the drawing's 200 units lower */
+.walker[data-pose^='sit'] .walker-say[data-show] {
+  transform: translateY(calc(var(--w) * 0.88));
+}
 
 /* `sudo` typed anywhere: one quiet line above the dock */
 .egg-toast-region {
@@ -62,7 +98,8 @@
 
 @media (prefers-reduced-motion: reduce) {
   .egg-toast,
-  .egg-toast-aside {
+  .egg-toast-aside,
+  .walker-say {
     transition: none;
   }
 }

@@ -2,7 +2,8 @@ import { afterEach, describe, expect, test, vi } from 'vitest'
 
 import { replyFor } from '../src/features/easter/components/FakeLogin'
 import { lateNightLine, pushLetter } from '../src/features/easter/keys'
-import { planWalk } from '../src/features/easter/walk'
+import { planWalk, UNTIL_WOKEN } from '../src/features/easter/walk'
+import { isEggToast } from '../src/features/easter/toast'
 import { CHAI_COLD_AFTER_MS, chaiIsCold, markArrival } from '../src/features/easter/session'
 
 describe('sudo typed anywhere', () => {
@@ -176,5 +177,33 @@ describe('the lone walker', () => {
       random: () => 0.5
     })
     expect(steps.some((s) => s.kind === 'hop')).toBe(false)
+  })
+
+  test('left alone, he always sits and sleeps until woken', () => {
+    const steps = planWalk({ ...base, dock, random: () => 0.99, doze: true })
+    const poses = steps.flatMap((s) => (s.kind === 'pause' ? [s.pose] : []))
+    const doze = steps.find((s) => s.kind === 'pause' && s.pose === 'sit-doze')
+    expect(doze).toEqual({ kind: 'pause', pose: 'sit-doze', ms: UNTIL_WOKEN })
+    expect(poses.indexOf('sit-wake')).toBe(poses.indexOf('sit-doze') + 1)
+    expect(steps.at(-1)).toEqual({ kind: 'walk', to: 1474 })
+  })
+
+  test('without a dock to sit on he does not nap', () => {
+    const steps = planWalk({ ...base, dock: null, random: () => 0.5, doze: true })
+    expect(steps.some((s) => s.kind === 'pause' && s.pose === 'sit-doze')).toBe(false)
+  })
+})
+
+describe('the egg toast', () => {
+  test('accepts a line with an optional aside', () => {
+    expect(isEggToast({ line: 'Wish noted.' })).toBe(true)
+    expect(isEggToast({ line: 'Wish noted.', aside: 'No promises.' })).toBe(true)
+  })
+
+  test('rejects anything else sent on the event', () => {
+    expect(isEggToast(null)).toBe(false)
+    expect(isEggToast('Wish noted.')).toBe(false)
+    expect(isEggToast({ line: 1 })).toBe(false)
+    expect(isEggToast({ line: 'x', aside: {} })).toBe(false)
   })
 })

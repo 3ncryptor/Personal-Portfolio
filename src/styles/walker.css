@@ -540,6 +540,63 @@
   animation-delay: -0.8s;
 }
 
+/* ---- left alone too long: he nods off on the dock, kulhad sagging, legs still, z's rising ---- */
+[data-pose='sit-doze'] .w-head {
+  transform: rotate(16deg);
+  transition-duration: 1400ms;
+}
+[data-pose='sit-doze'] .w-lean {
+  transform: rotate(4deg);
+  transition-duration: 1400ms;
+}
+[data-pose='sit-doze'] .w-arm {
+  transform: rotate(10deg);
+  transition-duration: 1400ms;
+}
+[data-pose='sit-doze'] .w-hand {
+  transform: rotate(-10deg);
+  transition-duration: 1400ms;
+}
+[data-pose='sit-doze'] :is(.w-shin, .w-foot) {
+  animation: none;
+}
+.w-zzz {
+  display: none;
+}
+.w-zzz text {
+  font: 600 11px var(--font-mono);
+  fill: var(--muted);
+}
+[data-pose='sit-doze'] .w-zzz {
+  display: inline;
+}
+[data-pose='sit-doze'] .w-zzz text {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: w-zzz 3s ease-out 1.2s infinite;
+}
+[data-pose='sit-doze'] .w-zzz text:nth-child(2) {
+  animation-delay: 2.2s;
+}
+[data-pose='sit-doze'] .w-zzz text:nth-child(3) {
+  animation-delay: 3.2s;
+}
+/* woken: head snaps up and he jolts in his seat */
+[data-pose='sit-wake'] .w-whole {
+  transform: translateY(84px);
+}
+[data-pose='sit-wake'] .w-head {
+  transform: rotate(-8deg);
+}
+[data-pose='sit-wake'] :is(.w-whole, .w-head, .w-lean, .w-arm, .w-hand) {
+  transition-duration: 110ms;
+  transition-timing-function: var(--ease-out);
+}
+[data-pose='sit-wake'] :is(.w-shin, .w-foot) {
+  animation: none;
+}
+
 /* ---- night ---- */
 [data-theme='dark'] .w-figure {
   --w-skin-lo: #8d6450;
@@ -741,6 +798,19 @@
   }
   75% {
     transform: rotate(16deg);
+  }
+}
+@keyframes w-zzz {
+  0% {
+    opacity: 0;
+    transform: translate(0, 3px) scale(0.7);
+  }
+  25% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(4px, -8px) scale(1.2);
   }
 }
 @keyframes w-steam {

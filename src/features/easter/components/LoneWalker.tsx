@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useRef, useState } from 'react'
+import { type CSSProperties, useEffect, useRef, useState } from 'react'
 
 import { planWalk, type Pose, type Step } from '../walk'
 import { WalkerFigure } from './WalkerFigure'
@@ -9,6 +9,8 @@ import { WalkerFigure } from './WalkerFigure'
 const FIRST_WALK_MS = 4000
 const NEXT_WALK_MIN_MS = 10_000
 const NEXT_WALK_SPREAD_MS = 15_000
+/** Leave the page alone this long and his next trip ends with a nap on the dock. */
+const DOZE_AFTER_MS = 120_000
 /** His size: a little smaller on phones. Height is twice the width. */
 const DESKTOP_WIDTH = 60
 const PHONE_WIDTH = 48
@@ -23,44 +25,66 @@ const SOLE_OFFSET = 0.02
 const NOTICE_RADIUS = 90
 const CHEERS_MS = 1500
 const CHEERS_COOLDOWN_MS = 8000
+/** What he says when tapped: once an offer, after that a refusal. */
+const OFFER = 'Chai?'
+const REFUSAL = 'Get your own.'
+const SAY_MS = 1800
+const TAP_SIP_MS = 1300
+/** Anything that counts as someone being there. */
+const INPUTS = ['pointerdown', 'pointermove', 'keydown', 'wheel', 'touchstart', 'scroll'] as const
+
+type Trip = 'walk' | 'doze'
 
 /**
  * The lone walker keeps the page company: earbuds in, a kulhad of chai in hand, he walks along
  * the bottom of the screen, jumps up onto the dock, sometimes sits on its end with his legs
  * swinging over the edge for a few sips, and jumps down the far side. If your pointer comes close
- * he stops and raises his kulhad at you. A short break, and he is back. Never with reduced motion,
- * never in a hidden tab, and he ignores clicks.
+ * he stops and raises his kulhad at you. Tap him and he offers you chai, once. Leave the page
+ * alone for two minutes and he nods off on the dock until you move. A short break between trips,
+ * and he is back. Never with reduced motion, never in a hidden tab.
  * Positions are written straight to the element once a frame; React only mounts and unmounts him.
  */
 export function LoneWalker() {
   const ref = useRef<HTMLDivElement>(null)
-  const [walking, setWalking] = useState(false)
+  const say = useRef<HTMLSpanElement>(null)
+  const lastInput = useRef(0)
+  const [trip, setTrip] = useState<Trip | null>(null)
   const [width, setWidth] = useState(DESKTOP_WIDTH)
 
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    lastInput.current = performance.now()
+    let dozed = false
     let timer = 0
+    const onInput = () => {
+      lastInput.current = performance.now()
+      dozed = false
+    }
     const schedule = (ms: number) => {
       timer = window.setTimeout(() => {
-        if (document.hidden) schedule(10_000)
-        else {
-          setWidth(window.innerWidth < PHONE_BREAKPOINT ? PHONE_WIDTH : DESKTOP_WIDTH)
-          setWalking(true)
-        }
+        if (document.hidden) return schedule(10_000)
+        const idle = performance.now() - lastInput.current >= DOZE_AFTER_MS
+        setWidth(window.innerWidth < PHONE_BREAKPOINT ? PHONE_WIDTH : DESKTOP_WIDTH)
+        // one nap per quiet spell; the next needs someone to come back and leave again
+        setTrip(idle && !dozed ? 'doze' : 'walk')
+        if (idle) dozed = true
       }, ms)
     }
     schedule(FIRST_WALK_MS)
     const onDone = () => schedule(NEXT_WALK_MIN_MS + Math.random() * NEXT_WALK_SPREAD_MS)
     window.addEventListener('walker:done', onDone)
+    INPUTS.forEach((type) => window.addEventListener(type, onInput, { passive: true }))
     return () => {
       window.clearTimeout(timer)
       window.removeEventListener('walker:done', onDone)
+      INPUTS.forEach((type) => window.removeEventListener(type, onInput))
     }
   }, [])
 
   useEffect(() => {
     const el = ref.current
-    if (!walking || !el) return
+    const bubble = say.current
+    if (!trip || !el || !bubble) return
     const dock = document.querySelector('.dock')?.getBoundingClientRect() ?? null
     const steps: Step[] = planWalk({
       viewport: window.innerWidth,
@@ -74,18 +98,22 @@ export function LoneWalker() {
               lift: window.innerHeight - dock.top - 4 - width * 2 * SOLE_OFFSET
             }
           : null,
-      random: Math.random
+      random: Math.random,
+      doze: trip === 'doze'
     })
 
     let x = -width
     let lift = 0
     let pointer: { x: number; y: number } | null = null
     let lastCheers = -Infinity
+    let lastStir = -Infinity
     let frame = 0
     let step = 0
     let stepStart = performance.now()
     let from = { x, lift }
     let last = performance.now()
+    let taps = 0
+    let sayTimer = 0
 
     const setPose = (pose: Pose) => {
       if (el.dataset.pose !== pose) el.dataset.pose = pose
@@ -96,18 +124,42 @@ export function LoneWalker() {
     const onPointer = (e: PointerEvent) => {
       if (e.pointerType === 'mouse') pointer = { x: e.clientX, y: e.clientY }
     }
+    const onStir = () => {
+      lastStir = performance.now()
+    }
     const near = () => {
       if (!pointer) return false
       const cx = x + width / 2
       const cy = window.innerHeight - 4 - lift - width
       return Math.hypot(pointer.x - cx, pointer.y - cy) < NOTICE_RADIUS
     }
+    const speak = (line: string) => {
+      window.clearTimeout(sayTimer)
+      bubble.textContent = line
+      bubble.dataset.show = ''
+      sayTimer = window.setTimeout(() => delete bubble.dataset.show, SAY_MS)
+    }
+    /** Tapped: an offer of chai the first time, a refusal after. He raises the kulhad, or sips. */
+    const onTap = () => {
+      taps += 1
+      speak(taps === 1 ? OFFER : REFUSAL)
+      const current = steps[step]
+      if (!current || current.kind === 'hop') return
+      if (current.kind === 'walk') {
+        steps.splice(step, 0, { kind: 'pause', pose: 'cheers', ms: CHEERS_MS })
+        stepStart = performance.now()
+        lastCheers = stepStart
+      } else if (current.pose === 'sit') {
+        steps.splice(step + 1, 0, { kind: 'pause', pose: 'sit-sip', ms: TAP_SIP_MS })
+        stepStart = -Infinity
+      }
+    }
 
     const tick = (now: number) => {
       const current = steps[step]
       if (!current) {
         window.dispatchEvent(new Event('walker:done'))
-        setWalking(false)
+        setTrip(null)
         return
       }
       const elapsed = now - stepStart
@@ -137,7 +189,8 @@ export function LoneWalker() {
         done = t >= 1
       } else {
         setPose(current.pose)
-        done = elapsed >= current.ms
+        // asleep: only someone stirring after he nodded off ends this one, never the clock
+        done = current.pose === 'sit-doze' ? lastStir > stepStart : elapsed >= current.ms
       }
 
       last = now
@@ -152,16 +205,29 @@ export function LoneWalker() {
 
     place()
     window.addEventListener('pointermove', onPointer, { passive: true })
+    INPUTS.forEach((type) => window.addEventListener(type, onStir, { passive: true }))
+    el.addEventListener('pointerdown', onTap)
     frame = requestAnimationFrame(tick)
     return () => {
       cancelAnimationFrame(frame)
+      window.clearTimeout(sayTimer)
+      delete bubble.dataset.show
       window.removeEventListener('pointermove', onPointer)
+      INPUTS.forEach((type) => window.removeEventListener(type, onStir))
+      el.removeEventListener('pointerdown', onTap)
     }
-  }, [walking, width])
+  }, [trip, width])
 
-  if (!walking) return null
+  if (!trip) return null
   return (
-    <div ref={ref} className="walker" data-pose="walk" aria-hidden="true">
+    <div
+      ref={ref}
+      className="walker"
+      data-pose="walk"
+      aria-hidden="true"
+      style={{ '--w': `${width}px` } as CSSProperties}
+    >
+      <span ref={say} className="walker-say" />
       <WalkerFigure width={width} />
     </div>
   )
